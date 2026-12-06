@@ -25,7 +25,7 @@ public class Db extends SQLiteOpenHelper {
     private final Context ctx;
 
     private Db(Context c) {
-        super(c, "celles.db", null, 4);
+        super(c, "celles.db", null, 5);
         ctx = c;
     }
 
@@ -41,7 +41,7 @@ public class Db extends SQLiteOpenHelper {
                 + "banda TEXT, rsrp INTEGER, rsrq INTEGER, sinr INTEGER, ta INTEGER, dbm INTEGER, lloc TEXT)");
         db.execSQL("CREATE INDEX idx_lect_sessio ON lectures(sessio)");
         importaExcel(db);
-        onUpgrade(db, 1, 4);
+        onUpgrade(db, 1, 5);
     }
 
     @Override
@@ -67,6 +67,9 @@ public class Db extends SQLiteOpenHelper {
             db.execSQL("ALTER TABLE torres ADD COLUMN suport TEXT");
             db.execSQL("ALTER TABLE torres ADD COLUMN alcada REAL");
             db.execSQL("UPDATE lectures SET xarxa='4G' WHERE tec='LTE' AND xarxa LIKE '5G+%'");
+        }
+        if (o < 5) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS esborrades (id INTEGER PRIMARY KEY)");
         }
     }
 
@@ -200,6 +203,78 @@ public class Db extends SQLiteOpenHelper {
         v.put("prov", ""); v.put("municipi", ""); v.put("lat", lat); v.put("lon", lon);
         v.put("operadors", operador); v.put("adreca", ""); v.put("nom", nom); v.put("font", "usuari");
         return getWritableDatabase().insert("torres", null, v);
+    }
+
+    /** Esborra una torre (el PC també l'esborrarà en sincronitzar). */
+    public void esborraTorre(long id) {
+        SQLiteDatabase w = getWritableDatabase();
+        w.delete("enllacos", "torre=?", new String[]{String.valueOf(id)});
+        w.delete("torres", "id=?", new String[]{String.valueOf(id)});
+        ContentValues v = new ContentValues();
+        v.put("id", id);
+        w.insertWithOnConflict("esborrades", null, v, SQLiteDatabase.CONFLICT_IGNORE);
+    }
+
+    public static class Sessio { public long id, inici, fi; public int n; }
+
+    public List<Sessio> sessions() {
+        List<Sessio> out = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT s.id, s.inici, COALESCE(s.final, 0), "
+                + "(SELECT COUNT(*) FROM lectures l WHERE l.sessio=s.id AND l.registrada=1) FROM sessions s ORDER BY s.inici DESC", null)) {
+            while (c.moveToNext()) {
+                Sessio x = new Sessio();
+                x.id = c.getLong(0); x.inici = c.getLong(1); x.fi = c.getLong(2); x.n = c.getInt(3);
+                out.add(x);
+            }
+        }
+        return out;
+    }
+
+    /** Una ruta està enviada al PC si totes les seves lectures tenen id <= el darrer enviat. */
+    public boolean enviada(long sessio, long darrerEnviat) {
+        return compta("SELECT COUNT(*) FROM lectures WHERE sessio=? AND id>?", String.valueOf(sessio), String.valueOf(darrerEnviat)) == 0;
+    }
+
+    public void esborraSessio(long id) {
+        SQLiteDatabase w = getWritableDatabase();
+        w.delete("lectures", "sessio=?", new String[]{String.valueOf(id)});
+        w.delete("sessions", "id=?", new String[]{String.valueOf(id)});
+    }
+
+    public long maxLectura() {
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT COALESCE(MAX(id),0) FROM lectures", null)) {
+            return c.moveToFirst() ? c.getLong(0) : 0;
+        }
+    }
+
+    /** Canals (cel·les) coneguts dels llocs enllaçats a una torre, en text curt. */
+    public List<String> canalsTorre(long torre) {
+        List<String> out = new ArrayList<>();
+        for (String node : nodesNomes(torre)) {
+            String[] p = node.split(":");
+            if (p.length < 2) continue;
+            long n = Long.parseLong(p[1]);
+            long lo, hi;
+            boolean nr = p[0].equals("G");
+            if (p[0].equals("E")) { lo = n << 8; hi = lo + 255; } else if (nr) { lo = n << 14; hi = lo + 16383; } else continue;
+            try (Cursor c = getReadableDatabase().rawQuery(
+                    "SELECT x.id, (SELECT COUNT(*) FROM lectures l WHERE l.cell_id=x.id), "
+                            + "(SELECT MAX(banda) FROM lectures l WHERE l.cell_id=x.id), x.tecnologia, x.origen "
+                            + "FROM (SELECT id, tecnologia, origen FROM celles WHERE id BETWEEN ? AND ? "
+                            + "UNION SELECT DISTINCT cell_id, NULL, 'detectada' FROM lectures WHERE cell_id BETWEEN ? AND ? "
+                            + "AND cell_id NOT IN (SELECT id FROM celles)) x ORDER BY x.id",
+                    new String[]{"" + lo, "" + hi, "" + lo, "" + hi})) {
+                while (c.moveToNext()) {
+                    long id = c.getLong(0);
+                    int vegades = c.getInt(1);
+                    String banda = c.getString(2) != null ? c.getString(2) : (c.getString(3) != null ? c.getString(3) : "");
+                    long part = id - lo;
+                    String sector = nr ? "S" + (part % 1000) : "S" + (part / 10);
+                    out.add(id + "  " + (nr ? "5G " : "4G ") + banda + "  " + sector + "  " + (vegades > 0 ? vegades + "×" : "no vista"));
+                }
+            }
+        }
+        return out;
     }
 
     public void posaEstatTorre(long id, String estat) {
@@ -438,9 +513,19 @@ public class Db extends SQLiteOpenHelper {
         public long cellId, torre;
     }
 
+    public List<Punt> punts(java.util.Collection<Long> sessions, int max) {
+        if (sessions == null || sessions.isEmpty()) return new ArrayList<>();
+        StringBuilder sb = new StringBuilder();
+        for (Long x : sessions) { if (sb.length() > 0) sb.append(','); sb.append(x); }
+        return punts(" AND sessio IN (" + sb + ")", max);
+    }
+
     public List<Punt> punts(long sessio, int max) {
+        return punts(sessio > 0 ? " AND sessio=" + sessio : "", max);
+    }
+
+    private List<Punt> punts(String w, int max) {
         List<Punt> out = new ArrayList<>();
-        String w = sessio > 0 ? " AND sessio=" + sessio : "";
         try (Cursor c = getReadableDatabase().rawQuery("SELECT id, temps, lat, lon, node, tec, xarxa, banda, lloc, "
                 + "COALESCE(rsrp, dbm, 0), COALESCE(ta, -1), COALESCE(pci, -1), COALESCE(cell_id, 0), COALESCE(torre, 0) "
                 + "FROM lectures WHERE registrada=1 AND lat IS NOT NULL" + w + " ORDER BY id DESC LIMIT " + max, null)) {

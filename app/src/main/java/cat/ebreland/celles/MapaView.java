@@ -45,14 +45,16 @@ public class MapaView extends FrameLayout {
     private static final int[] COL_OPS = {0xFF0B6FB8, 0xFFE60000, 0xFFFF7900, 0xFF00A3BF};
     private static final String[] INI = {"M", "V", "O", "D"};
     private Db.Punt seleccionat;
-    private boolean nomesMovistar = false;
-    private boolean colorPerTecnologia = false;
+    private boolean nomesMovistar;
+    private boolean colorPerTecnologia;
     private final float d;
 
     public MapaView(Context c) {
         super(c);
         d = c.getResources().getDisplayMetrics().density;
         db = Db.get(c);
+        nomesMovistar = Config.nomesMovistar(c);
+        colorPerTecnologia = Config.colorTecnologia(c);
         Configuration.getInstance().setUserAgentValue(c.getPackageName());
         Configuration.getInstance().setOsmdroidBasePath(c.getExternalFilesDir(null));
         Configuration.getInstance().setOsmdroidTileCache(c.getExternalFilesDir("tiles"));
@@ -75,10 +77,13 @@ public class MapaView extends FrameLayout {
         Button bCentra = boto("◎ On sóc");
         bCentra.setOnClickListener(v -> { if (jo.getMyLocation() != null) map.getController().animateTo(jo.getMyLocation()); });
         botons.addView(bCentra);
-        Button bOp = boto("Torres: totes");
+        Button bRutes = boto("Rutes…");
+        bRutes.setOnClickListener(v -> dialegRutes());
+        botons.addView(bRutes);
+        Button bOp = boto(nomesMovistar ? "Torres: Movistar" : "Torres: totes");
         bOp.setOnClickListener(v -> { nomesMovistar = !nomesMovistar; bOp.setText(nomesMovistar ? "Torres: Movistar" : "Torres: totes"); map.invalidate(); });
         botons.addView(bOp);
-        Button bCol = boto("Color: per lloc");
+        Button bCol = boto(colorPerTecnologia ? "Color: tecnologia" : "Color: per lloc");
         bCol.setOnClickListener(v -> { colorPerTecnologia = !colorPerTecnologia; bCol.setText(colorPerTecnologia ? "Color: tecnologia" : "Color: per lloc"); map.invalidate(); });
         botons.addView(bCol);
     }
@@ -111,7 +116,10 @@ public class MapaView extends FrameLayout {
         try (android.database.Cursor c = db.getReadableDatabase().rawQuery("SELECT torre, MIN(estat) FROM enllacos GROUP BY torre", null)) {
             while (c.moveToNext()) estatTorre.put(c.getLong(0), c.getString(1));
         }
-        punts = db.punts(0, 20000);
+        java.util.Set<Long> ses = new java.util.HashSet<>();
+        for (String x : Config.rutesVisibles(getContext())) { try { ses.add(Long.parseLong(x)); } catch (Exception ignored) {} }
+        if (RecordingService.gravant && RecordingService.sessio > 0) ses.add(RecordingService.sessio);
+        punts = db.punts(ses, 20000);
         map.invalidate();
     }
 
@@ -140,7 +148,7 @@ public class MapaView extends FrameLayout {
             if (shadow) return;
             Projection pr = mv.getProjection();
             double z = mv.getZoomLevelDouble();
-            float r = (z >= 14 ? 11 : z >= 11 ? 7 : 4) * d;
+            float r = (z >= 14 ? 11 : z >= 11 ? 7 : 4) * d * Config.midaIcones(getContext());
             android.graphics.RectF ov = new android.graphics.RectF();
             Paint lletra = new Paint(Paint.ANTI_ALIAS_FLAG);
             lletra.setColor(Color.WHITE);
@@ -222,6 +230,8 @@ public class MapaView extends FrameLayout {
         if (t.estat != null) sb.append("\nEstat: ").append(t.estat);
         List<String> nodes = db.nodesDeTorre(t.id);
         sb.append("\n\nLlocs (eNB/gNB) enllaçats: ").append(nodes.isEmpty() ? "cap encara" : String.join(", ", nodes));
+        List<String> canals = db.canalsTorre(t.id);
+        if (!canals.isEmpty()) sb.append("\n\nCanals:\n").append(String.join("\n", canals));
         int lect = db.compta("SELECT COUNT(*) FROM lectures WHERE registrada=1 AND torre=?", String.valueOf(t.id));
         sb.append("\nLectures amb aquesta torre: ").append(lect);
         new AlertDialog.Builder(getContext())
@@ -233,17 +243,86 @@ public class MapaView extends FrameLayout {
                 .show();
     }
 
+    private void dialegRutes() {
+        List<Db.Sessio> ss = db.sessions();
+        if (ss.isEmpty()) {
+            new AlertDialog.Builder(getContext()).setMessage("Encara no hi ha cap ruta gravada.").setPositiveButton("D'acord", null).show();
+            return;
+        }
+        long env = Config.darrerIdEnviat(getContext());
+        java.util.Set<String> vis = Config.rutesVisibles(getContext());
+        String[] noms = new String[ss.size()];
+        boolean[] marc = new boolean[ss.size()];
+        SimpleDateFormat f = new SimpleDateFormat("dd/MM/yy HH:mm", Locale.ROOT);
+        for (int i = 0; i < ss.size(); i++) {
+            Db.Sessio x = ss.get(i);
+            long min = x.fi > x.inici ? (x.fi - x.inici) / 60000 : 0;
+            noms[i] = f.format(new Date(x.inici)) + " · " + x.n + " lect." + (min > 0 ? " · " + min + " min" : "")
+                    + (db.enviada(x.id, env) ? "  ✔ al PC" : "  ✗ no enviada");
+            marc[i] = vis.contains(String.valueOf(x.id));
+        }
+        new AlertDialog.Builder(getContext()).setTitle("Rutes a mostrar al mapa")
+                .setMultiChoiceItems(noms, marc, (dl, i, on) -> marc[i] = on)
+                .setPositiveButton("Mostra", (dl, w) -> {
+                    java.util.Set<String> nou = new java.util.HashSet<>();
+                    for (int i = 0; i < ss.size(); i++) if (marc[i]) nou.add(String.valueOf(ss.get(i).id));
+                    Config.posaRutesVisibles(getContext(), nou);
+                    refresca();
+                })
+                .setNeutralButton("Esborra…", (dl, w) -> dialegEsborraRutes(ss, noms, env))
+                .setNegativeButton("Cancel·la", null).show();
+    }
+
+    private void dialegEsborraRutes(List<Db.Sessio> ss, String[] noms, long env) {
+        boolean[] marc = new boolean[ss.size()];
+        new AlertDialog.Builder(getContext()).setTitle("Rutes a esborrar del mòbil")
+                .setMultiChoiceItems(noms, marc, (dl, i, on) -> marc[i] = on)
+                .setPositiveButton("Esborra", (dl, w) -> {
+                    int noEnv = 0;
+                    for (int i = 0; i < ss.size(); i++) if (marc[i] && !db.enviada(ss.get(i).id, env)) noEnv++;
+                    Runnable fes = () -> {
+                        for (int i = 0; i < ss.size(); i++) {
+                            if (!marc[i]) continue;
+                            if (RecordingService.gravant && ss.get(i).id == RecordingService.sessio) continue;
+                            db.esborraSessio(ss.get(i).id);
+                        }
+                        refresca();
+                    };
+                    if (noEnv > 0) {
+                        new AlertDialog.Builder(getContext()).setTitle("Atenció")
+                                .setMessage(noEnv + " de les rutes triades encara no s'han enviat al PC i es perdran. Les esborro igualment?")
+                                .setPositiveButton("Esborra", (a, b) -> fes.run()).setNegativeButton("No", null).show();
+                    } else fes.run();
+                })
+                .setNeutralButton("Totes les ja enviades", (dl, w) -> {
+                    for (Db.Sessio x : ss) {
+                        if (RecordingService.gravant && x.id == RecordingService.sessio) continue;
+                        if (db.enviada(x.id, env)) db.esborraSessio(x.id);
+                    }
+                    refresca();
+                })
+                .setNegativeButton("Cancel·la", null).show();
+    }
+
     private void mesOpcions(Db.Torre t) {
         List<String> nodes = db.nodesNomes(t.id);
         List<String> op = new ArrayList<>();
         op.add(t.fora() ? "Marca-la com a activa" : "Marca-la com a apagada");
         for (String n : nodes) op.add("Treu " + n + " (no és d'aquesta torre)");
         for (String n : nodes) op.add("Confirma " + n);
+        boolean propia = t.id > 1972;
+        if (propia) op.add("Esborra aquesta torre");
         new AlertDialog.Builder(getContext()).setTitle(t.titol())
                 .setItems(op.toArray(new String[0]), (d, i) -> {
                     if (i == 0) db.posaEstatTorre(t.id, t.fora() ? null : "apagada");
                     else if (i <= nodes.size()) db.rebutja(nodes.get(i - 1), t.id);
-                    else db.enllaca(nodes.get(i - 1 - nodes.size()), t.id, "confirmada");
+                    else if (i <= 2 * nodes.size()) db.enllaca(nodes.get(i - 1 - nodes.size()), t.id, "confirmada");
+                    else {
+                        new AlertDialog.Builder(getContext()).setTitle("Esborra la torre")
+                                .setMessage("S'esborrarà \"" + t.titol() + "\" i els seus enllaços. En sincronitzar, també s'esborrarà al PC.")
+                                .setPositiveButton("Esborra", (a, b) -> { db.esborraTorre(t.id); refresca(); })
+                                .setNegativeButton("Cancel·la", null).show();
+                    }
                     refresca();
                 })
                 .setNegativeButton("Tanca", null).show();

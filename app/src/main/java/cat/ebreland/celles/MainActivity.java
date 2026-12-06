@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
     private TelephonyManager tm;
     private LocationManager lm;
     private Location pos;
-    private boolean permisos;
+    private boolean permisos, autoIniciat;
     private CellObs servActual;
     private Db.Ident identActual;
     private String darrerNode = "";
@@ -55,9 +55,9 @@ public class MainActivity extends Activity {
     private final java.util.Set<String> ignorats = new java.util.HashSet<>();
 
     private FrameLayout cos;
-    private View pDirecte, pTorres;
+    private View pDirecte, pTorres, pOpcions;
     private MapaView pMapa;
-    private Button tabD, tabM, tabT;
+    private Button tabD, tabM, tabT, tabO;
 
     private TextView tXarxa, tSub, tLloc, tDetall, tTec, tRsrp, tSenyalInfo, tGps, tEstat, tBd, tCanvis, tProposta;
     private View barra;
@@ -79,7 +79,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Config.pantallaEncesa(this)) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getWindow().setStatusBarColor(NAVY);
         tm = getSystemService(TelephonyManager.class);
         lm = getSystemService(LocationManager.class);
@@ -109,6 +109,7 @@ public class MainActivity extends Activity {
             pos = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);
         } catch (Exception ignored) {}
         Xarxa.inicia(this);
+        if (Config.gravaEnObrir(this) && !RecordingService.gravant && !autoIniciat) { autoIniciat = true; RecordingService.inicia(this); }
         h.removeCallbacks(tic);
         h.post(tic);
     }
@@ -197,6 +198,12 @@ public class MainActivity extends Activity {
                 canvis.addFirst(hora + "  " + et + "  " + (node.isEmpty() ? "?" : node) + "  " + (id.lloc.isEmpty() ? "" : id.lloc));
                 while (canvis.size() > 12) canvis.removeLast();
                 tCanvis.setText(String.join("\n", canvis));
+                if (!darrerNode.isEmpty() && Config.vibraCanvi(this)) {
+                    try {
+                        android.os.Vibrator vb = getSystemService(android.os.Vibrator.class);
+                        if (vb != null) vb.vibrate(android.os.VibrationEffect.createOneShot(250, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+                    } catch (Exception ignored) {}
+                }
                 darrerNode = node;
             }
         }
@@ -265,6 +272,143 @@ public class MainActivity extends Activity {
                 })
                 .setNeutralButton("Tria'n una altra", (d, w) -> { Db.get(this).rebutja(node, t.id); triaTorre(); })
                 .setNegativeButton("Cancel·la", null).show();
+    }
+
+    private void surt() {
+        Runnable fi = () -> {
+            if (RecordingService.gravant) RecordingService.atura(this);
+            h.removeCallbacks(tic);
+            finishAndRemoveTask();
+        };
+        if (RecordingService.gravant) {
+            new AlertDialog.Builder(this).setTitle("Surt de l'app")
+                    .setMessage("Ara s'està gravant. Vols aturar la gravació i sortir?")
+                    .setPositiveButton("Atura i surt", (d, w) -> fi.run())
+                    .setNegativeButton("Cancel·la", null).show();
+        } else fi.run();
+    }
+
+    // ---------------- Opcions ----------------
+    private View construeixOpcions() {
+        ScrollView sv = new ScrollView(this);
+        LinearLayout cont = new LinearLayout(this);
+        cont.setOrientation(LinearLayout.VERTICAL);
+        cont.setPadding(dp(12), dp(8), dp(12), dp(24));
+        sv.addView(cont);
+
+        LinearLayout g = targeta(cont, "GRAVACIÓ");
+        g.addView(numero("Desa cada (segons) quan et mous", "seg_mov", Config.segMoviment(this)));
+        g.addView(numero("…o cada (metres)", "m_mov", Config.metresMoviment(this)));
+        g.addView(numero("Desa cada (segons) quan estàs aturat", "seg_aturat", Config.segAturat(this)));
+        g.addView(interruptor("Desa també les cel·les veïnes", "veines", Config.desaVeines(this)));
+        g.addView(interruptor("Comença a gravar en obrir l'app", "grava_obrir", Config.gravaEnObrir(this)));
+
+        LinearLayout a = targeta(cont, "AVISOS");
+        a.addView(interruptor("Vibra quan canvia el lloc (eNB/gNB)", "vibra", Config.vibraCanvi(this)));
+        a.addView(interruptor("So quan troba una cel·la nova (gravant)", "so_nova", Config.soCellaNova(this)));
+
+        LinearLayout m = targeta(cont, "MAPA");
+        TextView tm = tv("Mida de les icones: " + Math.round(Config.midaIcones(this) * 100) + "%", 14, NAVY, false);
+        m.addView(tm);
+        android.widget.SeekBar sb = new android.widget.SeekBar(this);
+        sb.setMax(15);
+        sb.setProgress(Math.round((Config.midaIcones(this) - 0.7f) * 10));
+        sb.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(android.widget.SeekBar s, int p, boolean u) {
+                float v = 0.7f + p / 10f;
+                Config.posa(MainActivity.this, "mida", v);
+                tm.setText("Mida de les icones: " + Math.round(v * 100) + "%");
+            }
+            @Override public void onStartTrackingTouch(android.widget.SeekBar s) {}
+            @Override public void onStopTrackingTouch(android.widget.SeekBar s) {}
+        });
+        m.addView(sb, new LinearLayout.LayoutParams(-1, dp(44)));
+        m.addView(interruptor("Mostra només torres de Movistar", "nomes_mov", Config.nomesMovistar(this)));
+        m.addView(interruptor("Pinta el recorregut per tecnologia", "color_tec", Config.colorTecnologia(this)));
+        m.addView(tv("(Els canvis del mapa s'apliquen en tornar a obrir l'app)", 12, GREY, false));
+
+        LinearLayout p = targeta(cont, "PANTALLA I PC");
+        p.addView(interruptor("Mantén la pantalla encesa", "pantalla", Config.pantallaEncesa(this)));
+        Button bPc = boto("Adreça del PC: " + (Config.adrecaPc(this).isEmpty() ? "no posada" : Config.adrecaPc(this)), Color.WHITE, NAVY);
+        bPc.setOnClickListener(v -> demanaText(this, "Adreça del PC", Config.adrecaPc(this), adr -> {
+            Config.posa(this, "pc", adr);
+            bPc.setText("Adreça del PC: " + adr);
+        }));
+        LinearLayout.LayoutParams lpc = new LinearLayout.LayoutParams(-1, dp(48));
+        lpc.setMargins(0, dp(8), 0, 0);
+        p.addView(bPc, lpc);
+
+        LinearLayout d = targeta(cont, "DADES");
+        TextView td = tv("", 13, GREY, false);
+        java.io.File f = getDatabasePath("celles.db");
+        td.setText(String.format(Locale.ROOT, "Base de dades: %.1f MB", f.length() / 1048576f).replace('.', ','));
+        d.addView(td);
+        Button bEsb = boto("Esborra les rutes ja enviades al PC", Color.WHITE, RED);
+        bEsb.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle("Esborra rutes")
+                .setMessage("S'esborraran del mòbil les rutes que ja són al PC. Al PC es mantenen.")
+                .setPositiveButton("Esborra", (dl, w) -> {
+                    Db db = Db.get(this);
+                    long env = Config.darrerIdEnviat(this);
+                    int n = 0;
+                    for (Db.Sessio x : db.sessions()) {
+                        if (RecordingService.gravant && x.id == RecordingService.sessio) continue;
+                        if (db.enviada(x.id, env)) { db.esborraSessio(x.id); n++; }
+                    }
+                    Toast.makeText(this, n + " rutes esborrades", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Cancel·la", null).show());
+        LinearLayout.LayoutParams lpe = new LinearLayout.LayoutParams(-1, dp(48));
+        lpe.setMargins(0, dp(8), 0, 0);
+        d.addView(bEsb, lpe);
+
+        Button bSurt = boto("Surt de l'app", RED, Color.WHITE);
+        bSurt.setOnClickListener(v -> surt());
+        LinearLayout.LayoutParams lps = new LinearLayout.LayoutParams(-1, dp(52));
+        lps.setMargins(0, dp(12), 0, 0);
+        cont.addView(bSurt, lps);
+        TextView peu = tv("EbreLand Cel·les · versió 0.5", 12, GREY, false);
+        peu.setGravity(Gravity.CENTER);
+        peu.setPadding(0, dp(12), 0, 0);
+        cont.addView(peu);
+        return sv;
+    }
+
+    private View interruptor(String text, String clau, boolean valor) {
+        android.widget.Switch sw = new android.widget.Switch(this);
+        sw.setText(text);
+        sw.setTextSize(15);
+        sw.setTextColor(NAVY);
+        sw.setChecked(valor);
+        sw.setMinHeight(dp(48));
+        sw.setOnCheckedChangeListener((b, on) -> {
+            Config.posa(this, clau, on);
+            if (clau.equals("pantalla")) {
+                if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
+        });
+        return sw;
+    }
+
+    private View numero(String text, String clau, int valor) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.HORIZONTAL);
+        f.setGravity(Gravity.CENTER_VERTICAL);
+        f.setMinimumHeight(dp(48));
+        f.addView(tv(text, 15, NAVY, false), new LinearLayout.LayoutParams(0, -2, 1));
+        EditText e = new EditText(this);
+        e.setInputType(InputType.TYPE_CLASS_NUMBER);
+        e.setText(String.valueOf(valor));
+        e.setGravity(Gravity.CENTER);
+        e.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void afterTextChanged(android.text.Editable s) {
+                try { int v = Integer.parseInt(s.toString()); if (v > 0) Config.posa(MainActivity.this, clau, v); } catch (Exception ignored) {}
+            }
+        });
+        f.addView(e, new LinearLayout.LayoutParams(dp(80), -2));
+        return f;
     }
 
     private void sincronitza() {
@@ -457,14 +601,18 @@ public class MainActivity extends Activity {
         pTorres = sT;
         pTorres.setVisibility(View.GONE);
         cos.addView(pTorres);
+        pOpcions = construeixOpcions();
+        pOpcions.setVisibility(View.GONE);
+        cos.addView(pOpcions);
 
         LinearLayout tabs = new LinearLayout(this);
         tabs.setOrientation(LinearLayout.HORIZONTAL);
         tabs.setBackgroundColor(Color.WHITE);
-        tabD = tab("Directe"); tabM = tab("Mapa"); tabT = tab("Torres");
+        tabD = tab("Directe"); tabM = tab("Mapa"); tabT = tab("Torres"); tabO = tab("Opcions");
         tabs.addView(tabD, new LinearLayout.LayoutParams(0, dp(56), 1));
         tabs.addView(tabM, new LinearLayout.LayoutParams(0, dp(56), 1));
         tabs.addView(tabT, new LinearLayout.LayoutParams(0, dp(56), 1));
+        tabs.addView(tabO, new LinearLayout.LayoutParams(0, dp(56), 1));
         View sep = new View(this);
         sep.setBackgroundColor(LINE);
         arrel.addView(sep, new LinearLayout.LayoutParams(-1, 1));
@@ -472,6 +620,7 @@ public class MainActivity extends Activity {
         tabD.setOnClickListener(v -> mostra(0));
         tabM.setOnClickListener(v -> mostra(1));
         tabT.setOnClickListener(v -> mostra(2));
+        tabO.setOnClickListener(v -> mostra(3));
         mostra(0);
         setContentView(arrel);
     }
@@ -480,6 +629,8 @@ public class MainActivity extends Activity {
         pDirecte.setVisibility(i == 0 ? View.VISIBLE : View.GONE);
         pMapa.setVisibility(i == 1 ? View.VISIBLE : View.GONE);
         pTorres.setVisibility(i == 2 ? View.VISIBLE : View.GONE);
+        pOpcions.setVisibility(i == 3 ? View.VISIBLE : View.GONE);
+        tabO.setTextColor(i == 3 ? GREEN : GREY);
         tabD.setTextColor(i == 0 ? GREEN : GREY);
         tabM.setTextColor(i == 1 ? GREEN : GREY);
         tabT.setTextColor(i == 2 ? GREEN : GREY);
@@ -491,9 +642,10 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(t);
         b.setAllCaps(false);
-        b.setTextSize(15);
+        b.setTextSize(14);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setBackgroundColor(Color.WHITE);
+        b.setPadding(0, 0, 0, 0);
         return b;
     }
 
@@ -631,13 +783,18 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams lpe = new LinearLayout.LayoutParams(-1, dp(52));
         lpe.setMargins(0, dp(8), 0, 0);
         c6.addView(bExp, lpe);
+        Button bSurt0 = boto("Surt de l'app", Color.WHITE, RED);
+        bSurt0.setOnClickListener(v -> surt());
         Button bSync = boto("Sincronitza amb el PC", Color.WHITE, NAVY);
         bSync.setOnClickListener(v -> sincronitza());
         LinearLayout.LayoutParams lps = new LinearLayout.LayoutParams(-1, dp(52));
         lps.setMargins(0, dp(8), 0, 0);
         c6.addView(bSync, lps);
+        LinearLayout.LayoutParams lpx = new LinearLayout.LayoutParams(-1, dp(52));
+        lpx.setMargins(0, dp(8), 0, 0);
+        c6.addView(bSurt0, lpx);
 
-        TextView peu = tv("Versió 0.4", 12, GREY, false);
+        TextView peu = tv("Versió 0.5", 12, GREY, false);
         peu.setGravity(Gravity.CENTER);
         peu.setPadding(0, dp(12), 0, 0);
         cont.addView(peu);

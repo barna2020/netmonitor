@@ -25,7 +25,7 @@ import webbrowser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
-VERSIO = "0.2"
+VERSIO = "0.3"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(AQUI, "web")
 INICIALS = os.path.join(AQUI, "dades_inicials")
@@ -51,6 +51,7 @@ CREATE INDEX IF NOT EXISTS idx_lect_node ON lectures(node);
 CREATE INDEX IF NOT EXISTS idx_lect_sessio ON lectures(sessio);
 CREATE TABLE IF NOT EXISTS esborrades (id INTEGER PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS migracions (nom TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS dispositius (dispositiu TEXT PRIMARY KEY, darrer_id INTEGER);
 CREATE TABLE IF NOT EXISTS sincronitzacions (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, dispositiu TEXT,
   lectures_noves INTEGER, celles_noves INTEGER, torres_noves INTEGER);
 """
@@ -73,6 +74,13 @@ class Base:
             self.migra(c)
 
     def migra(self, c):
+        cs = {r[1] for r in c.execute("PRAGMA table_info(sessions)")}
+        if "nom" not in cs:
+            c.execute("ALTER TABLE sessions ADD COLUMN nom TEXT")
+        if "arxivada" not in cs:
+            c.execute("ALTER TABLE sessions ADD COLUMN arxivada INTEGER DEFAULT 0")
+        if "fitxer" not in cs:
+            c.execute("ALTER TABLE sessions ADD COLUMN fitxer TEXT")
         cols = {r[1] for r in c.execute("PRAGMA table_info(torres)")}
         for col, tip in (("sectors", "INTEGER"), ("antenes", "TEXT"), ("suport", "TEXT"), ("alcada", "REAL")):
             if col not in cols:
@@ -169,6 +177,15 @@ class Base:
                     mapa[t["id"]] = nou
                     res["torres_noves"] += 1
 
+            # Torres esborrades al mòbil
+            if "esborrades" in taules:
+                for r in m.execute("SELECT id FROM esborrades"):
+                    tid = mapa.get(r["id"], r["id"])
+                    if c.execute("SELECT 1 FROM torres WHERE id=?", (tid,)).fetchone():
+                        c.execute("DELETE FROM enllacos WHERE torre=?", (tid,))
+                        c.execute("DELETE FROM torres WHERE id=?", (tid,))
+                    c.execute("INSERT OR IGNORE INTO esborrades VALUES (?)", (tid,))
+
             # Rebuigs
             if "rebuigs" in taules:
                 for r in m.execute("SELECT node, torre FROM rebuigs"):
@@ -210,12 +227,15 @@ class Base:
             for s in m.execute("SELECT * FROM sessions"):
                 c.execute("INSERT OR IGNORE INTO sessions (dispositiu, id_local, inici, final, lectures) VALUES (?,?,?,?,?)",
                           (disp, s["id"], s["inici"], s["final"], s["lectures"]))
-                c.execute("UPDATE sessions SET final=?, lectures=? WHERE dispositiu=? AND id_local=?",
+                c.execute("UPDATE sessions SET final=?, lectures=? WHERE dispositiu=? AND id_local=? AND (arxivada=0 OR arxivada IS NULL)",
                           (s["final"], s["lectures"], disp, s["id"]))
                 ses[s["id"]] = c.execute("SELECT id FROM sessions WHERE dispositiu=? AND id_local=?", (disp, s["id"])).fetchone()[0]
 
             # Lectures noves
             darrer = c.execute("SELECT COALESCE(MAX(id_local),0) FROM lectures WHERE dispositiu=?", (disp,)).fetchone()[0]
+            guardat = c.execute("SELECT darrer_id FROM dispositius WHERE dispositiu=?", (disp,)).fetchone()
+            if guardat and guardat[0] and guardat[0] > darrer:
+                darrer = guardat[0]  # lectures ja rebudes i després arxivades: no es tornen a importar
             disponibles = [k for k in COLS_LECT if k in cols_m]
             sel = "SELECT id, sessio, " + ", ".join(disponibles) + " FROM lectures WHERE id>? ORDER BY id"
             ins = ("INSERT OR IGNORE INTO lectures (dispositiu, id_local, sessio, " + ", ".join(disponibles) + ") VALUES (?,?,?"
@@ -228,7 +248,10 @@ class Base:
                         vals[i] = mapa.get(vals[i], vals[i])
                 c.execute(ins, [disp, l["id"], ses.get(l["sessio"])] + vals)
                 res["lectures_noves"] += 1
+            nou_darrer = m.execute("SELECT COALESCE(MAX(id),0) FROM lectures").fetchone()[0]
+            c.execute("INSERT OR REPLACE INTO dispositius VALUES (?, ?)", (disp, max(darrer, nou_darrer)))
             m.close()
+            res["sessions_tocades"] = sorted(set(v for v in ses.values() if v))
             c.execute("INSERT INTO sincronitzacions (temps, dispositiu, lectures_noves, celles_noves, torres_noves) VALUES (?,?,?,?,?)",
                       (int(time.time() * 1000), disp, res["lectures_noves"], res["celles_noves"], res["torres_noves"]))
             return res
@@ -408,8 +431,10 @@ class App:
                 out.append(d)
             return out
 
-    def punts(self, node=None, sessio=None, limit=20000):
+    def punts(self, node=None, sessio=None, limit=20000, cell=None):
         w, a = ["registrada=1", "lat IS NOT NULL"], []
+        if cell:
+            w.append("cell_id=?"); a.append(int(cell))
         if node:
             w.append("node=?"); a.append(node)
         if sessio:
@@ -462,9 +487,156 @@ class App:
     def sessions(self):
         with self.b.con() as c:
             return [dict(r) for r in c.execute(
-                "SELECT s.id, s.dispositiu, s.inici, s.final, (SELECT COUNT(*) FROM lectures l WHERE l.sessio=s.id AND l.registrada=1) n, "
+                "SELECT s.id, s.dispositiu, s.inici, s.final, s.nom, s.arxivada, s.fitxer, "
+                "(SELECT COUNT(*) FROM lectures l WHERE l.sessio=s.id AND l.registrada=1) n, "
                 "(SELECT COUNT(DISTINCT node) FROM lectures l WHERE l.sessio=s.id AND l.registrada=1) nodes "
                 "FROM sessions s ORDER BY s.inici DESC")]
+
+    # ---------- rutes en fitxers ----------
+    def carpeta_rutes(self):
+        d = os.path.join(os.path.dirname(self.b.ruta), "rutes")
+        os.makedirs(d, exist_ok=True)
+        return d
+
+    def nom_fitxer(self, s):
+        base = time.strftime("%Y-%m-%d_%H%M", time.localtime((s["inici"] or 0) / 1000))
+        if s["nom"]:
+            net = "".join(ch if ch.isalnum() or ch in " -_" else "" for ch in s["nom"]).strip().replace(" ", "-")
+            if net:
+                base += "_" + net[:60]
+        return base
+
+    def desa_fitxer_ruta(self, sid):
+        """Escriu la ruta en CSV (totes les dades) i GPX. Torna el nom del CSV."""
+        with self.b.con() as c:
+            s = c.execute("SELECT * FROM sessions WHERE id=?", (sid,)).fetchone()
+            if not s:
+                return None
+            cur = c.execute("SELECT * FROM lectures WHERE sessio=? ORDER BY id", (sid,))
+            cols = [d[0] for d in cur.description]
+            files = cur.fetchall()
+            if not files:
+                return s["fitxer"]
+            d = self.carpeta_rutes()
+            nom = self.nom_fitxer(s)
+            if s["fitxer"] and s["fitxer"] != nom + ".csv":
+                for ext in (".csv", ".gpx"):
+                    vell = os.path.join(d, os.path.splitext(s["fitxer"])[0] + ext)
+                    if os.path.exists(vell):
+                        try:
+                            os.remove(vell)
+                        except OSError:
+                            pass
+            with open(os.path.join(d, nom + ".csv"), "w", encoding="utf-8", newline="") as f:
+                f.write("# EbreLand Cel·les - ruta;%s;%s;%s\n" % (s["nom"] or "", s["inici"] or "", s["final"] or ""))
+                w = csv.writer(f, delimiter=";")
+                w.writerow(cols)
+                for r in files:
+                    w.writerow(["" if x is None else x for x in r])
+            with open(os.path.join(d, nom + ".gpx"), "w", encoding="utf-8") as f:
+                f.write('<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="EbreLand Celles" xmlns="http://www.topografix.com/GPX/1/1">\n')
+                f.write("<trk><name>%s</name><trkseg>\n" % esc_xml(s["nom"] or nom))
+                for r in files:
+                    r = dict(zip(cols, r))
+                    if r["registrada"] != 1 or r["lat"] is None:
+                        continue
+                    t = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime((r["temps"] or 0) / 1000))
+                    desc = "%s %s %s RSRP %s" % (r.get("xarxa") or r.get("tec") or "", r.get("banda") or "", r.get("node") or "", r.get("rsrp") if r.get("rsrp") is not None else r.get("dbm"))
+                    f.write('<trkpt lat="%.7f" lon="%.7f">%s<time>%s</time><desc>%s</desc></trkpt>\n' % (
+                        r["lat"], r["lon"], "<ele>%.1f</ele>" % r["altitud"] if r["altitud"] is not None else "", t, esc_xml(desc)))
+                f.write("</trkseg></trk></gpx>\n")
+            c.execute("UPDATE sessions SET fitxer=? WHERE id=?", (nom + ".csv", sid))
+            return nom + ".csv"
+
+    def nom_sessio(self, sid, nom):
+        with bloqueig, self.b.con() as c:
+            c.execute("UPDATE sessions SET nom=? WHERE id=?", (nom.strip() or None, int(sid)))
+        return {"fitxer": self.desa_fitxer_ruta(int(sid))}
+
+    def arxiva_sessio(self, sid):
+        sid = int(sid)
+        f = self.desa_fitxer_ruta(sid)
+        if not f:
+            raise ValueError("No s'ha pogut desar el fitxer de la ruta")
+        with bloqueig, self.b.con() as c:
+            c.execute("DELETE FROM lectures WHERE sessio=?", (sid,))
+            c.execute("UPDATE sessions SET arxivada=1 WHERE id=?", (sid,))
+        return {"fitxer": f}
+
+    def importa_ruta(self, text, nom_fitxer):
+        linies = text.lstrip("\ufeff").splitlines()
+        capca = {}
+        if linies and linies[0].startswith("# EbreLand"):
+            p = linies[0].split(";")
+            capca = {"nom": p[1] if len(p) > 1 else "", "inici": p[2] if len(p) > 2 else "", "final": p[3] if len(p) > 3 else ""}
+            linies = linies[1:]
+        rd = list(csv.DictReader(linies, delimiter=";"))
+        if not rd or "temps" not in rd[0]:
+            raise ValueError("Aquest fitxer no és una ruta d'EbreLand Cel·les")
+        disp = "importat:" + os.path.basename(nom_fitxer)
+        num = lambda v: None if v in ("", None) else (float(v) if any(ch in v for ch in ".eE") else int(v))
+        with bloqueig, self.b.con() as c:
+            # si la ruta ja hi és (mateix dispositiu i ids), es reactiva
+            d0, i0 = rd[0].get("dispositiu"), rd[0].get("id_local")
+            ex = c.execute("SELECT id FROM sessions WHERE dispositiu=? AND inici=?", (d0, num(capca.get("inici") or "") )).fetchone() if capca.get("inici") else None
+            if ex:
+                sid = ex[0]
+                c.execute("DELETE FROM lectures WHERE sessio=?", (sid,))
+                c.execute("UPDATE sessions SET arxivada=0 WHERE id=?", (sid,))
+            else:
+                temps = [int(r["temps"]) for r in rd if r.get("temps")]
+                c.execute("INSERT INTO sessions (dispositiu, id_local, inici, final, nom, arxivada) VALUES (?,?,?,?,?,0)",
+                          (disp, int(time.time()), min(temps) if temps else None, max(temps) if temps else None,
+                           capca.get("nom") or os.path.splitext(os.path.basename(nom_fitxer))[0]))
+                sid = c.execute("SELECT last_insert_rowid()").fetchone()[0]
+            n = 0
+            for r in rd:
+                vals = {k: num(r.get(k, "")) if k not in ("tec", "mcc", "mnc", "banda", "lloc", "xarxa", "node", "torre_estat") else (r.get(k) or None) for k in COLS_LECT}
+                dsp = r.get("dispositiu") or disp
+                idl = num(r.get("id_local", "")) or n
+                c.execute("INSERT OR REPLACE INTO lectures (dispositiu, id_local, sessio, " + ", ".join(COLS_LECT) + ") VALUES (?,?,?" + ",?" * len(COLS_LECT) + ")",
+                          [dsp, idl, sid] + [vals[k] for k in COLS_LECT])
+                n += 1
+        self.desa_fitxer_ruta(sid)
+        return {"sessio": sid, "lectures": n}
+
+    # ---------- canals de cada torre ----------
+    def canals_torre(self, tid):
+        with self.b.con() as c:
+            nodes = [r[0] for r in c.execute("SELECT node FROM enllacos WHERE torre=?", (int(tid),))]
+            out = []
+            for node in nodes:
+                tipus, num_ = node.split(":", 1)
+                num_ = int(num_)
+                if tipus == "E":
+                    lo, hi = num_ << 8, (num_ << 8) + 255
+                elif tipus == "G":
+                    lo, hi = num_ << 14, (num_ << 14) + 16383
+                else:
+                    continue
+                vistes = {}
+                for r in c.execute("SELECT cell_id, MIN(tec) tec, MAX(banda) banda, MAX(pci) pci, MAX(arfcn) arfcn, COUNT(*) n, "
+                                   "MAX(CASE WHEN COALESCE(rsrp,dbm) BETWEEN -140 AND -30 THEN COALESCE(rsrp,dbm) END) millor, MAX(temps) darrer "
+                                   "FROM lectures WHERE cell_id BETWEEN ? AND ? GROUP BY cell_id", (lo, hi)):
+                    vistes[r["cell_id"]] = dict(r)
+                excel = {r["id"]: dict(r) for r in c.execute("SELECT id, tecnologia, lloc, origen FROM celles WHERE id BETWEEN ? AND ?", (lo, hi))}
+                for cid in sorted(set(vistes) | set(excel)):
+                    v, e = vistes.get(cid, {}), excel.get(cid, {})
+                    part = cid - lo
+                    if tipus == "E":
+                        sector, codi = part // 10, part % 10
+                        banda = v.get("banda") or e.get("tecnologia") or ""
+                        tec = "4G"
+                    else:
+                        sector = part % 1000
+                        banda = v.get("banda") or {0: "3500 (n78)", 1: "700 (n28)", 2: "2100 (n1)"}.get(part // 1000, "")
+                        tec = "5G SA"
+                    out.append({"node": node, "cell_id": cid, "tec": tec, "banda": banda, "sector": sector,
+                                "pci": v.get("pci"), "arfcn": v.get("arfcn"), "n": v.get("n", 0), "millor": v.get("millor"),
+                                "darrer": v.get("darrer"), "origen": e.get("origen") or ("detectada" if v else ""),
+                                "nom_excel": e.get("lloc")})
+            out.sort(key=lambda x: (x["tec"], x["sector"], str(x["banda"])))
+            return out
 
     def csv(self, taula):
         consultes = {
@@ -484,6 +656,10 @@ class App:
             for r in cur:
                 w.writerow([str(x).replace(".", ",") if isinstance(x, float) else ("" if x is None else x) for x in r])
         return "\ufeff" + out.getvalue()
+
+
+def esc_xml(t):
+    return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
 def ips_locals():
@@ -538,7 +714,8 @@ def fes_handler(app):
                 if u.path == "/api/info": return self.envia(200, app.info())
                 if u.path == "/api/torres": return self.envia(200, app.torres())
                 if u.path == "/api/nodes": return self.envia(200, app.nodes())
-                if u.path == "/api/punts": return self.envia(200, app.punts(q.get("node"), q.get("sessio"), q.get("limit", 20000)))
+                if u.path == "/api/punts": return self.envia(200, app.punts(q.get("node"), q.get("sessio"), q.get("limit", 20000), q.get("cell")))
+                if u.path == "/api/canals": return self.envia(200, app.canals_torre(q["id"]))
                 if u.path == "/api/node": return self.envia(200, app.analitza_node(q["node"]))
                 if u.path == "/api/sessions": return self.envia(200, app.sessions())
                 if u.path == "/api/descarrega": return self.envia(200, app.b.per_al_mobil())
@@ -547,6 +724,16 @@ def fes_handler(app):
                     t = u.path[len("/exporta/"):-4]
                     return self.envia(200, app.csv(t), "text/csv; charset=utf-8",
                                       {"Content-Disposition": "attachment; filename=%s.csv" % t})
+                if u.path.startswith("/rutes/"):
+                    nom = os.path.basename(u.path[len("/rutes/"):])
+                    from urllib.parse import unquote
+                    nom = unquote(nom)
+                    ruta = os.path.join(app.carpeta_rutes(), nom)
+                    if not os.path.isfile(ruta):
+                        return self.envia(404, {"error": "no trobat"})
+                    with open(ruta, "rb") as f:
+                        return self.envia(200, f.read(), "application/octet-stream",
+                                          {"Content-Disposition": "attachment; filename*=UTF-8''" + u.path[len("/rutes/"):]})
                 # fitxers de la pàgina
                 rel = "index.html" if u.path in ("/", "") else u.path.lstrip("/")
                 ruta = os.path.normpath(os.path.join(WEB, rel))
@@ -576,6 +763,11 @@ def fes_handler(app):
                         r = app.b.fusiona(tmp, disp)
                     finally:
                         os.remove(tmp)
+                    for sid in r.pop("sessions_tocades", []):
+                        try:
+                            app.desa_fitxer_ruta(sid)
+                        except Exception as e:
+                            print("No s'ha pogut desar la ruta", sid, e, flush=True)
                     print(time.strftime("%H:%M:%S"), "Sincronització de", disp, r, flush=True)
                     return self.envia(200, r)
                 d = self.cos_json()
@@ -583,6 +775,13 @@ def fes_handler(app):
                 if u.path == "/api/torre/esborra": return self.envia(200, app.esborra_torre(int(d["id"])))
                 if u.path == "/api/torre/fusiona": return self.envia(200, app.fusiona_torres(d["de"], d["a"]))
                 if u.path == "/api/enllac": return self.envia(200, app.enllac(d))
+                if u.path == "/api/sessio/nom": return self.envia(200, app.nom_sessio(d["id"], d.get("nom", "")))
+                if u.path == "/api/sessio/arxiva": return self.envia(200, app.arxiva_sessio(d["id"]))
+                if u.path == "/api/sessio/importa": return self.envia(200, app.importa_ruta(d["text"], d.get("fitxer", "ruta.csv")))
+                if u.path == "/api/sessio/fitxers":
+                    with app.b.con() as c:
+                        ids = [r[0] for r in c.execute("SELECT id FROM sessions WHERE arxivada=0 OR arxivada IS NULL")]
+                    return self.envia(200, {"fitxers": [app.desa_fitxer_ruta(i) for i in ids]})
                 if u.path == "/api/enllac/treu": return self.envia(200, app.treu_enllac(d))
                 return self.envia(404, {"error": "no trobat"})
             except Exception as e:
@@ -604,6 +803,13 @@ def main():
     os.makedirs(a.dades, exist_ok=True)
     base = Base(os.path.join(a.dades, "netmonitor.db"))
     app = App(base)
+    with base.con() as c:
+        pendents = [r[0] for r in c.execute("SELECT id FROM sessions WHERE (arxivada=0 OR arxivada IS NULL) AND fitxer IS NULL")]
+    for sid in pendents:
+        try:
+            app.desa_fitxer_ruta(sid)
+        except Exception as e:
+            print("No s'ha pogut desar la ruta", sid, e)
     srv = ThreadingHTTPServer(("0.0.0.0", PORT), fes_handler(app))
     print("EbreLand Cel·les PC", VERSIO)
     print("Base de dades:", base.ruta)

@@ -81,6 +81,7 @@
       <label><input type="checkbox" id="nomesMov"> Només Movistar</label>
       <label><input type="checkbox" id="veureDesm"> Desmantellades</label>
       <button class="btn" id="novaTorre" style="margin:0 0 0 auto">+ Torre nova</button>
+      <label style="flex:1 1 100%">Mida de les icones <input type="range" id="mida" min="0.7" max="2.2" step="0.1" style="vertical-align:middle;width:150px"></label>
     </div>
     <div class="llista" id="llista"></div>
   </aside>
@@ -139,8 +140,9 @@ async function carregaInfo() {
 }
 
 // ---------------- icones de torre ----------------
+let MIDA = 1.3; try { MIDA = parseFloat(localStorage.getItem('mida')) || 1.3; } catch (e) {}
 function iconaTorre(t) {
-  const ops = opsDe(t), r = 13, c = 18, n = ops.length;
+  const ops = opsDe(t), r = 13, c = 18, n = ops.length, px = Math.round(36 * MIDA);
   let cos = '';
   const off = t.estat === 'apagada' || t.estat === 'desmantellada';
   if (off || n <= 1) {
@@ -172,8 +174,8 @@ function iconaTorre(t) {
   else if (sup) cos += `<circle cx="${c}" cy="${c}" r="${r + 3}" fill="none" stroke="#EF9F27" stroke-width="3.5"/>`;
   else if (meva) cos += `<circle cx="${c}" cy="${c}" r="${r + 3}" fill="none" stroke="#7F77DD" stroke-width="3.5"/>`;
   const nom = mapa.getZoom() >= 15 ? `<div class="ico-nom">${esc(titolTorre(t))}</div>` : '';
-  return L.divIcon({className: 'ico', iconSize: [36, 36], iconAnchor: [18, 18],
-    html: `<div style="position:relative;width:36px;height:36px"><svg width="36" height="36" viewBox="0 0 36 36">${cos}</svg>${nom}</div>`});
+  return L.divIcon({className: 'ico', iconSize: [px, px], iconAnchor: [px / 2, px / 2],
+    html: `<div style="position:relative;width:${px}px;height:${px}px"><svg width="${px}" height="${px}" viewBox="0 0 36 36">${cos}</svg>${nom}</div>`});
 }
 
 function pintaTorres() {
@@ -239,10 +241,34 @@ function obreTorre(id, editant) {
       <span class="xip ${n.estat === 'confirmada' ? 'x-conf' : 'x-sup'}">${n.estat}</span></span>
       <span>${n.estat !== 'confirmada' ? `<button class="btn" onclick="enllaca('${n.node}',${t.id},'confirmada')">Confirma</button>` : ''}
       <button class="btn r" onclick="treuEnllac('${n.node}',true)">No és</button></span></div>`).join('') : '<div class="ajuda">Cap encara.</div>'}
+    <h3 style="margin-top:14px;font-size:15px">Canals (cel·les)</h3>
+    <div id="canals" class="ajuda" style="padding:0">${t.nodes.length ? 'Carregant…' : 'Enllaça-hi algun eNB o gNB per veure els seus canals.'}</div>
     <div class="peu"><button class="btn g" onclick="tancaPanell()">Tanca</button></div>`;
   if (editant) setTimeout(() => $('#tNom').focus(), 50);
+  if (t.nodes.length) carregaCanals(t.id);
 }
 window.obreTorre = obreTorre;
+async function carregaCanals(id) {
+  const cs = await api('/api/canals?id=' + id);
+  const el = $('#canals'); if (!el) return;
+  if (!cs.length) { el.textContent = 'Encara no hi ha canals coneguts.'; return; }
+  el.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:12px;color:var(--navy)">
+    <tr style="color:var(--grey);text-align:left"><th>Cell ID</th><th>Tec · banda</th><th>Sect.</th><th>PCI</th><th>Vist</th><th>Millor</th></tr>
+    ${cs.map(x => `<tr style="border-top:1px solid var(--line);cursor:pointer;${x.n ? '' : 'color:#9AA6B8'}" title="${x.origen === 'excel' ? 'A l\'Excel' : 'Detectada per l\'app'}${x.n ? ' · clic per veure on s\'ha rebut' : ' · encara no captada'}" onclick="${x.n ? `mostraCella(${x.cell_id})` : ''}">
+      <td>${x.cell_id}</td><td>${esc(x.tec)} ${esc(x.banda || '')}</td><td>${x.sector}</td><td>${x.pci ?? '–'}</td><td>${x.n ? x.n + '×' : 'no'}</td><td>${x.millor ?? '–'}</td></tr>`).join('')}
+  </table><div style="margin-top:4px">En gris: a l'Excel però encara no captades. Clic en una fila per veure on s'ha rebut.</div>`;
+}
+window['mostraCella'] = async cell => {
+  const pts = await api('/api/punts?cell=' + cell + '&limit=20000');
+  capaPunts.clearLayers();
+  const b = [];
+  for (const x of pts) {
+    const s = x.rsrp ?? x.dbm;
+    L.circleMarker([x.lat, x.lon], {radius: 5, weight: 1, color: '#fff', fillColor: colorSenyal(s), fillOpacity: .95}).bindPopup(popupPunt(x)).addTo(capaPunts);
+    b.push([x.lat, x.lon]);
+  }
+  if (b.length) mapa.fitBounds(b, {padding: [40, 40], maxZoom: 16});
+};
 window.tancaPanell = () => { $('#panell').style.display = 'none'; capaExtra.clearLayers(); };
 
 window.desaTorre = async id => {
@@ -348,17 +374,49 @@ window.enllaca = async (node, torre, estat) => { await api('/api/enllac', {node,
 window.treuEnllac = async (node, rebutja) => { await api('/api/enllac/treu', {node, rebutja}); await recarrega(); obreNode(node); };
 
 // ---------------- sortides ----------------
-window.obreSortida = async id => {
-  sel = 's' + id; pintaLlista();
-  const pts = await api('/api/punts?sessio=' + id + '&limit=50000');
-  capaPunts.clearLayers(); capaExtra.clearLayers(); $('#panell').style.display = 'none';
+let VISIBLES = new Set(); try { VISIBLES = new Set(JSON.parse(localStorage.getItem('rutes') || '[]')); } catch (e) {}
+const capaRutes = L.layerGroup().addTo(mapa);
+const desaVisibles = () => { try { localStorage.setItem('rutes', JSON.stringify([...VISIBLES])); } catch (e) {} };
+async function pintaRutes(zoom) {
+  capaRutes.clearLayers();
   const b = [];
-  for (const x of pts.reverse()) {
-    L.circleMarker([x.lat, x.lon], {radius: 5, weight: 1, color: '#fff', fillColor: colorNode(x.node), fillOpacity: .95})
-      .bindPopup(popupPunt(x) + `<br><a href="#" onclick="obreNode('${x.node}');return false">Veure aquest lloc</a>`).addTo(capaPunts);
-    b.push([x.lat, x.lon]);
+  for (const id of VISIBLES) {
+    const pts = await api('/api/punts?sessio=' + id + '&limit=50000');
+    for (const x of pts.reverse()) {
+      L.circleMarker([x.lat, x.lon], {radius: 4.5, weight: 1, color: '#fff', fillColor: colorNode(x.node), fillOpacity: .95})
+        .bindPopup(popupPunt(x) + `<br><a href="#" onclick="obreNode('${x.node}');return false">Veure aquest lloc</a>`).addTo(capaRutes);
+      b.push([x.lat, x.lon]);
+    }
   }
-  if (b.length) mapa.fitBounds(b, {padding: [30, 30]});
+  if (zoom && b.length) mapa.fitBounds(b, {padding: [30, 30]});
+}
+window.alternaRuta = async (id, ev) => {
+  if (ev) ev.stopPropagation();
+  if (VISIBLES.has(id)) VISIBLES.delete(id); else VISIBLES.add(id);
+  desaVisibles(); pintaLlista(); await pintaRutes(VISIBLES.has(id));
+};
+window.nomRuta = async (id, ev) => {
+  ev.stopPropagation();
+  const s = SESSIONS.find(x => x.id === id);
+  const nom = prompt('Nom de la ruta:', s.nom || ''); if (nom === null) return;
+  await api('/api/sessio/nom', {id, nom}); await recarrega();
+};
+window.arxivaRuta = async (id, ev) => {
+  ev.stopPropagation();
+  if (!confirm('La ruta es desarà al seu fitxer (carpeta "rutes") i es traurà de la llista. El que ja s\'ha après (torres, enllaços, cel·les) es manté. La pots recuperar amb "Importa ruta". Continuo?')) return;
+  const r = await api('/api/sessio/arxiva', {id});
+  VISIBLES.delete(id); desaVisibles(); await recarrega(); await pintaRutes();
+  alert('Ruta arxivada al fitxer: rutes\\' + r.fitxer);
+};
+window.importaRuta = () => {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.csv';
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    const r = await api('/api/sessio/importa', {text: await f.text(), fitxer: f.name});
+    VISIBLES.add(r.sessio); desaVisibles(); await recarrega(); await pintaRutes(true);
+    alert(r.lectures + ' lectures importades.');
+  };
+  inp.click();
 };
 
 // ---------------- llista lateral ----------------
@@ -387,11 +445,22 @@ function pintaLlista() {
     }
     if (f.length > 400) h += `<div class="ajuda">… i ${f.length - 400} més. Fes servir la cerca.</div>`;
   } else {
-    if (!SESSIONS.length) h = '<div class="ajuda">Encara no hi ha sortides.</div>';
-    for (const s of SESSIONS) {
+    h = '<div style="padding:8px 12px"><button class="btn" style="margin:0" onclick="importaRuta()">Importa ruta…</button></div>';
+    const act = SESSIONS.filter(s => !s.arxivada), arx = SESSIONS.filter(s => s.arxivada);
+    if (!act.length) h += '<div class="ajuda">Encara no hi ha sortides.</div>';
+    for (const s of act) {
       const dur = s.final ? Math.round((s.final - s.inici) / 60000) + ' min' : '';
-      h += `<div class="item ${sel === 's' + s.id ? 'sel' : ''}" onclick="obreSortida(${s.id})"><b>${hora(s.inici)}</b>
-        <small>${s.n} lectures · ${s.nodes} llocs diferents ${dur ? '· ' + dur : ''}</small></div>`;
+      const fx = s.fitxer ? encodeURIComponent(s.fitxer) : '';
+      h += `<div class="item ${VISIBLES.has(s.id) ? 'sel' : ''}" onclick="alternaRuta(${s.id})">
+        <label onclick="event.stopPropagation()"><input type="checkbox" ${VISIBLES.has(s.id) ? 'checked' : ''} onchange="alternaRuta(${s.id})"> <b>${esc(s.nom || hora(s.inici))}</b></label>
+        <small>${s.nom ? hora(s.inici) + ' · ' : ''}${s.n} lectures · ${s.nodes} llocs ${dur ? '· ' + dur : ''}</small>
+        <small><a href="#" onclick="nomRuta(${s.id}, event);return false">Posa nom</a> ·
+        ${fx ? `<a href="/rutes/${fx}" onclick="event.stopPropagation()">CSV</a> · <a href="/rutes/${fx.replace(/\.csv$/, '.gpx')}" onclick="event.stopPropagation()">GPX</a> ·` : ''}
+        <a href="#" style="color:var(--red)" onclick="arxivaRuta(${s.id}, event);return false">Arxiva</a></small></div>`;
+    }
+    if (arx.length) {
+      h += '<div class="ajuda" style="font-weight:700">Arxivades (només al fitxer)</div>';
+      for (const s of arx) h += `<div class="item" style="color:var(--grey)"><b>${esc(s.nom || hora(s.inici))}</b><small>Fitxer: rutes\\${esc(s.fitxer || '')}</small></div>`;
     }
   }
   l.innerHTML = h;
@@ -401,11 +470,14 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   tab = b.dataset.t; pintaLlista();
 });
 $('#cerca').oninput = pintaLlista;
+$('#mida').value = MIDA;
+$('#mida').oninput = e => { MIDA = parseFloat(e.target.value); try { localStorage.setItem('mida', MIDA); } catch (x) {} pintaTorres(); };
 $('#nomesMov').onchange = $('#veureDesm').onchange = () => { pintaTorres(); pintaLlista(); };
 
 async function recarrega() {
   [TORRES, NODES, SESSIONS, LOGOS] = await Promise.all([api('/api/torres'), api('/api/nodes'), api('/api/sessions'), api('/api/logos')]);
   pintaTorres(); pintaLlista();
+  if (!pintaRutes.fet) { pintaRutes.fet = true; pintaRutes(); }
   const i = await carregaInfo();
   darreraSync = i.darrera_sync[0]?.id ?? null;
 }
@@ -414,7 +486,7 @@ setInterval(async () => {
   try {
     const i = await api('/api/info');
     const s = i.darrera_sync[0]?.id ?? null;
-    if (s !== darreraSync) await recarrega();
+    if (s !== darreraSync) { await recarrega(); await pintaRutes(); }
   } catch (e) {}
 }, 8000);
 recarrega().catch(e => alert('Error: ' + e.message));

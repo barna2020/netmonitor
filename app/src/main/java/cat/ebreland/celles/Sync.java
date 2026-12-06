@@ -33,6 +33,7 @@ public final class Sync {
 
         // 1. Còpia neta de la base de dades
         Db db = Db.get(c);
+        long maxEnviat = db.maxLectura();
         File copia = new File(c.getCacheDir(), "envia.db");
         if (copia.exists()) copia.delete();
         db.getWritableDatabase().execSQL("VACUUM INTO '" + copia.getAbsolutePath() + "'");
@@ -66,6 +67,8 @@ public final class Sync {
         JSONObject d = new JSONObject(llegeix(g.getInputStream()));
         g.disconnect();
         int nt = aplica(db.getWritableDatabase(), d);
+        Config.posa(c, "darrer_enviat", maxEnviat);
+        db.getWritableDatabase().delete("esborrades", null, null);
 
         return r1.optInt("lectures_noves") + " lectures noves al PC · " + nt + " torres actualitzades al mòbil";
     }

@@ -125,7 +125,8 @@ public class RecordingService extends Service {
             boolean enMoviment = darreraPos != null && darreraPos.hasSpeed() && darreraPos.getSpeed() > 1f;
             long dt = ara - tempsDesat;
             float dist = (darreraPos != null && posDesada != null) ? darreraPos.distanceTo(posDesada) : 0;
-            desa = enMoviment ? (dt >= 5000 || dist >= 20) : dt >= 30000;
+            desa = enMoviment ? (dt >= Config.segMoviment(this) * 1000L || dist >= Config.metresMoviment(this))
+                    : dt >= Config.segAturat(this) * 1000L;
         }
         if (!desa) return;
 
@@ -137,10 +138,18 @@ public class RecordingService extends Service {
         } else {
             Db.Ident id = db.identifica(serv, darreraPos);
             llocActual = (id.lloc.isEmpty() ? "Desconeguda" : id.lloc) + " · " + xarxa;
+            boolean veines = Config.desaVeines(this);
             for (CellObs o : celles) {
                 if (o == serv) db.desaLectura(sessio, ara, darreraPos, o, id.lloc, xarxa, id);
-                else db.desaLectura(sessio, ara, darreraPos, o, "", "", null);
-                if (db.anotaVista(o, darreraPos, ara)) novesCelles++;
+                else if (veines) db.desaLectura(sessio, ara, darreraPos, o, "", "", null);
+                else continue;
+                if (db.anotaVista(o, darreraPos, ara)) {
+                    novesCelles++;
+                    if (Config.soCellaNova(this)) {
+                        try { new android.media.ToneGenerator(android.media.AudioManager.STREAM_NOTIFICATION, 80)
+                                .startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 300); } catch (Exception ignored) {}
+                    }
+                }
             }
         }
         lectures++;
