@@ -93,7 +93,22 @@ public class CellObs {
         }
         // la registrada primer
         out.sort((a, b) -> Boolean.compare(b.registrada, a.registrada));
+        if (!out.isEmpty() && out.get(0).registrada) netejaEnganxats(out.get(0));
         return out;
+    }
+
+    // Valors que el mòbil de vegades deixa "enganxats" de la cel·la anterior
+    private static long taId = -2, pciId = -2;
+    private static int taVell = NA, pciVell = NA;
+
+    private static synchronized void netejaEnganxats(CellObs s) {
+        int ta = s.ta, pci = s.pci;
+        // Mateix TA que la cel·la anterior just després de canviar de cel·la: no és fiable
+        if (ta != NA && ta == taVell && s.id != taId) s.ta = NA;
+        taVell = ta; taId = s.id;
+        // En 5G, mateix PCI que la cel·la anterior amb un NCI diferent: tampoc
+        if (s.tec.equals("NR") && pci != NA && pci == pciVell && s.id != pciId) s.pci = NA;
+        pciVell = pci; pciId = s.id;
     }
 
     private static CellObs converteix(CellInfo ci) {
@@ -118,7 +133,7 @@ public class CellObs {
             long nci = id.getNci();
             if (nci != Long.MAX_VALUE && nci > 0) { o.id = nci; o.lloc = nci >> 14; o.sector = (int) (nci & 16383); }
             o.pci = id.getPci(); o.tac = id.getTac(); o.arfcn = id.getNrarfcn();
-            o.banda = Bands.nr(Build.VERSION.SDK_INT >= 30 ? id.getBands() : null);
+            o.banda = Bands.nr(o.arfcn, Build.VERSION.SDK_INT >= 30 ? id.getBands() : null);
             o.rsrp = s.getSsRsrp(); o.rsrq = s.getSsRsrq(); o.sinr = s.getSsSinr();
             if (Build.VERSION.SDK_INT >= 34) o.ta = s.getTimingAdvanceMicros();
             o.dbm = s.getDbm();

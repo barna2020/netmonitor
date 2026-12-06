@@ -540,4 +540,62 @@ public class Db extends SQLiteOpenHelper {
         }
         return out;
     }
+
+    /** Veïna sense identificador: busca una cel·la ja vista amb el mateix PCI i canal, la més propera. Torna {id, nom} o null. */
+    public String[] identificaVeina(CellObs o, Location pos) {
+        if (o.pci == CellObs.NA || o.arfcn == CellObs.NA) return null;
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT id, lat, lon FROM celles WHERE pci=? AND arfcn=? AND lat IS NOT NULL",
+                new String[]{String.valueOf(o.pci), String.valueOf(o.arfcn)})) {
+            long millor = -1; double dmin = 1e18;
+            while (c.moveToNext()) {
+                double d = 0;
+                if (pos != null) {
+                    float[] r = new float[1];
+                    Location.distanceBetween(pos.getLatitude(), pos.getLongitude(), c.getDouble(1), c.getDouble(2), r);
+                    d = r[0];
+                }
+                if (d < dmin) { dmin = d; millor = c.getLong(0); }
+            }
+            if (millor < 0 || dmin > 30000) return null;
+            CellObs f = new CellObs();
+            f.tec = o.tec; f.id = millor; f.mnc = "07";
+            if (o.tec.equals("NR")) { f.lloc = millor >> 14; f.sector = (int) (millor & 16383); }
+            else if (o.tec.equals("LTE")) { f.enb = (int) (millor >> 8); f.sector = (int) (millor & 255); f.lloc = f.enb; }
+            Ident id = identifica(f, null);
+            String nom = id.torre != null ? id.torre.titol() : id.lloc;
+            return new String[]{f.node(), nom == null ? "" : nom};
+        }
+    }
+
+    /** Bandes conegudes (captades o de l'Excel) de les estacions enllaçades a una torre: "n78", "800"... */
+    public List<String[]> bandesTorre(long torre) {
+        java.util.LinkedHashMap<String, String> out = new java.util.LinkedHashMap<>();
+        for (String node : nodesNomes(torre)) {
+            long num;
+            try { num = Long.parseLong(node.substring(2)); } catch (Exception e) { continue; }
+            boolean nr = node.startsWith("G:");
+            if (!nr && !node.startsWith("E:")) continue;
+            long lo = nr ? num << 14 : num << 8, hi = nr ? lo + 16383 : lo + 255;
+            try (Cursor c = getReadableDatabase().rawQuery("SELECT id FROM celles WHERE id BETWEEN ? AND ?",
+                    new String[]{String.valueOf(lo), String.valueOf(hi)})) {
+                while (c.moveToNext()) {
+                    long id = c.getLong(0);
+                    String b = null;
+                    if (nr) {
+                        int k = (int) ((id & 16383) / 1000);
+                        b = k == 0 ? "n78" : k == 1 ? "n28" : k == 2 ? "n1" : null;
+                    } else {
+                        int u = (int) (id & 255) % 10;
+                        String[] m = {"1800", "800", "2600", "900", "2100", "700"};
+                        b = u < m.length ? m[u] : null;
+                    }
+                    if (b != null) out.put((nr ? "5G " : "4G ") + b, nr ? "5G" : "4G");
+                }
+            }
+        }
+        List<String[]> l = new ArrayList<>();
+        for (java.util.Map.Entry<String, String> e : out.entrySet()) l.add(new String[]{e.getKey().substring(3), e.getValue()});
+        l.sort((a, b) -> a[1].equals(b[1]) ? 0 : a[1].equals("5G") ? -1 : 1);
+        return l;
+    }
 }

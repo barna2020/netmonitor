@@ -9,9 +9,9 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <application android:label="EbreLand Cel·les" android:allowBackup="false" android:usesCleartextTraffic="true"
+    <application android:label="Netmonitor" android:allowBackup="false" android:usesCleartextTraffic="true"
         android:icon="@drawable/ic_celles"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@android:style/Theme.Material.NoActionBar">
         <service android:name=".RecordingService" android:exported="false" android:foregroundServiceType="location"/>
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|keyboardHidden">

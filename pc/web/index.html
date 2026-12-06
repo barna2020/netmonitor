@@ -661,7 +661,7 @@ async function pintaMobil() {
       <div class="ajuda" style="margin-top:6px">Els canvis s'envien al mòbil la propera vegada que contacti (uns segons).</div></div>
     <div class="sec">Rutes al mòbil</div>
     ${rutes.length ? rutes.map(rt => `<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>${hora(rt.inici)}</b><div class="mut">${rt.lectures} lectures · ${rt.enviada ? 'ja al PC' : '<b>encara no enviada</b>'}</div></div>
-      <button class="btn r" onclick="if(confirm('Esborro aquesta ruta del mòbil?${rt.enviada ? '' : ' ENCARA NO ÉS AL PC!'}'))ordre({ordre:'esborra_ruta', id:${rt.id}})">Esborra</button></div>`).join('') : '<div class="ajuda">Cap.</div>'}
+      <button class="btn r" onclick="if(confirm('Esborro aquesta ruta del mòbil?${rt.enviada ? '' : ' ENCARA NO ÉS AL PC!'}'))ordre({ordre:'esborra_ruta', ruta:${rt.id}})">Esborra</button></div>`).join('') : '<div class="ajuda">Cap.</div>'}
     <div class="sec">Ordres enviades</div>
     ${r.ordres.slice(0, 6).map(o => { const d = JSON.parse(o.ordre); return `<div class="mut">${hora(o.temps)} · ${esc(d.ordre)}${d.clau ? ' ' + esc(d.clau) + '=' + esc(d.valor) : ''} · ${o.lliurada ? (o.resultat ? esc(o.resultat) : 'lliurada') : 'pendent'}</div>`; }).join('') || '<div class="ajuda">Cap.</div>'}`;
 }

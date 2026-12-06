@@ -830,7 +830,7 @@ class App:
                 c.execute("UPDATE mobil_ordres SET lliurada=? WHERE id=?", (int(time.time() * 1000), o["id"]))
             for r in d.get("resultats") or []:
                 c.execute("UPDATE mobil_ordres SET resultat=? WHERE id=?", (str(r.get("resultat", "")), int(r.get("id", 0))))
-        return {"ordres": [{"id": o["id"], **json.loads(o["ordre"])} for o in ordres]}
+        return {"ordres": [{**json.loads(o["ordre"]), "id": o["id"]} for o in ordres]}
 
     def mobil_consulta(self):
         with self.b.con() as c:

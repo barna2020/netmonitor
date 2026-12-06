@@ -16,7 +16,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-/** Exporta les taules a CSV (obribles amb Excel) a Baixades/EbreLandCelles. */
+/** Exporta les taules a CSV (obribles amb Excel) a Baixades/Netmonitor. */
 public final class Exporter {
     private Exporter() {}
 
@@ -38,7 +38,7 @@ public final class Exporter {
         int n3 = escriu(c, "torres_enllacades_" + marca + ".csv",
                 "SELECT e.node AS lloc_id, e.estat, t.id AS torre, t.nom, t.municipi, t.adreca, t.lat, t.lon, t.operadors, "
                         + "datetime(e.temps/1000,'unixepoch','localtime') AS data FROM enllacos e LEFT JOIN torres t ON t.id=e.torre ORDER BY e.node");
-        return n1 + " lectures, " + n3 + " enllaços de torre i " + n2 + " cel·les exportades a Baixades/EbreLandCelles";
+        return n1 + " lectures, " + n3 + " enllaços de torre i " + n2 + " cel·les exportades a Baixades/Netmonitor";
     }
 
     private static int escriu(Context c, String nom, String sql) throws Exception {
@@ -46,7 +46,7 @@ public final class Exporter {
         ContentValues v = new ContentValues();
         v.put(MediaStore.Downloads.DISPLAY_NAME, nom);
         v.put(MediaStore.Downloads.MIME_TYPE, "text/csv");
-        v.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/EbreLandCelles");
+        v.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Netmonitor");
         Uri uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
         if (uri == null) throw new Exception("No s'ha pogut crear " + nom);
         int files = 0;

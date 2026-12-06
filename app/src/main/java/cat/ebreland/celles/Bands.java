@@ -13,8 +13,9 @@ public final class Bands {
     };
 
     public static int lteNum(int earfcn, int[] bands) {
-        if (bands != null && bands.length > 0) return bands[0];
+        // El canal mana: la llista de bandes que dona el mòbil de vegades és d'una altra cel·la
         for (int[] b : LTE) if (earfcn >= b[2] && earfcn <= b[3]) return b[0];
+        if (bands != null && bands.length > 0) return bands[0];
         return -1;
     }
 
@@ -28,6 +29,21 @@ public final class Bands {
         if (n < 0) return "";
         int m = mhz(n);
         return (m > 0 ? m + " " : "") + "(B" + n + ")";
+    }
+
+    // banda NR, NR-ARFCN mínim, màxim
+    private static final int[][] NR = {
+            {78, 620000, 653333}, {28, 151600, 160600}, {1, 422000, 434000}, {3, 361000, 376000},
+            {7, 524000, 538000}, {20, 158200, 164200}, {258, 2016667, 2070832}
+    };
+
+    /** Banda 5G a partir del canal (NR-ARFCN); si no es pot, la que diu el mòbil. */
+    public static String nr(int arfcn, int[] bands) {
+        for (int[] b : NR) if (arfcn >= b[1] && arfcn <= b[2]) {
+            // n28 i n20 se solapen: a Espanya el 156510 és n28
+            return nr(new int[]{b[0] == 20 && arfcn < 160600 ? 28 : b[0]});
+        }
+        return nr(bands);
     }
 
     public static String nr(int[] bands) {

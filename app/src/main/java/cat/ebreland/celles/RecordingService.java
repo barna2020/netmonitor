@@ -72,6 +72,7 @@ public class RecordingService extends Service {
         lm = getSystemService(LocationManager.class);
         tm = getSystemService(TelephonyManager.class);
         Xarxa.inicia(this);
+        Remot.inicia(this);
         try {
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, ll, Looper.getMainLooper());
         } catch (Exception ignored) {}
@@ -137,6 +138,7 @@ public class RecordingService extends Service {
             llocActual = "Sense servei";
         } else {
             Db.Ident id = db.identifica(serv, darreraPos);
+            Remot.posaCella(this, serv, id, darreraPos);
             llocActual = (id.lloc.isEmpty() ? "Desconeguda" : id.lloc) + " · " + xarxa;
             boolean veines = Config.desaVeines(this);
             for (CellObs o : celles) {
@@ -164,7 +166,7 @@ public class RecordingService extends Service {
         PendingIntent pi = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class),
                 PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, CANAL)
-                .setContentTitle("EbreLand Cel·les · gravant")
+                .setContentTitle("Netmonitor · gravant")
                 .setContentText(text)
                 .setSmallIcon(R.drawable.ic_celles)
                 .setContentIntent(pi)
