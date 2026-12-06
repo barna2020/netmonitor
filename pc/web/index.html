@@ -21,8 +21,8 @@
   .tabs { display:flex; border-bottom:1px solid var(--line); }
   .tabs button { flex:1; padding:11px; border:0; background:#fff; font-weight:600; color:var(--grey); cursor:pointer; font-size:14px; }
   .tabs button.on { color:var(--green); box-shadow: inset 0 -3px 0 var(--green); }
-  .filtre { padding:8px 10px; border-bottom:1px solid var(--line); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-  .filtre input[type=search] { flex:1; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font-size:14px; min-width:120px; }
+  .filtre { padding:8px 10px; border-bottom:1px solid var(--line); display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:13px; }
+  .filtre input[type=search] { flex:1 1 100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font-size:14px; }
   .llista { overflow:auto; flex:1; }
   .item { padding:9px 12px; border-bottom:1px solid var(--line); cursor:pointer; }
   .item:hover { background:#F7FAFD; }
@@ -31,22 +31,31 @@
   .item small { color:var(--grey); display:block; font-size:12px; margin-top:2px; }
   .xip { display:inline-block; font-size:11px; font-weight:700; border-radius:10px; padding:1px 7px; margin-left:4px; color:#fff; }
   .x-conf { background:var(--green); } .x-sup { background:var(--amber); } .x-no { background:#9AA6B8; } .x-off { background:var(--red); }
+  .mapwrap { position:relative; flex:1; display:flex; }
   #mapa { flex:1; }
-  #panell { position:absolute; right:12px; top:12px; z-index:1000; width:360px; max-height:calc(100% - 24px); overflow:auto;
+  #panell { position:absolute; right:12px; top:12px; z-index:1000; width:370px; max-height:calc(100% - 24px); overflow:auto;
     background:#fff; border-radius:14px; box-shadow:0 8px 28px rgba(19,36,61,.22); padding:14px 16px; display:none; font-size:14px; }
-  #panell h3 { margin:0 0 6px; font-size:17px; }
+  #panell h3 { margin:0 26px 6px 0; font-size:17px; }
   #panell .tanca { position:absolute; right:10px; top:8px; border:0; background:none; font-size:20px; cursor:pointer; color:var(--grey); }
-  label { display:block; font-size:12px; color:var(--grey); margin-top:8px; }
-  input[type=text], textarea, select { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font:inherit; }
-  .btn { border:1px solid #C9D3E1; background:#fff; color:var(--green); border-radius:9px; padding:7px 11px; font-weight:600; cursor:pointer; font-size:13px; margin:6px 4px 0 0; }
+  label.l { display:block; font-size:12px; color:var(--grey); margin-top:9px; }
+  input[type=text], input[type=number], textarea, select { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  .ops { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:4px; }
+  .ops label { display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .ops i { width:12px; height:12px; border-radius:6px; display:inline-block; }
+  .dos { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; }
+  .btn { border:1px solid #C9D3E1; background:#fff; color:var(--green); border-radius:9px; padding:7px 11px; font-weight:600; cursor:pointer; font-size:13px; margin:8px 4px 0 0; }
   .btn.p { background:var(--green); color:#fff; border-color:var(--green); }
   .btn.r { color:var(--red); }
-  .fila { display:flex; justify-content:space-between; gap:8px; padding:4px 0; border-bottom:1px solid var(--line); }
-  .fila span:first-child { color:var(--grey); }
-  .mapwrap { position:relative; flex:1; display:flex; }
+  .btn.g { color:var(--grey); }
+  .fila { display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px solid var(--line); }
+  .fila > span:first-child { color:var(--grey); }
+  .fila > span:last-child { text-align:right; }
+  .peu { display:flex; justify-content:flex-end; border-top:1px solid var(--line); margin-top:12px; padding-top:4px; }
   .ajuda { font-size:12px; color:var(--grey); padding:8px 12px; }
-  .llegenda { position:absolute; left:12px; bottom:22px; z-index:900; background:#fff; border-radius:10px; padding:8px 10px; font-size:12px; box-shadow:0 2px 8px rgba(0,0,0,.15); }
-  .llegenda i { display:inline-block; width:11px; height:11px; border-radius:6px; margin:0 4px 0 10px; vertical-align:-1px; }
+  .llegenda { position:absolute; left:12px; bottom:22px; z-index:900; background:#fff; border-radius:10px; padding:8px 10px; font-size:12px; box-shadow:0 2px 8px rgba(0,0,0,.15); line-height:1.8; }
+  .llegenda i { display:inline-block; width:11px; height:11px; border-radius:6px; margin:0 4px 0 8px; vertical-align:-1px; }
+  .ico { background:none; border:0; }
+  .ico-nom { font-size:11px; font-weight:700; color:var(--navy); text-shadow:0 0 3px #fff, 0 0 3px #fff; white-space:nowrap; transform:translate(-50%, 0); position:absolute; left:50%; top:100%; }
 </style>
 </head>
 <body>
@@ -69,15 +78,19 @@
     </div>
     <div class="filtre">
       <input type="search" id="cerca" placeholder="Cerca…">
-      <label style="margin:0;font-size:13px;color:var(--navy)"><input type="checkbox" id="nomesMov" checked> Només Movistar</label>
-      <button class="btn" id="novaTorre" style="margin:0">+ Torre nova</button>
+      <label><input type="checkbox" id="nomesMov"> Només Movistar</label>
+      <label><input type="checkbox" id="veureDesm"> Desmantellades</label>
+      <button class="btn" id="novaTorre" style="margin:0 0 0 auto">+ Torre nova</button>
     </div>
     <div class="llista" id="llista"></div>
   </aside>
   <div class="mapwrap">
     <div id="mapa"></div>
     <div id="panell"></div>
-    <div class="llegenda">Torres:<i style="background:#13243D;border:2px solid #73E2B9"></i>Movistar<i style="background:#9AA6B8"></i>altres<i style="background:#D64545"></i>apagada<i style="background:#7B3FE4"></i>creada per tu</div>
+    <div class="llegenda">
+      <b>Operadors</b><i style="background:#0B6FB8"></i>Movistar<i style="background:#E60000"></i>Vodafone<i style="background:#FF7900"></i>Orange<i style="background:#00A3BF"></i>Digi<br>
+      <b>Vora</b><i style="border:3px solid #1D9E75;width:13px;height:13px"></i>confirmada<i style="border:3px solid #EF9F27;width:13px;height:13px"></i>suposada<i style="border:3px solid #7F77DD;width:13px;height:13px"></i>creada per tu<i style="background:#B4B2A9;border:2px dashed #E24B4A"></i>apagada
+    </div>
   </div>
 </main>
 <script>
@@ -88,74 +101,155 @@ const api = async (u, cos) => {
   if (!r.ok) throw new Error(j.error || r.status);
   return j;
 };
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const km = m => m == null ? '–' : (m >= 1000 ? (m/1000).toFixed(2).replace('.', ',') + ' km' : Math.round(m) + ' m');
 const hora = t => t ? new Date(t).toLocaleString('ca-ES') : '–';
+const OPS = [['Movistar','#0B6FB8','M'], ['Vodafone','#E60000','V'], ['Orange','#FF7900','O'], ['Digi','#00A3BF','D']];
 const PALETA = ['#2F80ED','#E0573A','#2BB58A','#9B51E0','#F2994A','#00A3BF','#D6336C','#6C8E00','#8D6E63','#1D3557','#C9A227','#5E60CE'];
 const colorNode = n => { let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) | 0; return PALETA[Math.abs(h) % PALETA.length]; };
 const colorSenyal = s => s == null ? '#888' : s >= -85 ? '#1E9E6A' : s >= -95 ? '#7BC043' : s >= -105 ? '#E0A100' : s >= -115 ? '#E0573A' : '#B03A2E';
+const opsDe = t => OPS.filter(o => (t.operadors || '').toLowerCase().includes(o[0].toLowerCase()));
+const ESTATS = {'': 'Activa', 'apagada': 'Apagada (existeix però no emet)', 'desmantellada': 'Desmantellada (ja no hi és)'};
+const ANTENES = ['', 'Panells', 'Verticals (omnidireccionals)', 'Parabòliques (radioenllaç)', 'Mixtes'];
+const SUPORTS = ['', 'Torre de gelosia', 'Pal / monopal', 'Terrat', 'Xemeneia / dipòsit', 'Altres'];
+// Regla de Movistar per al 5G SA: cel·la = codi de banda × 1000 + sector
+const nrCel = c => { if (c == null) return ''; const b = {0:'n78', 1:'n28', 2:'n1'}[Math.floor(c / 1000)]; return b ? `sector ${c % 1000} · ${b}` : ''; };
 
-let TORRES = [], NODES = [], SESSIONS = [], tab = 'llocs', sel = null, afegint = false;
-const mapa = L.map('mapa', {preferCanvas: true}).setView([40.818, 0.505], 12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(mapa);
+let TORRES = [], NODES = [], SESSIONS = [], LOGOS = {}, tab = 'llocs', sel = null, afegint = false, darreraSync = null;
+
+// ---------------- mapa i capes ----------------
+const mapa = L.map('mapa').setView([40.818, 0.505], 12);
+const capes = {
+  'OpenStreetMap': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}),
+  'Ortofoto PNOA (Espanya)': L.tileLayer('https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&VERSION=1.0.0&Layer=OI.OrthoimageCoverage&Style=default&Format=image/jpeg&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}', {maxZoom: 20, maxNativeZoom: 19, attribution: 'PNOA © IGN'}),
+  'Ortofoto ICGC (Catalunya)': L.tileLayer('https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/orto/MON3857NW/{z}/{x}/{y}.png', {maxZoom: 20, maxNativeZoom: 19, attribution: '© ICGC'}),
+  'Topogràfic ICGC (Catalunya)': L.tileLayer('https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/topografic/MON3857NW/{z}/{x}/{y}.png', {maxZoom: 20, maxNativeZoom: 19, attribution: '© ICGC'}),
+};
+let capaInicial = null; try { capaInicial = localStorage.getItem('capa'); } catch (e) {}
+if (!capes[capaInicial]) capaInicial = 'OpenStreetMap';
+capes[capaInicial].addTo(mapa);
+L.control.layers(capes, null, {position: 'topleft'}).addTo(mapa);
+mapa.on('baselayerchange', e => { try { localStorage.setItem('capa', e.name); } catch (x) {} });
 const capaTorres = L.layerGroup().addTo(mapa), capaPunts = L.layerGroup().addTo(mapa), capaExtra = L.layerGroup().addTo(mapa);
 
 async function carregaInfo() {
   const i = await api('/api/info');
   $('#info').textContent = `${i.lectures} lectures · ${i.sessions} sortides · ${i.torres} torres · ${i.enllacos} enllaços · Adreça per al mòbil: ${i.ips.map(x => x + ':' + i.port).join('  /  ') || '?'}`;
+  return i;
 }
 
-// ---------------- torres ----------------
+// ---------------- icones de torre ----------------
+function iconaTorre(t) {
+  const ops = opsDe(t), r = 13, c = 18, n = ops.length;
+  let cos = '';
+  const off = t.estat === 'apagada' || t.estat === 'desmantellada';
+  if (off || n <= 1) {
+    cos = `<circle cx="${c}" cy="${c}" r="${r}" fill="${off || n === 0 ? '#B4B2A9' : ops[0][1]}"/>`;
+  } else {
+    for (let i = 0; i < n; i++) {
+      const a0 = -Math.PI / 2 + i * 2 * Math.PI / n, a1 = a0 + 2 * Math.PI / n;
+      const x0 = c + r * Math.cos(a0), y0 = c + r * Math.sin(a0), x1 = c + r * Math.cos(a1), y1 = c + r * Math.sin(a1);
+      cos += `<path d="M${c} ${c} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${ops[i][1]}"/>`;
+    }
+  }
+  cos += `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#fff" stroke-width="2"/>`;
+  if (n === 1) {
+    const logo = !off && LOGOS[ops[0][0].toLowerCase()];
+    cos += logo ? `<clipPath id="cp${t.id}"><circle cx="${c}" cy="${c}" r="${r - 2}"/></clipPath><circle cx="${c}" cy="${c}" r="${r - 2}" fill="#fff"/><image href="${logo}" x="${c - r + 3}" y="${c - r + 3}" width="${2 * r - 6}" height="${2 * r - 6}" preserveAspectRatio="xMidYMid meet" clip-path="url(#cp${t.id})"/>`
+                : `<text x="${c}" y="${c + 4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Segoe UI, sans-serif">${ops[0][2]}</text>`;
+  } else if (n > 1 && !off) {
+    ops.forEach((o, i) => {
+      const a = -Math.PI / 2 + (i + .5) * 2 * Math.PI / n, x = c + (r * .58) * Math.cos(a), y = c + (r * .58) * Math.sin(a);
+      const logo = LOGOS[o[0].toLowerCase()];
+      cos += logo ? `<image href="${logo}" x="${(x - 5).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="10" height="10"/>`
+                  : `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Segoe UI, sans-serif">${o[2]}</text>`;
+    });
+  }
+  const meva = ['pc', 'mòbil', 'usuari'].includes(t.font);
+  const conf = t.nodes.some(x => x.estat === 'confirmada'), sup = t.nodes.length > 0;
+  if (off) cos += `<circle cx="${c}" cy="${c}" r="${r + 3}" fill="none" stroke="#E24B4A" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+  else if (conf) cos += `<circle cx="${c}" cy="${c}" r="${r + 3}" fill="none" stroke="#1D9E75" stroke-width="3.5"/>`;
+  else if (sup) cos += `<circle cx="${c}" cy="${c}" r="${r + 3}" fill="none" stroke="#EF9F27" stroke-width="3.5"/>`;
+  else if (meva) cos += `<circle cx="${c}" cy="${c}" r="${r + 3}" fill="none" stroke="#7F77DD" stroke-width="3.5"/>`;
+  const nom = mapa.getZoom() >= 15 ? `<div class="ico-nom">${esc(titolTorre(t))}</div>` : '';
+  return L.divIcon({className: 'ico', iconSize: [36, 36], iconAnchor: [18, 18],
+    html: `<div style="position:relative;width:36px;height:36px"><svg width="36" height="36" viewBox="0 0 36 36">${cos}</svg>${nom}</div>`});
+}
+
 function pintaTorres() {
   capaTorres.clearLayers();
-  const nm = $('#nomesMov').checked;
+  const nm = $('#nomesMov').checked, vd = $('#veureDesm').checked, b = mapa.getBounds().pad(0.3);
   for (const t of TORRES) {
-    const mov = (t.operadors || '').includes('Movistar');
-    if (nm && !mov) continue;
-    const meva = t.font === 'pc' || t.font === 'mòbil' || t.font === 'usuari';
-    const m = L.circleMarker([t.lat, t.lon], {
-      radius: mov ? 7 : 5, weight: 2.5,
-      color: t.estat === 'apagada' ? '#fff' : meva ? '#7B3FE4' : mov ? '#73E2B9' : '#fff',
-      fillColor: t.estat === 'apagada' ? '#D64545' : mov ? '#13243D' : '#9AA6B8', fillOpacity: 1
-    });
+    if (nm && !(t.operadors || '').includes('Movistar')) continue;
+    if (t.estat === 'desmantellada' && !vd) continue;
+    if (!b.contains([t.lat, t.lon])) continue;
+    const m = L.marker([t.lat, t.lon], {icon: iconaTorre(t), riseOnHover: true});
     m.bindTooltip(titolTorre(t) + (t.nodes.length ? ' · ' + t.nodes.map(n => n.node).join(', ') : ''));
     m.on('click', () => obreTorre(t.id));
     m.addTo(capaTorres);
   }
 }
+mapa.on('moveend', pintaTorres);
 const titolTorre = t => t.nom || ((t.municipi || '') + ' · ' + (t.adreca || ''));
 
-function obreTorre(id) {
+// ---------------- panell de torre ----------------
+function obreTorre(id, editant) {
   const t = TORRES.find(x => x.id === id); if (!t) return;
   capaExtra.clearLayers();
   const p = $('#panell');
   p.style.display = 'block';
-  p.innerHTML = `<button class="tanca" onclick="tancaPanell()">×</button>
-    <h3>${esc(titolTorre(t))}</h3>
-    <div class="fila"><span>Municipi</span><span>${esc(t.municipi)}</span></div>
-    <div class="fila"><span>Adreça</span><span>${esc(t.adreca)}</span></div>
-    <div class="fila"><span>Operadors</span><span>${esc(t.operadors)}</span></div>
-    <div class="fila"><span>Origen</span><span>${esc(t.font)}</span></div>
-    <label>Nom (el que tu coneixes)</label><input type="text" id="tNom" value="${esc(t.nom || '')}">
-    <label>Estat</label><select id="tEstat"><option value="">Activa</option><option value="apagada" ${t.estat === 'apagada' ? 'selected' : ''}>Apagada / no existeix</option></select>
-    <label>Operadors</label><input type="text" id="tOps" value="${esc(t.operadors || '')}">
-    <label>Notes</label><textarea id="tNotes" rows="2">${esc(t.notes || '')}</textarea>
-    <label>Posició</label><div style="font-size:13px" id="tPos">${t.lat.toFixed(6)}, ${t.lon.toFixed(6)}</div>
+  const ops = opsDe(t).map(o => o[0]);
+  const consulta = `
+    <div class="fila"><span>Operadors</span><span>${ops.join(', ') || '–'}</span></div>
+    <div class="fila"><span>Estat</span><span>${t.estat ? '<b style="color:var(--red)">' + esc(ESTATS[t.estat] || t.estat) + '</b>' : 'Activa'}</span></div>
+    <div class="fila"><span>Sectors</span><span>${t.sectors ?? '–'}</span></div>
+    <div class="fila"><span>Antenes</span><span>${esc(t.antenes || '–')}</span></div>
+    <div class="fila"><span>Suport</span><span>${esc(t.suport || '–')}</span></div>
+    <div class="fila"><span>Alçada</span><span>${t.alcada != null ? t.alcada + ' m' : '–'}</span></div>
+    ${t.notes ? `<div class="fila"><span>Notes</span><span>${esc(t.notes)}</span></div>` : ''}
+    <div class="fila"><span>Posició</span><span>${t.lat.toFixed(6)}, ${t.lon.toFixed(6)}</span></div>
+    <button class="btn p" onclick="obreTorre(${t.id}, true)">✏️ Edita</button>
+    <button class="btn" onclick="fusionaDialeg(${t.id})">Fusiona amb una altra…</button>`;
+  const opt = (llista, v) => llista.map(x => `<option ${x === (v || '') ? 'selected' : ''}>${esc(x)}</option>`).join('');
+  const edicio = `
+    <label class="l">Nom (el que tu coneixes)</label><input type="text" id="tNom" value="${esc(t.nom || '')}" placeholder="p. ex. Roquetes Autoscola">
+    <label class="l">Operadors</label>
+    <div class="ops">${OPS.map(o => `<label><input type="checkbox" class="tOp" value="${o[0]}" ${ops.includes(o[0]) ? 'checked' : ''}><i style="background:${o[1]}"></i>${o[0]}</label>`).join('')}</div>
+    <label class="l">Estat</label><select id="tEstat">${Object.entries(ESTATS).map(([k, v]) => `<option value="${k}" ${(t.estat || '') === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <div class="dos">
+      <div><label class="l">Sectors (zones)</label><select id="tSec">${['', 1, 2, 3, 4, 5, 6].map(x => `<option ${String(x) === String(t.sectors ?? '') ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div><label class="l">Alçada aprox. (m)</label><input type="number" id="tAlc" min="0" step="1" value="${t.alcada ?? ''}"></div>
+    </div>
+    <label class="l">Tipus d'antenes</label><select id="tAnt">${opt(ANTENES, t.antenes)}</select>
+    <label class="l">Suport</label><select id="tSup">${opt(SUPORTS, t.suport)}</select>
+    <label class="l">Notes</label><textarea id="tNotes" rows="2">${esc(t.notes || '')}</textarea>
+    <label class="l">Posició</label><div style="font-size:13px" id="tPos">${t.lat.toFixed(6)}, ${t.lon.toFixed(6)}</div>
     <button class="btn p" onclick="desaTorre(${t.id})">Desa</button>
+    <button class="btn" onclick="obreTorre(${t.id}, false)">Cancel·la</button>
     <button class="btn" onclick="mouTorre(${t.id})">Mou-la al mapa</button>
-    <button class="btn r" onclick="esborraTorre(${t.id})">Esborra</button>
+    <button class="btn r" onclick="esborraTorre(${t.id})">Esborra</button>`;
+  p.innerHTML = `<button class="tanca" title="Tanca" onclick="tancaPanell()">×</button>
+    <h3>${esc(titolTorre(t))}</h3>
+    <div class="fila"><span>Municipi</span><span>${esc(t.municipi || '–')}</span></div>
+    <div class="fila"><span>Adreça</span><span>${esc(t.adreca || '–')}</span></div>
+    <div class="fila"><span>Origen</span><span>${esc(t.font)}</span></div>
+    ${editant ? edicio : consulta}
     <h3 style="margin-top:14px;font-size:15px">Llocs enllaçats</h3>
     ${t.nodes.length ? t.nodes.map(n => `<div class="fila"><span><a href="#" onclick="obreNode('${n.node}');return false">${n.node}</a>
       <span class="xip ${n.estat === 'confirmada' ? 'x-conf' : 'x-sup'}">${n.estat}</span></span>
       <span>${n.estat !== 'confirmada' ? `<button class="btn" onclick="enllaca('${n.node}',${t.id},'confirmada')">Confirma</button>` : ''}
-      <button class="btn r" onclick="treuEnllac('${n.node}',true)">No és</button></span></div>`).join('') : '<div class="ajuda">Cap encara.</div>'}`;
+      <button class="btn r" onclick="treuEnllac('${n.node}',true)">No és</button></span></div>`).join('') : '<div class="ajuda">Cap encara.</div>'}
+    <div class="peu"><button class="btn g" onclick="tancaPanell()">Tanca</button></div>`;
+  if (editant) setTimeout(() => $('#tNom').focus(), 50);
 }
+window.obreTorre = obreTorre;
 window.tancaPanell = () => { $('#panell').style.display = 'none'; capaExtra.clearLayers(); };
 
 window.desaTorre = async id => {
   const pos = $('#tPos').textContent.split(',').map(Number);
-  await api('/api/torre', {id, nom: $('#tNom').value.trim(), estat: $('#tEstat').value, notes: $('#tNotes').value,
-    operadors: $('#tOps').value, lat: pos[0], lon: pos[1]});
+  const ops = [...document.querySelectorAll('.tOp:checked')].map(x => x.value).join(',');
+  await api('/api/torre', {id, nom: $('#tNom').value.trim(), estat: $('#tEstat').value, notes: $('#tNotes').value, operadors: ops,
+    sectors: $('#tSec').value, alcada: $('#tAlc').value, antenes: $('#tAnt').value, suport: $('#tSup').value, lat: pos[0], lon: pos[1]});
   await recarrega(); obreTorre(id);
 };
 window.mouTorre = id => {
@@ -165,16 +259,32 @@ window.mouTorre = id => {
   mk.on('dragend', () => { const ll = mk.getLatLng(); $('#tPos').textContent = ll.lat.toFixed(6) + ', ' + ll.lng.toFixed(6); });
 };
 window.esborraTorre = async id => {
-  if (!confirm('Segur que vols esborrar aquesta torre? Si només està apagada, millor marca-la com a apagada.')) return;
+  if (!confirm('Segur que vols esborrar aquesta torre? Si ja no existeix, millor marca-la com a "Desmantellada".')) return;
   await api('/api/torre/esborra', {id}); tancaPanell(); await recarrega();
 };
-$('#novaTorre').onclick = () => { afegint = true; mapa.getContainer().style.cursor = 'crosshair'; alert('Fes clic al mapa on és la torre.'); };
+window.fusionaDialeg = id => {
+  const t = TORRES.find(x => x.id === id);
+  const prop = TORRES.filter(x => x.id !== id).map(x => ({x, d: mapa.distance([t.lat, t.lon], [x.lat, x.lon])}))
+    .filter(o => o.d < 600).sort((a, b) => a.d - b.d).slice(0, 10);
+  const p = $('#panell');
+  p.innerHTML = `<button class="tanca" onclick="tancaPanell()">×</button><h3>Fusiona "${esc(titolTorre(t))}"</h3>
+    <div class="ajuda" style="padding:0 0 8px">Tria la torre que és la mateixa. Se li passaran els enllaços, les lectures i les dades que li faltin, i aquesta s'esborrarà.</div>
+    ${prop.length ? prop.map(o => `<div class="fila"><span>${esc(titolTorre(o.x))}<br><small>${km(o.d)} · ${esc(o.x.operadors || '')} · ${esc(o.x.font)}</small></span>
+      <span><button class="btn p" onclick="fusiona(${id},${o.x.id})">Fusiona-hi</button></span></div>`).join('') : '<div class="ajuda">No hi ha cap torre a menys de 600 m.</div>'}
+    <div class="peu"><button class="btn g" onclick="obreTorre(${id})">Enrere</button></div>`;
+};
+window.fusiona = async (de, a) => {
+  const td = TORRES.find(x => x.id === de), ta = TORRES.find(x => x.id === a);
+  if (!confirm(`"${titolTorre(td)}" passarà a formar part de "${titolTorre(ta)}". Continuo?`)) return;
+  await api('/api/torre/fusiona', {de, a}); await recarrega(); obreTorre(a);
+};
+$('#novaTorre').onclick = () => { afegint = true; mapa.getContainer().style.cursor = 'crosshair'; alert('Fes clic al mapa on és la torre. Amb l\'ortofoto és més fàcil.'); };
 mapa.on('click', async e => {
   if (!afegint) return;
   afegint = false; mapa.getContainer().style.cursor = '';
   const nom = prompt('Nom de la torre nova:'); if (!nom) return;
   const r = await api('/api/torre', {lat: e.latlng.lat, lon: e.latlng.lng, nom, operadors: 'Movistar'});
-  await recarrega(); obreTorre(r.id);
+  await recarrega(); obreTorre(r.id, true);
 });
 
 // ---------------- llocs (eNB/gNB) ----------------
@@ -185,6 +295,7 @@ window.obreNode = async node => {
   const b = [];
   for (const x of pts) {
     const s = x.rsrp ?? x.dbm;
+    if (s != null && (s < -140 || s > -30)) continue;
     L.circleMarker([x.lat, x.lon], {radius: 5, weight: 1, color: '#fff', fillColor: colorSenyal(s), fillOpacity: .95})
       .bindPopup(popupPunt(x)).addTo(capaPunts);
     b.push([x.lat, x.lon]);
@@ -207,7 +318,6 @@ window.obreNode = async node => {
       .bindTooltip('Posició estimada a partir de ' + a.estimada.punts + ' lectures fortes').addTo(capaExtra);
     b.push([a.estimada.lat, a.estimada.lon]);
   }
-  if (a.ta_min_m && a.estimada) { /* informatiu */ }
   if (b.length) mapa.fitBounds(b, {padding: [40, 40], maxZoom: 16});
   const p = $('#panell'); p.style.display = 'block';
   p.innerHTML = `<button class="tanca" onclick="tancaPanell()">×</button>
@@ -218,23 +328,27 @@ window.obreNode = async node => {
     <div class="fila"><span>Tecnologia</span><span>${esc(n.xarxes || '–')}</span></div>
     <div class="fila"><span>Bandes</span><span>${esc(n.bandes || '–')}</span></div>
     <div class="fila"><span>Millor senyal</span><span>${n.millor ?? '–'} dBm</span></div>
-    <div class="fila"><span>TA mínim (4G)</span><span>${a.ta_min_m != null ? 'torre a uns ' + km(a.ta_min_m) + ' o menys del punt més proper' : '–'}</span></div>
+    <div class="fila"><span>TA mínim (4G)</span><span>${a.ta_min_m != null ? 'torre a uns ' + km(a.ta_min_m) + ' o menys' : '–'}</span></div>
     <div class="fila"><span>Vist</span><span>${hora(n.primer)} → ${hora(n.darrer)}</span></div>
     ${torreLink}
+    ${a.propers && a.propers.length ? `<h3 style="margin-top:14px;font-size:15px">Altres llocs vistos al mateix indret</h3>
+      <div class="ajuda" style="padding:0 0 4px">Si un ${node.startsWith('G') ? 'eNB (4G)' : 'gNB (5G)'} apareix on aquest arriba més fort, probablement és la mateixa torre.</div>
+      ${a.propers.map(x => `<div class="fila"><span><a href="#" onclick="obreNode('${x.node}');return false">${x.node}</a> ${esc(x.nom || '')}</span><span>${x.vegades} lect.</span></div>`).join('')}` : ''}
     <h3 style="margin-top:14px;font-size:15px">Torres candidates <small style="font-weight:400;color:var(--grey)">(prop de la ★)</small></h3>
-    ${a.suggeriments.length ? a.suggeriments.map(s => `<div class="fila"><span>${esc(s.nom || (s.municipi + ' · ' + s.adreca))}<br><small>${km(s.dist)} de la ★ ${s.rebutjada ? '· <b style="color:#B03A2E">rebutjada</b>' : ''}</small></span>
+    ${a.suggeriments.length ? a.suggeriments.map(s => `<div class="fila"><span>${esc(s.nom || (s.municipi + ' · ' + s.adreca))}<br><small>${km(s.dist)} de la ★ ${s.rebutjada ? '· <b style="color:#B03A2E">rebutjada</b>' : ''} ${s.estat ? '· ' + esc(s.estat) : ''}</small></span>
       <span><button class="btn" onclick="obreTorre(${s.id})">Veure</button><button class="btn p" onclick="enllaca('${node}',${s.id},'suposada')">Enllaça</button></span></div>`).join('')
       : '<div class="ajuda">Sense prou dades per estimar-la.</div>'}
-    <div class="ajuda">Punts de colors = senyal rebut en cada lloc (verd fort, vermell feble). La ★ és on calculo que és la torre.</div>`;
+    <div class="ajuda">Punts de colors = senyal rebut en cada lloc (verd fort, vermell feble). La ★ és on calculo que és la torre.</div>
+    <div class="peu"><button class="btn g" onclick="tancaPanell()">Tanca</button></div>`;
 };
-const popupPunt = x => `<b>${esc(x.xarxa || x.tec)} ${esc(x.banda || '')}</b><br>${hora(x.temps)}<br>Lloc: ${esc(x.node)}<br>Cell ID: ${x.cell_id ?? '–'} · PCI ${x.pci ?? '–'}<br>
+const popupPunt = x => `<b>${esc(x.xarxa || x.tec)} ${esc(x.banda || '')}</b><br>${hora(x.temps)}<br>Lloc: ${esc(x.node)}${x.tec === 'NR' && x.cell_id != null ? ' · ' + nrCel(x.cell_id % 16384) : ''}<br>Cell ID: ${x.cell_id ?? '–'} · PCI ${x.pci ?? '–'}<br>
   Senyal: ${x.rsrp ?? x.dbm ?? '–'} dBm · SINR ${x.sinr ?? '–'}<br>TA: ${x.ta ?? '–'}${x.lloc ? '<br>' + esc(x.lloc) : ''}`;
 
 window.enllaca = async (node, torre, estat) => { await api('/api/enllac', {node, torre, estat}); await recarrega(); obreNode(node); };
 window.treuEnllac = async (node, rebutja) => { await api('/api/enllac/treu', {node, rebutja}); await recarrega(); obreNode(node); };
 
 // ---------------- sortides ----------------
-async function obreSortida(id) {
+window.obreSortida = async id => {
   sel = 's' + id; pintaLlista();
   const pts = await api('/api/punts?sessio=' + id + '&limit=50000');
   capaPunts.clearLayers(); capaExtra.clearLayers(); $('#panell').style.display = 'none';
@@ -245,7 +359,7 @@ async function obreSortida(id) {
     b.push([x.lat, x.lon]);
   }
   if (b.length) mapa.fitBounds(b, {padding: [30, 30]});
-}
+};
 
 // ---------------- llista lateral ----------------
 function pintaLlista() {
@@ -261,14 +375,14 @@ function pintaLlista() {
         <small>${esc(n.xarxes || '')} · ${n.n} lectures · millor ${n.millor ?? '–'} dBm</small></div>`;
     }
   } else if (tab === 'torres') {
-    const nm = $('#nomesMov').checked;
-    const f = TORRES.filter(t => (!nm || (t.operadors || '').includes('Movistar')) &&
+    const nm = $('#nomesMov').checked, vd = $('#veureDesm').checked;
+    const f = TORRES.filter(t => (!nm || (t.operadors || '').includes('Movistar')) && (vd || t.estat !== 'desmantellada') &&
       (!q || (titolTorre(t) + ' ' + t.municipi + ' ' + t.nodes.map(x => x.node).join(' ')).toLowerCase().includes(q)));
-    f.sort((a, b) => (b.nodes.length - a.nodes.length) || titolTorre(a).localeCompare(titolTorre(b)));
+    f.sort((a, b) => (b.nodes.length - a.nodes.length) || (!!b.nom - !!a.nom) || titolTorre(a).localeCompare(titolTorre(b)));
     for (const t of f.slice(0, 400)) {
       h += `<div class="item" onclick="mapa.setView([${t.lat},${t.lon}],16);obreTorre(${t.id})"><b>${esc(titolTorre(t))}</b>
-        ${t.estat === 'apagada' ? '<span class="xip x-off">apagada</span>' : ''}
-        <small>${esc(t.municipi)} · ${esc(t.operadors)}</small>
+        ${t.estat ? `<span class="xip x-off">${esc(t.estat)}</span>` : ''}
+        <small>${esc(t.municipi)} · ${opsDe(t).map(o => o[0]).join(', ')}</small>
         ${t.nodes.length ? `<small>${t.nodes.map(x => x.node).join(', ')}</small>` : ''}</div>`;
     }
     if (f.length > 400) h += `<div class="ajuda">… i ${f.length - 400} més. Fes servir la cerca.</div>`;
@@ -287,12 +401,22 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   tab = b.dataset.t; pintaLlista();
 });
 $('#cerca').oninput = pintaLlista;
-$('#nomesMov').onchange = () => { pintaTorres(); pintaLlista(); };
+$('#nomesMov').onchange = $('#veureDesm').onchange = () => { pintaTorres(); pintaLlista(); };
 
 async function recarrega() {
-  [TORRES, NODES, SESSIONS] = await Promise.all([api('/api/torres'), api('/api/nodes'), api('/api/sessions')]);
-  pintaTorres(); pintaLlista(); carregaInfo();
+  [TORRES, NODES, SESSIONS, LOGOS] = await Promise.all([api('/api/torres'), api('/api/nodes'), api('/api/sessions'), api('/api/logos')]);
+  pintaTorres(); pintaLlista();
+  const i = await carregaInfo();
+  darreraSync = i.darrera_sync[0]?.id ?? null;
 }
+// Quan arriben dades noves del mòbil, la pàgina s'actualitza sola
+setInterval(async () => {
+  try {
+    const i = await api('/api/info');
+    const s = i.darrera_sync[0]?.id ?? null;
+    if (s !== darreraSync) await recarrega();
+  } catch (e) {}
+}, 8000);
 recarrega().catch(e => alert('Error: ' + e.message));
 </script>
 </body>

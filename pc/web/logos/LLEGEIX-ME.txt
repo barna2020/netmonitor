@@ -1,0 +1,6 @@
+Posa aqui els logos dels operadors (PNG, SVG o JPG) amb aquests noms:
+  movistar.png
+  vodafone.png
+  orange.png
+  digi.png
+Si hi son, apareixeran a les icones de les torres. Si no, es veu la inicial.

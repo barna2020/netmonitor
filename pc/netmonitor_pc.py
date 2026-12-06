@@ -25,7 +25,7 @@ import webbrowser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
-VERSIO = "0.1"
+VERSIO = "0.2"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(AQUI, "web")
 INICIALS = os.path.join(AQUI, "dades_inicials")
@@ -49,6 +49,8 @@ CREATE TABLE IF NOT EXISTS lectures (id INTEGER PRIMARY KEY AUTOINCREMENT, dispo
   torre INTEGER, torre_estat TEXT, UNIQUE(dispositiu, id_local));
 CREATE INDEX IF NOT EXISTS idx_lect_node ON lectures(node);
 CREATE INDEX IF NOT EXISTS idx_lect_sessio ON lectures(sessio);
+CREATE TABLE IF NOT EXISTS esborrades (id INTEGER PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS migracions (nom TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS sincronitzacions (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, dispositiu TEXT,
   lectures_noves INTEGER, celles_noves INTEGER, torres_noves INTEGER);
 """
@@ -68,6 +70,40 @@ class Base:
             c.executescript(ESQUEMA)
             if nova or c.execute("SELECT COUNT(*) FROM torres").fetchone()[0] == 0:
                 self.importa_inicials(c)
+            self.migra(c)
+
+    def migra(self, c):
+        cols = {r[1] for r in c.execute("PRAGMA table_info(torres)")}
+        for col, tip in (("sectors", "INTEGER"), ("antenes", "TEXT"), ("suport", "TEXT"), ("alcada", "REAL")):
+            if col not in cols:
+                c.execute("ALTER TABLE torres ADD COLUMN %s %s" % (col, tip))
+        fet = {r[0] for r in c.execute("SELECT nom FROM migracions")}
+        if "operadors" not in fet:
+            for t in c.execute("SELECT id, operadors FROM torres").fetchall():
+                c.execute("UPDATE torres SET operadors=? WHERE id=?", (normalitza_ops(t["operadors"]), t["id"]))
+            c.execute("INSERT INTO migracions VALUES ('operadors')")
+        if "campredo" not in fet:
+            for t in c.execute("SELECT id, font FROM torres WHERE municipi='Tortosa' AND adreca LIKE 'CL ECIJA%'").fetchall():
+                if t["font"] == "mòbil":
+                    c.execute("DELETE FROM enllacos WHERE torre=?", (t["id"],))
+                    c.execute("DELETE FROM torres WHERE id=?", (t["id"],))
+                    c.execute("INSERT OR IGNORE INTO esborrades VALUES (?)", (t["id"],))
+                else:
+                    c.execute("UPDATE torres SET estat='desmantellada', nom=COALESCE(nom,'Campredó (desmantellada)') WHERE id=?", (t["id"],))
+            if not c.execute("SELECT 1 FROM torres WHERE municipi='Tortosa' AND adreca LIKE 'CL ECIJA%'").fetchone():
+                ft = os.path.join(INICIALS, "torres.csv")
+                if os.path.exists(ft):
+                    with open(ft, encoding="utf-8") as f:
+                        for r in csv.DictReader(f, delimiter=";"):
+                            if r["municipi"] == "Tortosa" and r["adreca"].startswith("CL ECIJA"):
+                                c.execute("INSERT OR REPLACE INTO torres (id, prov, municipi, lat, lon, operadors, adreca, nom, font, estat) "
+                                          "VALUES (?,?,?,?,?,?,?, 'Campredó (desmantellada)', 'antenasmoviles.es', 'desmantellada')",
+                                          (int(r["id"]), r["prov"], r["municipi"], float(r["lat"]), float(r["lon"]), r["operadors"], r["adreca"]))
+                                c.execute("DELETE FROM esborrades WHERE id=?", (int(r["id"]),))
+            c.execute("INSERT INTO migracions VALUES ('campredo')")
+        if "xarxa_lte" not in fet:
+            c.execute("UPDATE lectures SET xarxa='4G' WHERE tec='LTE' AND xarxa LIKE '5G+%'")
+            c.execute("INSERT INTO migracions VALUES ('xarxa_lte')")
 
     def con(self):
         c = sqlite3.connect(self.ruta, timeout=30)
@@ -112,6 +148,8 @@ class Base:
                     mp = c.execute("SELECT id_pc FROM mapa_torres WHERE dispositiu=? AND id_local=?", (disp, t["id"])).fetchone()
                     if mp:
                         mapa[t["id"]] = mp[0]
+                        continue
+                    if c.execute("SELECT 1 FROM esborrades WHERE id=?", (t["id"],)).fetchone():
                         continue
                     if pc is not None and abs(pc["lat"] - t["lat"]) < 1e-5 and abs(pc["lon"] - t["lon"]) < 1e-5:
                         mapa[t["id"]] = t["id"]
@@ -197,7 +235,7 @@ class Base:
 
     def per_al_mobil(self):
         with bloqueig, self.con() as c:
-            torres = [dict(r) for r in c.execute("SELECT id, prov, municipi, lat, lon, operadors, adreca, nom, font, estat FROM torres")]
+            torres = [dict(r) for r in c.execute("SELECT id, prov, municipi, lat, lon, operadors, adreca, nom, font, estat, sectors, antenes, suport, alcada FROM torres")]
             c.execute("UPDATE torres SET nom_enviat=nom, estat_enviat=estat")
             enll = [dict(r) for r in c.execute("SELECT node, torre, estat, temps FROM enllacos")]
             reb = [dict(r) for r in c.execute("SELECT node, torre FROM rebuigs")]
@@ -205,6 +243,15 @@ class Base:
 
 
 # ---------- càlculs ----------
+OPERADORS = ["Movistar", "Vodafone", "Orange", "Digi"]
+
+
+def normalitza_ops(text):
+    t = (text or "").lower()
+    out = [o for o in OPERADORS if o.lower() in t or (o == "Digi" and ("ds mobile" in t))]
+    return ",".join(out)
+
+
 def distancia(lat1, lon1, lat2, lon2):
     r = 6371000.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
@@ -220,7 +267,7 @@ def operador(mnc):
 
 def posicio_estimada(punts):
     """Centre ponderat pel senyal dels punts més forts (com més senyal, més a prop de la torre)."""
-    p = [x for x in punts if x["lat"] is not None and x["s"] is not None]
+    p = [x for x in punts if x["lat"] is not None and x["s"] is not None and -140 <= x["s"] <= -30]
     if not p:
         return None
     p.sort(key=lambda x: -x["s"])
@@ -251,7 +298,7 @@ class App:
             for r in c.execute("SELECT node, torre, estat FROM enllacos"):
                 nodes.setdefault(r["torre"], []).append({"node": r["node"], "estat": r["estat"]})
             out = []
-            for r in c.execute("SELECT id, prov, municipi, lat, lon, operadors, adreca, nom, font, estat, notes FROM torres"):
+            for r in c.execute("SELECT id, prov, municipi, lat, lon, operadors, adreca, nom, font, estat, notes, sectors, antenes, suport, alcada FROM torres"):
                 d = dict(r)
                 d["nodes"] = nodes.get(r["id"], [])
                 out.append(d)
@@ -263,23 +310,61 @@ class App:
                 ant = c.execute("SELECT * FROM torres WHERE id=?", (d["id"],)).fetchone()
                 if not ant:
                     raise ValueError("Torre inexistent")
-                c.execute("UPDATE torres SET nom=?, lat=?, lon=?, estat=?, notes=?, operadors=? WHERE id=?",
-                          (d.get("nom", ant["nom"]) or None, float(d.get("lat", ant["lat"])), float(d.get("lon", ant["lon"])),
-                           d.get("estat", ant["estat"]) or None, d.get("notes", ant["notes"]),
-                           d.get("operadors", ant["operadors"]), d["id"]))
+                g = lambda k: d.get(k, ant[k])
+                alc = g("alcada")
+                c.execute("UPDATE torres SET nom=?, lat=?, lon=?, estat=?, notes=?, operadors=?, sectors=?, antenes=?, suport=?, alcada=? WHERE id=?",
+                          (g("nom") or None, float(g("lat")), float(g("lon")), g("estat") or None, g("notes"),
+                           normalitza_ops(g("operadors")), int(g("sectors")) if g("sectors") not in (None, "") else None,
+                           g("antenes") or None, g("suport") or None, float(alc) if alc not in (None, "") else None, d["id"]))
                 return {"id": d["id"]}
             nou = max(ID_TORRE_PC, c.execute("SELECT COALESCE(MAX(id),0) FROM torres").fetchone()[0]) + 1
             c.execute("INSERT INTO torres (id, prov, municipi, lat, lon, operadors, adreca, nom, font, estat, notes) "
                       "VALUES (?,?,?,?,?,?,?,?, 'pc', NULL, ?)",
                       (nou, d.get("prov", ""), d.get("municipi", ""), float(d["lat"]), float(d["lon"]),
-                       d.get("operadors", "Movistar"), d.get("adreca", ""), d.get("nom"), d.get("notes")))
+                       normalitza_ops(d.get("operadors", "Movistar")), d.get("adreca", ""), d.get("nom"), d.get("notes")))
             return {"id": nou}
 
     def esborra_torre(self, tid):
         with bloqueig, self.b.con() as c:
             c.execute("DELETE FROM enllacos WHERE torre=?", (tid,))
             c.execute("DELETE FROM torres WHERE id=?", (tid,))
+            c.execute("INSERT OR IGNORE INTO esborrades VALUES (?)", (tid,))
         return {"ok": True}
+
+    def fusiona_torres(self, de, a):
+        """Ajunta la torre 'de' dins la torre 'a' (enllaços, lectures, dades) i esborra 'de'."""
+        de, a = int(de), int(a)
+        if de == a:
+            raise ValueError("És la mateixa torre")
+        with bloqueig, self.b.con() as c:
+            td = c.execute("SELECT * FROM torres WHERE id=?", (de,)).fetchone()
+            ta = c.execute("SELECT * FROM torres WHERE id=?", (a,)).fetchone()
+            if not td or not ta:
+                raise ValueError("Torre inexistent")
+            for camp in ("nom", "notes", "sectors", "antenes", "suport", "alcada"):
+                if ta[camp] in (None, "") and td[camp] not in (None, ""):
+                    c.execute("UPDATE torres SET %s=? WHERE id=?" % camp, (td[camp], a))
+            ops = normalitza_ops((ta["operadors"] or "") + "," + (td["operadors"] or ""))
+            c.execute("UPDATE torres SET operadors=? WHERE id=?", (ops, a))
+            c.execute("UPDATE enllacos SET torre=? WHERE torre=?", (a, de))
+            c.execute("UPDATE OR IGNORE rebuigs SET torre=? WHERE torre=?", (a, de))
+            c.execute("DELETE FROM rebuigs WHERE torre=?", (de,))
+            c.execute("UPDATE lectures SET torre=? WHERE torre=?", (a, de))
+            c.execute("UPDATE mapa_torres SET id_pc=? WHERE id_pc=?", (a, de))
+            c.execute("DELETE FROM torres WHERE id=?", (de,))
+            c.execute("INSERT OR IGNORE INTO esborrades VALUES (?)", (de,))
+        return {"id": a}
+
+    def logos(self):
+        d = os.path.join(WEB, "logos")
+        if not os.path.isdir(d):
+            return {}
+        out = {}
+        for f in os.listdir(d):
+            n, e = os.path.splitext(f)
+            if e.lower() in (".png", ".svg", ".jpg", ".jpeg", ".webp"):
+                out[n.lower()] = "/logos/" + f
+        return out
 
     def enllac(self, d):
         with bloqueig, self.b.con() as c:
@@ -302,7 +387,7 @@ class App:
             torres = {r["id"]: dict(r) for r in c.execute("SELECT id, nom, municipi, adreca FROM torres")}
             out = []
             q = ("SELECT node, MIN(tec) tec, MIN(mnc) mnc, COUNT(*) n, MIN(temps) primer, MAX(temps) darrer, "
-                 "MAX(COALESCE(rsrp,dbm)) millor, GROUP_CONCAT(DISTINCT xarxa) xarxes, GROUP_CONCAT(DISTINCT banda) bandes, "
+                 "MAX(CASE WHEN COALESCE(rsrp,dbm) BETWEEN -140 AND -30 THEN COALESCE(rsrp,dbm) END) millor, GROUP_CONCAT(DISTINCT xarxa) xarxes, GROUP_CONCAT(DISTINCT banda) bandes, "
                  "MIN(enb) lloc_num FROM lectures WHERE registrada=1 AND node IS NOT NULL AND node<>'' GROUP BY node ORDER BY darrer DESC")
             for r in c.execute(q):
                 d = dict(r)
@@ -354,7 +439,24 @@ class App:
                 sug.sort(key=lambda s: s["dist"])
             # TA mínim observat: distància màxima possible a la torre
             tas = [p["ta"] for p in pts if p["ta"] is not None and p["ta"] >= 0 and p["tec"] == "LTE"]
-        return {"node": node, "estimada": est, "suggeriments": sug[:8], "punts": len(pts),
+            # Llocs d'una altra tecnologia vistos als mateixos llocs on aquest node arriba més fort
+            propers = []
+            forts = sorted([p for p in pts if p["rsrp"] is not None and -140 <= p["rsrp"] <= -30], key=lambda p: -p["rsrp"])[:40]
+            if forts:
+                vist = {}
+                for f in forts:
+                    for r in c.execute("SELECT node, lloc FROM lectures WHERE registrada=1 AND node<>? AND node<>'' "
+                                       "AND lat BETWEEN ? AND ? AND lon BETWEEN ? AND ? AND substr(node,1,1)<>?",
+                                       (node, f["lat"] - 0.002, f["lat"] + 0.002, f["lon"] - 0.0027, f["lon"] + 0.0027, node[:1])):
+                        vist.setdefault(r["node"], [0, r["lloc"]])[0] += 1
+                for n, (k, ll) in sorted(vist.items(), key=lambda x: -x[1][0])[:6]:
+                    nom = ll
+                    if n.startswith("E:") and not nom:
+                        enb = int(n[2:])
+                        x = c.execute("SELECT lloc FROM celles WHERE id BETWEEN ? AND ? AND lloc<>'' LIMIT 1", (enb << 8, (enb << 8) + 255)).fetchone()
+                        nom = x[0] if x else None
+                    propers.append({"node": n, "vegades": k, "nom": nom})
+        return {"node": node, "estimada": est, "suggeriments": sug[:8], "punts": len(pts), "propers": propers,
                 "ta_min_m": round(min(tas) * 78.12) if tas else None, "operador": op}
 
     def sessions(self):
@@ -440,6 +542,7 @@ def fes_handler(app):
                 if u.path == "/api/node": return self.envia(200, app.analitza_node(q["node"]))
                 if u.path == "/api/sessions": return self.envia(200, app.sessions())
                 if u.path == "/api/descarrega": return self.envia(200, app.b.per_al_mobil())
+                if u.path == "/api/logos": return self.envia(200, app.logos())
                 if u.path.startswith("/exporta/") and u.path.endswith(".csv"):
                     t = u.path[len("/exporta/"):-4]
                     return self.envia(200, app.csv(t), "text/csv; charset=utf-8",
@@ -478,6 +581,7 @@ def fes_handler(app):
                 d = self.cos_json()
                 if u.path == "/api/torre": return self.envia(200, app.desa_torre(d))
                 if u.path == "/api/torre/esborra": return self.envia(200, app.esborra_torre(int(d["id"])))
+                if u.path == "/api/torre/fusiona": return self.envia(200, app.fusiona_torres(d["de"], d["a"]))
                 if u.path == "/api/enllac": return self.envia(200, app.enllac(d))
                 if u.path == "/api/enllac/treu": return self.envia(200, app.treu_enllac(d))
                 return self.envia(404, {"error": "no trobat"})

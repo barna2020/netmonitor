@@ -69,12 +69,27 @@ public class CellObs {
         return dbm;
     }
 
+    private static int net(int v) { return (v == NA || v < -140 || v > -30) ? NA : v; }
+
+    /** Regla de Movistar per al 5G SA: cel·la = codi de banda × 1000 + sector. */
+    public String nrSector() {
+        if (!tec.equals("NR") || sector == NA) return "";
+        String b;
+        switch (sector / 1000) {
+            case 0: b = "n78"; break;
+            case 1: b = "n28"; break;
+            case 2: b = "n1"; break;
+            default: return "";
+        }
+        return "Sector " + (sector % 1000) + " · " + b;
+    }
+
     public static List<CellObs> llegeix(List<CellInfo> infos) {
         List<CellObs> out = new ArrayList<>();
         if (infos == null) return out;
         for (CellInfo ci : infos) {
             CellObs o = converteix(ci);
-            if (o != null) out.add(o);
+            if (o != null) { o.rsrp = net(o.rsrp); o.dbm = net(o.dbm); out.add(o); }
         }
         // la registrada primer
         out.sort((a, b) -> Boolean.compare(b.registrada, a.registrada));

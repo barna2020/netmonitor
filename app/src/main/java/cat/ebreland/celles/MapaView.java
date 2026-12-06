@@ -40,8 +40,12 @@ public class MapaView extends FrameLayout {
     private final Db db;
     private List<Db.Torre> torres = new ArrayList<>();
     private List<Db.Punt> punts = new ArrayList<>();
+    private java.util.Map<Long, String> estatTorre = new java.util.HashMap<>();
+    private static final String[] OPS = {"Movistar", "Vodafone", "Orange", "Digi"};
+    private static final int[] COL_OPS = {0xFF0B6FB8, 0xFFE60000, 0xFFFF7900, 0xFF00A3BF};
+    private static final String[] INI = {"M", "V", "O", "D"};
     private Db.Punt seleccionat;
-    private boolean nomesMovistar = true;
+    private boolean nomesMovistar = false;
     private boolean colorPerTecnologia = false;
     private final float d;
 
@@ -71,7 +75,7 @@ public class MapaView extends FrameLayout {
         Button bCentra = boto("◎ On sóc");
         bCentra.setOnClickListener(v -> { if (jo.getMyLocation() != null) map.getController().animateTo(jo.getMyLocation()); });
         botons.addView(bCentra);
-        Button bOp = boto("Torres: Movistar");
+        Button bOp = boto("Torres: totes");
         bOp.setOnClickListener(v -> { nomesMovistar = !nomesMovistar; bOp.setText(nomesMovistar ? "Torres: Movistar" : "Torres: totes"); map.invalidate(); });
         botons.addView(bOp);
         Button bCol = boto("Color: per lloc");
@@ -103,6 +107,10 @@ public class MapaView extends FrameLayout {
     /** Torna a carregar torres i recorregut de la base de dades. */
     public void refresca() {
         torres = db.totesTorres();
+        estatTorre = new java.util.HashMap<>();
+        try (android.database.Cursor c = db.getReadableDatabase().rawQuery("SELECT torre, MIN(estat) FROM enllacos GROUP BY torre", null)) {
+            while (c.moveToNext()) estatTorre.put(c.getLong(0), c.getString(1));
+        }
         punts = db.punts(0, 20000);
         map.invalidate();
     }
@@ -132,17 +140,52 @@ public class MapaView extends FrameLayout {
             if (shadow) return;
             Projection pr = mv.getProjection();
             double z = mv.getZoomLevelDouble();
-            float r = (z >= 14 ? 9 : z >= 11 ? 6 : 3) * d;
+            float r = (z >= 14 ? 11 : z >= 11 ? 7 : 4) * d;
+            android.graphics.RectF ov = new android.graphics.RectF();
+            Paint lletra = new Paint(Paint.ANTI_ALIAS_FLAG);
+            lletra.setColor(Color.WHITE);
+            lletra.setFakeBoldText(true);
+            lletra.setTextAlign(Paint.Align.CENTER);
+            Paint anell = new Paint(Paint.ANTI_ALIAS_FLAG);
+            anell.setStyle(Paint.Style.STROKE);
+            anell.setStrokeWidth(3.5f * d);
             for (Db.Torre t : torres) {
+                if ("desmantellada".equals(t.estat)) continue;
                 boolean mov = t.te("Movistar");
                 if (nomesMovistar && !mov) continue;
                 pr.toPixels(new GeoPoint(t.lat, t.lon), p);
                 if (p.x < -50 || p.y < -50 || p.x > c.getWidth() + 50 || p.y > c.getHeight() + 50) continue;
-                ple.setColor("apagada".equals(t.estat) ? 0xFFD64545 : mov ? 0xFF13243D : 0xFF9AA6B8);
-                vora.setColor(mov ? 0xFF73E2B9 : Color.WHITE);
-                c.drawCircle(p.x, p.y, r, ple);
+                List<Integer> ops = new ArrayList<>();
+                String o = t.operadors == null ? "" : t.operadors.toLowerCase();
+                for (int i = 0; i < OPS.length; i++) if (o.contains(OPS[i].toLowerCase())) ops.add(i);
+                ov.set(p.x - r, p.y - r, p.x + r, p.y + r);
+                if (t.fora() || ops.isEmpty()) {
+                    ple.setColor(0xFFB4B2A9);
+                    c.drawCircle(p.x, p.y, r, ple);
+                } else {
+                    float pas = 360f / ops.size();
+                    for (int i = 0; i < ops.size(); i++) {
+                        ple.setColor(COL_OPS[ops.get(i)]);
+                        c.drawArc(ov, -90 + i * pas, pas, true, ple);
+                    }
+                }
+                vora.setColor(Color.WHITE);
+                vora.setStrokeWidth(2 * d);
                 c.drawCircle(p.x, p.y, r, vora);
-                if (z >= 15) c.drawText(t.titol(), p.x + r + 4 * d, p.y + 4 * d, text);
+                if (z >= 13 && ops.size() == 1 && !t.fora()) {
+                    lletra.setTextSize(r * 1.1f);
+                    c.drawText(INI[ops.get(0)], p.x, p.y + r * 0.38f, lletra);
+                }
+                String e = estatTorre.get(t.id);
+                int colAnell = 0;
+                if (t.fora()) colAnell = 0xFFE24B4A;
+                else if ("confirmada".equals(e)) colAnell = 0xFF1D9E75;
+                else if (e != null) colAnell = 0xFFEF9F27;
+                if (colAnell != 0) {
+                    anell.setColor(colAnell);
+                    c.drawCircle(p.x, p.y, r + 3 * d, anell);
+                }
+                if (z >= 15) c.drawText(t.titol(), p.x + r + 5 * d, p.y + 4 * d, text);
             }
         }
 
@@ -172,6 +215,11 @@ public class MapaView extends FrameLayout {
         StringBuilder sb = new StringBuilder();
         sb.append(t.municipi).append("\n").append(t.adreca).append("\n\nOperadors: ").append(t.operadors)
                 .append(String.format(Locale.ROOT, "\n%.6f, %.6f", t.lat, t.lon));
+        if (t.sectors != null) sb.append("\nSectors: ").append(t.sectors);
+        if (t.antenes != null && !t.antenes.isEmpty()) sb.append("\nAntenes: ").append(t.antenes);
+        if (t.suport != null && !t.suport.isEmpty()) sb.append("\nSuport: ").append(t.suport);
+        if (t.alcada != null) sb.append("\nAlçada: ").append(Math.round(t.alcada)).append(" m");
+        if (t.estat != null) sb.append("\nEstat: ").append(t.estat);
         List<String> nodes = db.nodesDeTorre(t.id);
         sb.append("\n\nLlocs (eNB/gNB) enllaçats: ").append(nodes.isEmpty() ? "cap encara" : String.join(", ", nodes));
         int lect = db.compta("SELECT COUNT(*) FROM lectures WHERE registrada=1 AND torre=?", String.valueOf(t.id));
@@ -188,12 +236,12 @@ public class MapaView extends FrameLayout {
     private void mesOpcions(Db.Torre t) {
         List<String> nodes = db.nodesNomes(t.id);
         List<String> op = new ArrayList<>();
-        op.add("apagada".equals(t.estat) ? "Marca-la com a activa" : "Marca-la com a apagada");
+        op.add(t.fora() ? "Marca-la com a activa" : "Marca-la com a apagada");
         for (String n : nodes) op.add("Treu " + n + " (no és d'aquesta torre)");
         for (String n : nodes) op.add("Confirma " + n);
         new AlertDialog.Builder(getContext()).setTitle(t.titol())
                 .setItems(op.toArray(new String[0]), (d, i) -> {
-                    if (i == 0) db.posaEstatTorre(t.id, "apagada".equals(t.estat) ? null : "apagada");
+                    if (i == 0) db.posaEstatTorre(t.id, t.fora() ? null : "apagada");
                     else if (i <= nodes.size()) db.rebutja(nodes.get(i - 1), t.id);
                     else db.enllaca(nodes.get(i - 1 - nodes.size()), t.id, "confirmada");
                     refresca();

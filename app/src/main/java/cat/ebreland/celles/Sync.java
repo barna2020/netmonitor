@@ -90,6 +90,10 @@ public final class Sync {
                 v.put("nom", t.isNull("nom") ? null : t.optString("nom"));
                 v.put("font", t.optString("font"));
                 v.put("estat", t.isNull("estat") ? null : t.optString("estat"));
+                if (t.has("sectors") && !t.isNull("sectors")) v.put("sectors", t.getInt("sectors"));
+                if (t.has("antenes") && !t.isNull("antenes")) v.put("antenes", t.getString("antenes"));
+                if (t.has("suport") && !t.isNull("suport")) v.put("suport", t.getString("suport"));
+                if (t.has("alcada") && !t.isNull("alcada")) v.put("alcada", t.getDouble("alcada"));
                 w.insert("torres", null, v);
             }
             w.delete("enllacos", null, null);

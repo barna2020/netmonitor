@@ -36,7 +36,8 @@ public final class Xarxa {
     public static String etiqueta(CellObs serv) {
         if (serv != null && serv.tec.equals("NR") && serv.registrada) return "5G+ SA";
         int t = tipus;
-        if (t == TelephonyManager.NETWORK_TYPE_NR) return "5G+ SA";
+        // Si la cel·la connectada és 4G, mai és SA (el tipus pot venir endarrerit)
+        if (serv == null && t == TelephonyManager.NETWORK_TYPE_NR) return "5G+ SA";
         if (override == TelephonyDisplayInfo.OVERRIDE_NETWORK_TYPE_NR_ADVANCED) return "5G NSA+";
         if (override == TelephonyDisplayInfo.OVERRIDE_NETWORK_TYPE_NR_NSA) return "5G NSA";
         if (override == TelephonyDisplayInfo.OVERRIDE_NETWORK_TYPE_LTE_CA

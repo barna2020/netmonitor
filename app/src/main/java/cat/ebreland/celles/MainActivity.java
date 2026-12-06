@@ -160,7 +160,7 @@ public class MainActivity extends Activity {
             bConfirma.setVisibility("suposada".equals(id.estatTorre) ? View.VISIBLE : View.GONE);
             String linia = (s.tec.equals("NR") ? "5G SA" : nomTec(s.tec)) + " " + s.banda;
             if (s.tec.equals("LTE") && s.enb != CellObs.NA) linia += " · eNB " + s.enb + " · Sector " + (s.sector / 10);
-            if (s.tec.equals("NR") && s.lloc > 0) linia += " · gNB " + s.lloc + " · Cel·la " + s.sector;
+            if (s.tec.equals("NR") && s.lloc > 0) linia += " · gNB " + s.lloc + (s.nrSector().isEmpty() ? " · Cel·la " + s.sector : " · " + s.nrSector());
             tTec.setText(linia.trim());
             int sen = s.senyal();
             tRsrp.setText(sen == CellObs.NA ? "–" : sen + " dBm");
@@ -637,7 +637,7 @@ public class MainActivity extends Activity {
         lps.setMargins(0, dp(8), 0, 0);
         c6.addView(bSync, lps);
 
-        TextView peu = tv("Versió 0.3", 12, GREY, false);
+        TextView peu = tv("Versió 0.4", 12, GREY, false);
         peu.setGravity(Gravity.CENTER);
         peu.setPadding(0, dp(12), 0, 0);
         cont.addView(peu);
