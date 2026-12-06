@@ -34,16 +34,16 @@ jobs:
             -Pandroid.injected.signing.key.password=android 2>&1 | tee build.log
           V=$(grep -oP "versionName\s+'\K[^']+" app/build.gradle)
           echo "versio=$V" >> "$GITHUB_OUTPUT"
-          cp app/build/outputs/apk/debug/app-debug.apk "EbreLandCelles-$V.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "Netmonitor-$V.apk"
 
       - name: Publica l'APK a Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.compila.outputs.versio }}-b${{ github.run_number }}
-          name: EbreLandCelles ${{ steps.compila.outputs.versio }} (compilació ${{ github.run_number }})
+          name: Netmonitor ${{ steps.compila.outputs.versio }} (compilació ${{ github.run_number }})
           target_commitish: ${{ github.sha }}
           prerelease: ${{ github.ref_name != 'main' }}
-          files: EbreLandCelles-${{ steps.compila.outputs.versio }}.apk
+          files: Netmonitor-${{ steps.compila.outputs.versio }}.apk
 
       - name: Si falla, publica el registre d'errors
         if: failure()
