@@ -25,7 +25,7 @@ public class Db extends SQLiteOpenHelper {
     private final Context ctx;
 
     private Db(Context c) {
-        super(c, "celles.db", null, 2);
+        super(c, "celles.db", null, 3);
         ctx = c;
     }
 
@@ -41,7 +41,7 @@ public class Db extends SQLiteOpenHelper {
                 + "banda TEXT, rsrp INTEGER, rsrq INTEGER, sinr INTEGER, ta INTEGER, dbm INTEGER, lloc TEXT)");
         db.execSQL("CREATE INDEX idx_lect_sessio ON lectures(sessio)");
         importaExcel(db);
-        onUpgrade(db, 1, 2);
+        onUpgrade(db, 1, 3);
     }
 
     @Override
@@ -55,6 +55,11 @@ public class Db extends SQLiteOpenHelper {
                     + "operadors TEXT, adreca TEXT, nom TEXT, font TEXT)");
             db.execSQL("CREATE TABLE enllacos (node TEXT PRIMARY KEY, torre INTEGER, estat TEXT, temps INTEGER)");
             importaTorres(db);
+        }
+        if (o < 3) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS rebuigs (node TEXT, torre INTEGER, PRIMARY KEY(node, torre))");
+            db.execSQL("ALTER TABLE torres ADD COLUMN estat TEXT");
+            db.execSQL("UPDATE enllacos SET estat='suposada' WHERE estat='confirmada'");
         }
     }
 
@@ -113,12 +118,12 @@ public class Db extends SQLiteOpenHelper {
 
     public static class Torre {
         public long id;
-        public String prov, municipi, operadors, adreca, nom;
+        public String prov, municipi, operadors, adreca, nom, estat;
         public double lat, lon;
         public float dist = -1;   // metres fins a la posició actual
         public String titol() {
-            if (nom != null && !nom.isEmpty()) return nom;
-            return municipi + " · " + adreca;
+            String t = (nom != null && !nom.isEmpty()) ? nom : municipi + " · " + adreca;
+            return "apagada".equals(estat) ? t + " [apagada]" : t;
         }
         public boolean te(String operador) { return operadors != null && operadors.contains(operador); }
     }
@@ -127,11 +132,11 @@ public class Db extends SQLiteOpenHelper {
         Torre t = new Torre();
         t.id = c.getLong(0); t.prov = c.getString(1); t.municipi = c.getString(2);
         t.lat = c.getDouble(3); t.lon = c.getDouble(4); t.operadors = c.getString(5);
-        t.adreca = c.getString(6); t.nom = c.getString(7);
+        t.adreca = c.getString(6); t.nom = c.getString(7); t.estat = c.getString(8);
         return t;
     }
 
-    private static final String COLS_T = "id, prov, municipi, lat, lon, operadors, adreca, nom";
+    private static final String COLS_T = "id, prov, municipi, lat, lon, operadors, adreca, nom, estat";
 
     public Torre torre(long id) {
         try (Cursor c = getReadableDatabase().rawQuery("SELECT " + COLS_T + " FROM torres WHERE id=?",
@@ -142,6 +147,11 @@ public class Db extends SQLiteOpenHelper {
 
     /** Torres properes a una posició (opcionalment només d'un operador), ordenades per distància. */
     public List<Torre> properes(double lat, double lon, String operador, int max, double radiKm) {
+        return properes(lat, lon, operador, max, radiKm, null);
+    }
+
+    /** Igual, però sense les torres rebutjades per a aquest node ni les apagades. */
+    public List<Torre> properes(double lat, double lon, String operador, int max, double radiKm, String excloureNode) {
         double dLat = radiKm / 111.0, dLon = radiKm / (111.0 * Math.cos(Math.toRadians(lat)));
         List<Torre> out = new ArrayList<>();
         String sql = "SELECT " + COLS_T + " FROM torres WHERE lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?"
@@ -151,8 +161,10 @@ public class Db extends SQLiteOpenHelper {
                 : new String[]{"" + (lat - dLat), "" + (lat + dLat), "" + (lon - dLon), "" + (lon + dLon)};
         float[] d = new float[1];
         try (Cursor c = getReadableDatabase().rawQuery(sql, a)) {
+            java.util.Set<Long> rebutjades = excloureNode == null ? new java.util.HashSet<>() : rebutjades(excloureNode);
             while (c.moveToNext()) {
                 Torre t = torre(c);
+                if (excloureNode != null && (rebutjades.contains(t.id) || "apagada".equals(t.estat))) continue;
                 Location.distanceBetween(lat, lon, t.lat, t.lon, d);
                 t.dist = d[0];
                 out.add(t);
@@ -175,6 +187,33 @@ public class Db extends SQLiteOpenHelper {
         v.put("prov", ""); v.put("municipi", ""); v.put("lat", lat); v.put("lon", lon);
         v.put("operadors", operador); v.put("adreca", ""); v.put("nom", nom); v.put("font", "usuari");
         return getWritableDatabase().insert("torres", null, v);
+    }
+
+    public void posaEstatTorre(long id, String estat) {
+        ContentValues v = new ContentValues();
+        v.put("estat", estat);
+        getWritableDatabase().update("torres", v, "id=?", new String[]{String.valueOf(id)});
+    }
+
+    public java.util.Set<Long> rebutjades(String node) {
+        java.util.Set<Long> out = new java.util.HashSet<>();
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT torre FROM rebuigs WHERE node=?", new String[]{node})) {
+            while (c.moveToNext()) out.add(c.getLong(0));
+        }
+        return out;
+    }
+
+    /** "No és aquesta torre": treu l'enllaç i recorda que no ho és. */
+    public void rebutja(String node, long torre) {
+        getWritableDatabase().delete("enllacos", "node=? AND torre=?", new String[]{node, String.valueOf(torre)});
+        ContentValues v = new ContentValues();
+        v.put("node", node); v.put("torre", torre);
+        getWritableDatabase().insertWithOnConflict("rebuigs", null, v, SQLiteDatabase.CONFLICT_IGNORE);
+    }
+
+    /** Treu l'enllaç sense marcar-lo com a erroni. */
+    public void desenllaca(String node) {
+        getWritableDatabase().delete("enllacos", "node=?", new String[]{node});
     }
 
     public void posaNomTorre(long id, String nom) {
@@ -205,6 +244,16 @@ public class Db extends SQLiteOpenHelper {
         try (Cursor c = getReadableDatabase().rawQuery("SELECT node, estat FROM enllacos WHERE torre=? ORDER BY node",
                 new String[]{String.valueOf(torre)})) {
             while (c.moveToNext()) out.add(c.getString(0) + ("confirmada".equals(c.getString(1)) ? " ✔" : " (suposada)"));
+        }
+        return out;
+    }
+
+    /** Nodes enllaçats a una torre, només l'identificador. */
+    public List<String> nodesNomes(long torre) {
+        List<String> out = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT node FROM enllacos WHERE torre=? ORDER BY node",
+                new String[]{String.valueOf(torre)})) {
+            while (c.moveToNext()) out.add(c.getString(0));
         }
         return out;
     }
@@ -263,7 +312,7 @@ public class Db extends SQLiteOpenHelper {
         if (notes != null && !notes.isEmpty()) r.detall += " · " + notes;
         // 3. Proposta per GPS si no hi ha torre
         if (r.torre == null && pos != null) {
-            List<Torre> p = properes(pos.getLatitude(), pos.getLongitude(), operadorDe(o.mnc), 1, 15);
+            List<Torre> p = properes(pos.getLatitude(), pos.getLongitude(), operadorDe(o.mnc), 1, 15, node);
             if (!p.isEmpty()) { r.proposta = p.get(0); }
         }
         if (r.nivell == 3) r.detall = "Lloc desconegut (" + node + ")";

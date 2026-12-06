@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <application android:label="EbreLand Cel·les" android:allowBackup="false"
+    <application android:label="EbreLand Cel·les" android:allowBackup="false" android:usesCleartextTraffic="true"
         android:icon="@drawable/ic_celles"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <service android:name=".RecordingService" android:exported="false" android:foregroundServiceType="location"/>

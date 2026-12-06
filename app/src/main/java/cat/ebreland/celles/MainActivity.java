@@ -63,7 +63,8 @@ public class MainActivity extends Activity {
     private View barra;
     private LinearLayout graella, veines, cProposta, cNr, llistaTorres;
     private TextView tNr;
-    private Button bGrava;
+    private Button bGrava, bConfirma;
+    private LinearLayout filaTorre;
 
     private final LocationListener ll = l -> { pos = l; pintaGps(); };
 
@@ -144,6 +145,7 @@ public class MainActivity extends Activity {
             tSenyalInfo.setText("");
             graella.removeAllViews();
             cProposta.setVisibility(View.GONE);
+            filaTorre.setVisibility(View.GONE);
             identActual = null;
         } else {
             tSub.setText(Bands.operador(s.mcc, s.mnc) + (s.provincia().isEmpty() ? "" : " · " + s.provincia()));
@@ -154,6 +156,8 @@ public class MainActivity extends Activity {
             if (id.torre != null) det += "\nTorre " + id.estatTorre + ": " + id.torre.titol() + distTxt(id.torre);
             tDetall.setText(det);
             tDetall.setTextColor(id.nivell == 1 ? GREEN : id.nivell == 2 ? AMBER : RED);
+            filaTorre.setVisibility(id.torre != null ? View.VISIBLE : View.GONE);
+            bConfirma.setVisibility("suposada".equals(id.estatTorre) ? View.VISIBLE : View.GONE);
             String linia = (s.tec.equals("NR") ? "5G SA" : nomTec(s.tec)) + " " + s.banda;
             if (s.tec.equals("LTE") && s.enb != CellObs.NA) linia += " · eNB " + s.enb + " · Sector " + (s.sector / 10);
             if (s.tec.equals("NR") && s.lloc > 0) linia += " · gNB " + s.lloc + " · Cel·la " + s.sector;
@@ -243,9 +247,39 @@ public class MainActivity extends Activity {
 
     private void confirmaProposta() {
         if (servActual == null || identActual == null || identActual.proposta == null) return;
-        Db.get(this).enllaca(servActual.node(), identActual.proposta.id, "confirmada");
+        Db.get(this).enllaca(servActual.node(), identActual.proposta.id, "suposada");
         Toast.makeText(this, servActual.node() + " enllaçat a " + identActual.proposta.titol(), Toast.LENGTH_SHORT).show();
         cProposta.setVisibility(View.GONE);
+    }
+
+    private void rebutjaActual() {
+        if (servActual == null || identActual == null || identActual.torre == null) return;
+        String node = servActual.node();
+        Db.Torre t = identActual.torre;
+        new AlertDialog.Builder(this).setTitle("No és aquesta torre")
+                .setMessage(node + " deixarà d'estar enllaçat a\n" + t.titol() + "\n\ni l'app no te la tornarà a proposar per a aquest lloc.")
+                .setPositiveButton("D'acord", (d, w) -> {
+                    Db.get(this).rebutja(node, t.id);
+                    ignorats.remove(node);
+                    Toast.makeText(this, "Enllaç tret", Toast.LENGTH_SHORT).show();
+                })
+                .setNeutralButton("Tria'n una altra", (d, w) -> { Db.get(this).rebutja(node, t.id); triaTorre(); })
+                .setNegativeButton("Cancel·la", null).show();
+    }
+
+    private void sincronitza() {
+        android.content.SharedPreferences sp = getSharedPreferences("config", MODE_PRIVATE);
+        demanaText(this, "Adreça del PC (la que mostra l'app del PC)", sp.getString("pc", "192.168.1."), adr -> {
+            sp.edit().putString("pc", adr).apply();
+            Toast.makeText(this, "Sincronitzant amb " + adr + "…", Toast.LENGTH_SHORT).show();
+            new Thread(() -> {
+                String r;
+                try { r = Sync.sincronitza(this, adr); } catch (Exception e) { r = "Error: " + e.getMessage(); }
+                String fr = r;
+                h.post(() -> new AlertDialog.Builder(this).setTitle("Sincronització").setMessage(fr)
+                        .setPositiveButton("D'acord", null).show());
+            }).start();
+        });
     }
 
     /** Diàleg per triar a quina torre pertany la cel·la connectada. */
@@ -260,7 +294,7 @@ public class MainActivity extends Activity {
         }
         String node = servActual.node();
         String op = Db.operadorDe(servActual.mnc);
-        List<Db.Torre> t = Db.get(this).properes(pos.getLatitude(), pos.getLongitude(), op, 25, 40);
+        List<Db.Torre> t = Db.get(this).properes(pos.getLatitude(), pos.getLongitude(), op, 25, 40, node);
         List<String> noms = new ArrayList<>();
         noms.add("➕ Torre nova a la meva posició actual");
         for (Db.Torre x : t) noms.add(x.titol() + "  ·  " + km(Math.round(x.dist)));
@@ -270,12 +304,12 @@ public class MainActivity extends Activity {
                     if (i == 0) {
                         demanaText(this, "Nom de la torre nova", "", nom -> {
                             long idT = Db.get(this).novaTorre(pos.getLatitude(), pos.getLongitude(), nom, op == null ? "" : op);
-                            Db.get(this).enllaca(node, idT, "confirmada");
+                            Db.get(this).enllaca(node, idT, "suposada");
                             Toast.makeText(this, node + " → " + nom, Toast.LENGTH_SHORT).show();
                         });
                     } else {
                         Db.Torre x = t.get(i - 1);
-                        Db.get(this).enllaca(node, x.id, "confirmada");
+                        Db.get(this).enllaca(node, x.id, "suposada");
                         Toast.makeText(this, node + " → " + x.titol(), Toast.LENGTH_SHORT).show();
                     }
                 })
@@ -478,6 +512,24 @@ public class MainActivity extends Activity {
         tTec = tv("", 14, GREY, false);
         tTec.setPadding(0, dp(4), 0, dp(8));
         c1.addView(tTec);
+        filaTorre = new LinearLayout(this);
+        filaTorre.setOrientation(LinearLayout.HORIZONTAL);
+        filaTorre.setPadding(0, 0, 0, dp(6));
+        Button bNo = boto("No és aquesta torre", Color.WHITE, RED);
+        bNo.setOnClickListener(v -> rebutjaActual());
+        bConfirma = boto("Confirma-la", GREEN, Color.WHITE);
+        bConfirma.setOnClickListener(v -> {
+            if (servActual != null && identActual != null && identActual.torre != null) {
+                Db.get(this).enllaca(servActual.node(), identActual.torre.id, "confirmada");
+                Toast.makeText(this, "Torre confirmada", Toast.LENGTH_SHORT).show();
+            }
+        });
+        LinearLayout.LayoutParams lt = new LinearLayout.LayoutParams(0, dp(46), 1);
+        lt.setMargins(0, 0, dp(6), 0);
+        filaTorre.addView(bNo, lt);
+        filaTorre.addView(bConfirma, new LinearLayout.LayoutParams(0, dp(46), 1));
+        filaTorre.setVisibility(View.GONE);
+        c1.addView(filaTorre);
         Button bAssig = boto("Aquesta cel·la és de la torre…", Color.WHITE, GREEN);
         bAssig.setOnClickListener(v -> triaTorre());
         c1.addView(bAssig, new LinearLayout.LayoutParams(-1, dp(48)));
@@ -579,8 +631,13 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams lpe = new LinearLayout.LayoutParams(-1, dp(52));
         lpe.setMargins(0, dp(8), 0, 0);
         c6.addView(bExp, lpe);
+        Button bSync = boto("Sincronitza amb el PC", Color.WHITE, NAVY);
+        bSync.setOnClickListener(v -> sincronitza());
+        LinearLayout.LayoutParams lps = new LinearLayout.LayoutParams(-1, dp(52));
+        lps.setMargins(0, dp(8), 0, 0);
+        c6.addView(bSync, lps);
 
-        TextView peu = tv("Versió 0.2", 12, GREY, false);
+        TextView peu = tv("Versió 0.3", 12, GREY, false);
         peu.setGravity(Gravity.CENTER);
         peu.setPadding(0, dp(12), 0, 0);
         cont.addView(peu);

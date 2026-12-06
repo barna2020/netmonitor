@@ -138,7 +138,7 @@ public class MapaView extends FrameLayout {
                 if (nomesMovistar && !mov) continue;
                 pr.toPixels(new GeoPoint(t.lat, t.lon), p);
                 if (p.x < -50 || p.y < -50 || p.x > c.getWidth() + 50 || p.y > c.getHeight() + 50) continue;
-                ple.setColor(mov ? 0xFF13243D : 0xFF9AA6B8);
+                ple.setColor("apagada".equals(t.estat) ? 0xFFD64545 : mov ? 0xFF13243D : 0xFF9AA6B8);
                 vora.setColor(mov ? 0xFF73E2B9 : Color.WHITE);
                 c.drawCircle(p.x, p.y, r, ple);
                 c.drawCircle(p.x, p.y, r, vora);
@@ -181,7 +181,24 @@ public class MapaView extends FrameLayout {
                 .setMessage(sb.toString())
                 .setPositiveButton("D'acord", null)
                 .setNeutralButton("Posa-li nom", (dl, w) -> MainActivity.demanaNom(getContext(), t, this::refresca))
+                .setNegativeButton("Més…", (dl, w) -> mesOpcions(t))
                 .show();
+    }
+
+    private void mesOpcions(Db.Torre t) {
+        List<String> nodes = db.nodesNomes(t.id);
+        List<String> op = new ArrayList<>();
+        op.add("apagada".equals(t.estat) ? "Marca-la com a activa" : "Marca-la com a apagada");
+        for (String n : nodes) op.add("Treu " + n + " (no és d'aquesta torre)");
+        for (String n : nodes) op.add("Confirma " + n);
+        new AlertDialog.Builder(getContext()).setTitle(t.titol())
+                .setItems(op.toArray(new String[0]), (d, i) -> {
+                    if (i == 0) db.posaEstatTorre(t.id, "apagada".equals(t.estat) ? null : "apagada");
+                    else if (i <= nodes.size()) db.rebutja(nodes.get(i - 1), t.id);
+                    else db.enllaca(nodes.get(i - 1 - nodes.size()), t.id, "confirmada");
+                    refresca();
+                })
+                .setNegativeButton("Tanca", null).show();
     }
 
     // ---------- capa del recorregut ----------
