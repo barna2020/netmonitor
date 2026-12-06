@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
     static final int BG = 0xFF0F1419, CARD = 0xFF1A2028, CARD2 = 0xFF121820, TXT = 0xFFE8EDF2, MUT = 0xFF9AA7B4,
             LINE = 0xFF2C3640, TEAL = 0xFF2DD4BF, TEAL_BG = 0xFF0E3B37, RED = 0xFFE5484D, GREEN = 0xFF30A46C,
             AMBER = 0xFFF5A524, AMBER_BG = 0xFF3A2A0A, BANNER = 0xFF24303C, GRIS_BTN = 0xFF3A4652;
-    static final String VERSIO = "0.6";
+    static final String VERSIO = "0.7";
     private static final Executor EXEC = Executors.newSingleThreadExecutor();
 
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -81,6 +81,12 @@ public class MainActivity extends Activity {
     private String nodeBanner;
     private Db.Torre torreBanner;
     private long fiBanner;
+    // Mesura del TA (genera trànsit per dades mòbils fins que el mòbil dona el TA)
+    private volatile boolean mesurant;
+    private long fiMesura;
+    private android.net.ConnectivityManager.NetworkCallback cbMesura;
+    private Button bTa;
+    private TextView tTa;
     // Torres
     private LinearLayout llistaTorres;
     private int filtreTorres = 0; // 0 Movistar, 1 Totes, 2 Enllaçades
@@ -217,6 +223,9 @@ public class MainActivity extends Activity {
             tRsrp.setText(sen == CellObs.NA ? "–" : sen + " dBm");
             tSenyalInfo.setText((s.rsrp != CellObs.NA ? "RSRP" : "Senyal") + " · " + qualitat(sen));
             pintaBarra(sen);
+            if (mesurant && s.tec.equals("LTE") && s.ta != CellObs.NA && s.ta >= 0) {
+                acabaMesura("Torre a uns " + km(s.distanciaTa()) + " (TA " + s.ta + ")\nCel·la " + s.id + " · eNB " + s.enb);
+            }
             filaTorre.setVisibility(id.torre != null ? View.VISIBLE : View.GONE);
             bConfirma.setVisibility("suposada".equals(id.estatTorre) ? View.VISIBLE : View.GONE);
             graella.removeAllViews();
@@ -327,6 +336,73 @@ public class MainActivity extends Activity {
 
     private static String km(int m) {
         return m >= 1000 ? String.format(Locale.ROOT, "%.1f km", m / 1000f).replace('.', ',') : m + " m";
+    }
+
+    // ---- mesura de la distància (TA) ----
+    private final Runnable ticMesura = new Runnable() {
+        @Override public void run() {
+            if (!mesurant) return;
+            long queda = fiMesura - System.currentTimeMillis();
+            if (queda <= 0) {
+                acabaMesura(servActual != null && servActual.tec.equals("NR")
+                        ? "En 5G SA aquest mòbil no dona el TA. Prova-ho quan estiguis en 4G."
+                        : "No s'ha rebut el TA en 30 s. Torna-ho a provar.");
+                return;
+            }
+            bTa.setText("Mesurant… " + (queda / 1000 + 1) + " s (toca per aturar)");
+            llegeix();
+            h.postDelayed(this, 1000);
+        }
+    };
+
+    private void iniciaMesura() {
+        if (mesurant) { acabaMesura("Mesura aturada."); return; }
+        android.net.ConnectivityManager cm = getSystemService(android.net.ConnectivityManager.class);
+        mesurant = true;
+        fiMesura = System.currentTimeMillis() + 30000;
+        tTa.setText("Generant una mica de trànsit per dades mòbils…");
+        cbMesura = new android.net.ConnectivityManager.NetworkCallback() {
+            @Override public void onAvailable(android.net.Network xarxa) {
+                new Thread(() -> {
+                    while (mesurant) {
+                        try {
+                            java.net.HttpURLConnection c = (java.net.HttpURLConnection) xarxa.openConnection(
+                                    new java.net.URL("http://connectivitycheck.gstatic.com/generate_204"));
+                            c.setConnectTimeout(3000);
+                            c.setReadTimeout(3000);
+                            c.setUseCaches(false);
+                            c.getResponseCode();
+                            c.disconnect();
+                            Thread.sleep(600);
+                        } catch (Exception e) {
+                            try { Thread.sleep(1000); } catch (InterruptedException ie) { return; }
+                        }
+                    }
+                }, "mesura-ta").start();
+            }
+        };
+        try {
+            cm.requestNetwork(new android.net.NetworkRequest.Builder()
+                    .addTransportType(android.net.NetworkCapabilities.TRANSPORT_CELLULAR)
+                    .addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET).build(), cbMesura);
+        } catch (Exception e) {
+            acabaMesura("No s'han pogut fer servir les dades mòbils: " + e.getMessage());
+            return;
+        }
+        h.removeCallbacks(ticMesura);
+        h.post(ticMesura);
+    }
+
+    private void acabaMesura(String text) {
+        mesurant = false;
+        h.removeCallbacks(ticMesura);
+        if (cbMesura != null) {
+            try { getSystemService(android.net.ConnectivityManager.class).unregisterNetworkCallback(cbMesura); } catch (Exception ignored) {}
+            cbMesura = null;
+        }
+        bTa.setText("Mesura la distància (TA)");
+        tTa.setText(text);
+        if (cMes.getVisibility() != View.VISIBLE) Toast.makeText(this, text, Toast.LENGTH_LONG).show();
     }
 
     private void rebutjaActual() {
@@ -953,6 +1029,14 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams la = new LinearLayout.LayoutParams(-1, dp(46));
         la.setMargins(0, dp(8), 0, 0);
         m1.addView(bAssig, la);
+        bTa = boto("Mesura la distància (TA)", CARD2, TEAL);
+        bTa.setOnClickListener(v -> iniciaMesura());
+        LinearLayout.LayoutParams lta = new LinearLayout.LayoutParams(-1, dp(46));
+        lta.setMargins(0, dp(8), 0, 0);
+        m1.addView(bTa, lta);
+        tTa = tv("Fa servir uns pocs kB de dades mòbils i s'atura sol quan té el valor (màx. 30 s).", 12, MUT, false);
+        tTa.setPadding(0, dp(6), 0, 0);
+        m1.addView(tTa);
 
         cNr = targetaTitol(cMes, "PORTADORA 5G (NSA)");
         tNr = tv("", 14, TXT, false);
@@ -1150,6 +1234,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         h.removeCallbacks(tic);
         h.removeCallbacks(compteBanner);
+        if (mesurant) acabaMesura("");
         try { lm.removeUpdates(ll); } catch (Exception ignored) {}
         super.onDestroy();
     }
