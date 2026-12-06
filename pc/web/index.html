@@ -16,7 +16,7 @@
   button, input, select, textarea { font:inherit; color:inherit; }
   a { color:var(--accent); }
   /* barra superior */
-  .top { height:56px; background:var(--pla); border-bottom:1px solid var(--linia); display:flex; align-items:center; gap:12px; padding:0 14px; z-index:1100; }
+  .top { min-height:56px; background:var(--pla); border-bottom:1px solid var(--linia); display:flex; align-items:center; gap:8px 12px; padding:8px 14px; z-index:1100; flex-wrap:wrap; }
   .logo { font-weight:800; font-size:18px; display:flex; align-items:center; gap:8px; white-space:nowrap; }
   .logo span { color:var(--gris); font-weight:500; font-size:13px; }
   .cerca { position:relative; flex:0 0 300px; }
@@ -26,7 +26,7 @@
   .resultats div { padding:9px 12px; cursor:pointer; border-bottom:1px solid var(--linia); }
   .resultats div:hover, .resultats div.act { background:var(--pla2); }
   .resultats small { color:var(--gris); display:block; }
-  .xips { display:flex; gap:6px; align-items:center; flex-wrap:nowrap; }
+  .xips { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
   .xop { height:30px; padding:0 9px; border-radius:999px; border:1px solid var(--linia); background:var(--pla); cursor:pointer; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; }
   .xop i { width:10px; height:10px; border-radius:50%; display:inline-block; }
   .xop.off { opacity:.45; }
@@ -37,7 +37,7 @@
   .ib svg { flex:none; }
   select.ib { padding:0 8px; }
   .estat-sync { font-size:12px; color:var(--gris); white-space:nowrap; }
-  @media (max-width:1650px) { .estat-sync { display:none; } .ib span.t { display:none; } }
+  @media (max-width:1650px) { .estat-sync { display:none; } }
   /* cos */
   .cos { flex:1; display:flex; min-height:0; }
   .rail { width:72px; background:var(--pla); border-right:1px solid var(--linia); display:flex; flex-direction:column; align-items:center; padding-top:8px; gap:4px; z-index:1000; }
@@ -111,10 +111,10 @@
   </div>
   <div class="xips" id="filtres"></div>
   <div class="eines">
-    <select class="ib" id="capa" title="Capa del mapa"></select>
+    <label class="ib" style="cursor:default" title="Capa del mapa">Capa: <select id="capa" style="border:0;background:none;font-weight:600"></select></label>
     <button class="ib" id="bCob" title="Mostra on has captat cada tecnologia"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="8" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="14" r="2"/><circle cx="9" cy="16" r="2"/></svg><span class="t">Cobertura</span></button>
     <button class="ib" id="bMes" title="Mesura distàncies"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="t">Mesura</span></button>
-    <button class="ib" id="bNova" title="Afegeix una torre"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="t">Torre</span></button>
+    <button class="ib" id="bNova" title="Afegeix una torre"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="t">Afegeix torre</span></button>
     <div class="estat-sync" id="estatSync"></div>
   </div>
 </div>
@@ -182,6 +182,8 @@ function posaCapa(nom) {
 }
 $('#capa').innerHTML = Object.keys(CAPES).map(k => `<option>${k}</option>`).join('');
 $('#capa').onchange = e => posaCapa(e.target.value);
+L.control.layers(CAPES, null, {position: 'topleft'}).addTo(mapa);
+mapa.on('baselayerchange', e => { capaActual = e.layer; $('#capa').value = e.name; });
 const capaTorres = L.layerGroup().addTo(mapa), capaPunts = L.layerGroup().addTo(mapa), capaExtra = L.layerGroup().addTo(mapa),
       capaRutes = L.layerGroup().addTo(mapa), capaCob = L.layerGroup().addTo(mapa), capaMes = L.layerGroup().addTo(mapa), capaMobil = L.layerGroup().addTo(mapa);
 const refaMida = () => setTimeout(() => mapa.invalidateSize(), 30);
@@ -444,6 +446,7 @@ async function enllacaLlocA(tid) {
   if (!confirm(`Enllaço «${l.lloc}» (${l.nodes.join(', ')}) amb la torre «${titolTorre(t)}»?`)) return;
   await api('/api/enllac/lloc', {lloc: l.lloc, torre: tid}); await recarrega(); obreSeccio('pend'); obreTorre(tid);
 }
+window.enllacaNode = async (node, tid) => { await api('/api/enllac', {node, torre: tid, estat: 'confirmada'}); await recarrega(); obreSeccio('pend'); obreTorre(tid); };
 window.enllacaLloc = async (i, tid) => { const l = PEND.excel[i]; await api('/api/enllac/lloc', {lloc: l.lloc, torre: tid}); await recarrega(); obreSeccio('pend'); };
 window.veuCand = (lat, lon) => { mapa.setView([lat, lon], 15); };
 mapa.on('click', async e => {
@@ -517,9 +520,14 @@ function pintaPendents() {
   if (pendTab === 'sense') {
     const f = PEND.sense_torre.filter(n => !q || (n.node + ' ' + (n.nom_excel || '')).toLowerCase().includes(q));
     if (!f.length) h += '<div class="ajuda">Totes les estacions captades tenen torre.</div>';
-    for (const n of f) h += `<div class="card click" onclick="obreNode('${n.node}')"><div style="display:flex;justify-content:space-between"><b>${esc(nomNode(n.node))}</b>
-      <span class="tec" style="color:${colorTec(n.xarxes)};border-color:currentColor">${esc(n.xarxes || '')}</span></div>
-      <div class="mut">${esc(n.nom_excel || 'Desconegut')} · ${n.n} lectures · millor ${n.millor ?? '–'} dBm</div></div>`;
+    for (const n of f) h += `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><a href="#" onclick="obreNode('${n.node}');return false"><b>${esc(nomNode(n.node))}</b></a>
+      <span class="mut">${esc(n.nom_excel || '')}</span></div>
+      ${(n.ids || []).map(i => `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-top:1px solid var(--linia);cursor:pointer" onclick="mostraCella(${i.id})" title="Clic per veure on s'ha rebut">
+        <span style="font-family:Consolas,monospace;font-size:14px">${i.id}</span>
+        <span><span class="tec" style="color:${colorTec(i.tec.startsWith('5G') ? '5G+ SA' : i.tec)};border-color:currentColor">${esc(i.tec)} ${esc(String(i.banda).replace(/\s*\(.*\)/, ''))}</span> <span class="mut">${i.n}×</span></span></div>`).join('')}
+      ${(n.candidates || []).length ? `<div class="mut" style="margin-top:6px">${n.candidates[0].pel_nom ? 'Torre pel nom de l\'Excel:' : 'Torres del municipi:'}</div>` + n.candidates.map(t => `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px">
+        <a href="#" onclick="veuCand(${t.lat},${t.lon});return false" style="font-size:13px">${esc(t.nom)}</a><button class="btn p" onclick="enllacaNode('${n.node}',${t.id})">Enllaça</button></div>`).join('') : ''}
+      <div class="fila-btn"><button class="btn" onclick="triaAlMapa('${n.node}')">Tria al mapa</button></div></div>`;
   } else {
     const f = PEND.excel.map((l, i) => ({l, i})).filter(o => !q || (o.l.lloc + ' ' + o.l.nodes.join(' ')).toLowerCase().includes(q));
     h += '<div class="ajuda" style="margin-bottom:8px">Llocs de l\'Excel que encara no tenen torre. Enllaça\'ls amb una candidata o clica «Tria al mapa». Queden confirmats.</div>';

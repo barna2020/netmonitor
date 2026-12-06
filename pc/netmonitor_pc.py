@@ -706,10 +706,24 @@ class App:
                 d["enb"].add(r["id"] >> 8); d["celles"] += 1; d["tec"].add(r["tecnologia"])
             vistos = {r[0] for r in c.execute("SELECT DISTINCT node FROM lectures WHERE registrada=1 AND node LIKE 'E:%'")}
         sense = []
-        for n in self.nodes():
-            if not n.get("torre"):
+        with self.b.con() as c:
+            for n in self.nodes():
+                if n.get("torre"):
+                    continue
+                ids = []
+                for r in c.execute("SELECT cell_id, COUNT(*) n, MAX(arfcn) arfcn, MAX(banda) banda FROM lectures "
+                                   "WHERE node=? AND registrada=1 AND cell_id IS NOT NULL GROUP BY cell_id ORDER BY cell_id", (n["node"],)):
+                    cid = r["cell_id"]
+                    if n["node"].startswith("E:"):
+                        tec, banda = "4G", BANDA_4G.get((cid & 255) % 10, r["banda"] or "")
+                    elif n["node"].startswith("G:"):
+                        tec, banda = "5G SA", (BANDA_5G.get((cid & 16383) // 1000) or (r["banda"] or "",))[0]
+                    else:
+                        tec, banda = n["node"][:1] == "W" and "3G" or "2G", r["banda"] or ""
+                    ids.append({"id": cid, "tec": tec, "banda": banda, "n": r["n"]})
                 sense.append({"node": n["node"], "nom_excel": n.get("nom_excel"), "n": n["n"], "millor": n["millor"],
-                              "xarxes": n["xarxes"], "darrer": n["darrer"]})
+                              "xarxes": n["xarxes"], "darrer": n["darrer"], "ids": ids,
+                              "candidates": candidates_nom(n["nom_excel"], torres) if n.get("nom_excel") else []})
         excel = []
         for l, d in sorted(llocs.items()):
             nodes = ["E:%d" % e for e in sorted(d["enb"])]
