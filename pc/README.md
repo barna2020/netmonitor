@@ -1,6 +1,6 @@
 # Netmonitor · app del PC
 
-El mòbil recull les dades i el PC les guarda i les processa (la base de dades principal és `netmonitor.db`, a la carpeta pare d'aquesta: D:\0 netmonitor).
+El mòbil recull les dades i el PC les guarda i les processa (la base de dades principal és `netmonitor.db`, a la carpeta pare d'aquesta: D:\0 Carpeta IAs\netmonitor).
 
 ## Com s'engega
 Doble clic a **Inicia Netmonitor.bat**. S'obre el navegador a http://localhost:8765.

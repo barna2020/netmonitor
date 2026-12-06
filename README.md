@@ -9,7 +9,7 @@ Té dues parts que treballen juntes:
 | **App del mòbil** (Android) | Llegeix contínuament la cel·la connectada i les veïnes, identifica la torre, grava rutes amb el GPS, mesura la distància (TA) | `app/` |
 | **Programa del PC** (Windows, Python + navegador) | És el magatzem principal: rep les dades del mòbil, mapa de totes les torres, enllaços estació → torre, rutes, pendents, resum, estat del mòbil en directe | `pc/` |
 
-Mòbil de proves: Redmi Note 12 5G (Android 14, HyperOS 2). Dades al PC: `D:\0 netmonitor` (`netmonitor.db`, carpetes `rutes` i `copies`).
+Mòbil de proves: Redmi Note 12 5G (Android 14, HyperOS 2). Dades al PC: `D:\0 Carpeta IAs\netmonitor` (`netmonitor.db`, carpetes `rutes` i `copies`).
 
 ## Com funciona
 1. El **mòbil** recull: cel·la connectada (ECI/NCI, eNB/gNB, banda, senyal, TA), veïnes i posició. Mentre grava, ho desa tot en rutes.
@@ -22,7 +22,7 @@ Mòbil de proves: Redmi Note 12 5G (Android 14, HyperOS 2). Dades al PC: `D:\0 n
 - **Torres** d'antenasmoviles.es (4 províncies: Tarragona, Castelló, Terol, Lleida): `torres.csv`. L'usuari hi canvia noms i hi afegeix les que falten.
 
 ## Instal·lació
-- **Mòbil**: l'APK de cada versió es publica a *Releases* (també es copia a `D:\0 netmonitor`). S'instal·la per sobre de l'anterior sense perdre dades.
+- **Mòbil**: l'APK de cada versió es publica a *Releases* (també es copia a `D:\0 Carpeta IAs\netmonitor`). S'instal·la per sobre de l'anterior sense perdre dades.
 - **PC**: cal Python 3. Doble clic a `pc\Inicia Netmonitor.bat` (obre http://localhost:8765). Detalls a [`pc/README.md`](pc/README.md).
 
 ## Documentació
