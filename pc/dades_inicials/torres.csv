@@ -1,0 +1,1973 @@
+id;prov;municipi;lat;lon;operadors;adreca
+1;Tarragona;Vendrell (El);41.196417;1.510839;Orange,Vodafone;VP POLIGONO 26 PARCELA 37, -
+2;Tarragona;Vendrell (El);41.222214;1.5059;Vodafone;VP POLÍGONO 16 PARCELA 45, S/N
+3;Tarragona;Vendrell (El);41.180769;1.523394;Movistar,Orange,Vodafone;AV Generalitat-Bisamar, 2
+4;Tarragona;Vendrell (El);41.185872;1.539578;Movistar,Orange,Vodafone;CL LLOBREGAT, 11
+5;Tarragona;Vendrell (El);41.228369;1.528561;Movistar,Orange,Vodafone;CR VALLS, 137
+6;Tarragona;Vendrell (El);41.178436;1.497656;Orange,Vodafone;CL AMADEU VIVES, 8
+7;Tarragona;Vendrell (El);41.217792;1.533806;Orange,Vodafone;CL NOU, 58
+8;Tarragona;Vendrell (El);41.186872;1.563719;Movistar,Orange,Vodafone;AV SANATORI, 1
+9;Tarragona;Vendrell (El);41.188097;1.523261;Digi,Orange,Vodafone;CL LLEBEIG, S/N
+10;Tarragona;Vendrell (El);41.186139;1.514589;Movistar,Orange,Vodafone;PZ SECTOR, 43
+11;Tarragona;Vendrell (El);41.223167;1.538275;Digi,Orange,Vodafone;CL Colom, 23
+12;Tarragona;Vendrell (El);41.219839;1.534878;Movistar,Orange,Vodafone;PZ VELLA, 1
+13;Tarragona;Vendrell (El);41.182719;1.533061;Movistar,Orange,Vodafone;AV Palfuriana, 125
+14;Tarragona;Vendrell (El);41.190772;1.490031;Movistar,Orange,Vodafone;CL Alegria, 20
+15;Tarragona;Vendrell (El);41.220056;1.542889;Orange,Vodafone;VP PL SECTOR 17 POL.5 PARC.19, S/N
+16;Tarragona;Vendrell (El);41.193386;1.560611;Orange;PS DOCTOR LETAMENDI, 55
+17;Tarragona;Vendrell (El);41.220325;1.523847;Digi;CL BERGUEDA 23 N2-33 Km:4,37, S/N
+18;Tarragona;Vendrell (El);41.197147;1.511394;Movistar;VP Polígono 26 Parcela 52 LA COSTA ROTJA, S/N
+19;Tarragona;Vendrell (El);41.226878;1.553892;Movistar;CR N-340 KM 1193,
+20;Tarragona;Vendrell (El);41.214683;1.531358;Movistar;VP CAMI REIA, 15
+21;Tarragona;Vendrell (El);41.233439;1.529553;Movistar;CL Serrallers, 1
+22;Tarragona;Vendrell (El);41.210903;1.555886;Movistar;CL Josep Maria Folch i Torres, 00020
+23;Tarragona;Vendrell (El);41.179453;1.516;Movistar,Orange;AV BRISAMAR, 44-50
+24;Tarragona;Altafulla;41.153975;1.373994;Orange,Vodafone;VP POLÍGONO 5 PARCELA 19, S/N
+25;Tarragona;Altafulla;41.139417;1.375853;Orange,Vodafone;CL MAR, 9
+26;Tarragona;Catllar (El);41.147261;1.288036;Orange,Vodafone;VP Polígono 11 Parcela 18, NA
+27;Tarragona;Catllar (El);41.205292;1.28935;Orange,Vodafone;VP POLÍGONO 22 PARCELA 36, S/N
+28;Tarragona;Catllar (El);41.187194;1.3096;Orange,Vodafone;VP POLÍGONO 23 PARCELA 9006, S/N
+29;Tarragona;Catllar (El);41.169239;1.325236;Orange,Vodafone;VP POLIGONO 7. PARCELA 11, S/N
+30;Tarragona;Catllar (El);41.169692;1.325261;Movistar;VP Polígono 7 Parcela 8, S/N
+31;Tarragona;Catllar (El);41.150303;1.276064;Movistar;CL BARCELONES, 5
+32;Tarragona;Catllar (El);41.204911;1.288928;Movistar;VP Polígono 22 Parcela 35, EL MAS DE FORTUNY, 1
+33;Tarragona;Reus;41.126392;1.172561;Vodafone;CM DE REUS, S/N
+34;Tarragona;Reus;41.158647;1.105158;Orange,Vodafone;PZ LLIBERTAT, 4
+35;Tarragona;Reus;41.150794;1.109928;Digi,Orange,Vodafone;CL Tetuan, 1
+36;Tarragona;Reus;41.160669;1.116964;Orange,Vodafone;AV AVENIDA MONTBLANC, 10
+37;Tarragona;Reus;41.140658;1.115267;Orange,Vodafone;AV MEDITERRANI, 5
+38;Tarragona;Reus;41.153331;1.114681;Digi,Orange,Vodafone;CL Maria Antonia Paris, 3
+39;Tarragona;Reus;41.155933;1.085758;Movistar,Orange,Vodafone;CL RECASENS I MERCADE, 50
+40;Tarragona;Reus;41.147378;1.098625;Digi,Orange,Vodafone;AV PAISOS CATALANS, 169
+41;Tarragona;Reus;41.154333;1.106972;Orange,Vodafone;CL ALT DE SANT SALVADOR, 12
+42;Tarragona;Reus;41.157528;1.109722;Orange,Vodafone;CL DR ROBERT, 21
+43;Tarragona;Reus;41.142681;1.107161;Orange,Vodafone;CL DELS VELERS, 28 N2-30
+44;Tarragona;Reus;41.134219;1.117881;Orange,Vodafone;CL Calle Astorga, 83
+45;Tarragona;Reus;41.156411;1.101361;Digi,Orange,Vodafone;PZ NEN DE LES OQUES DEL, 5
+46;Tarragona;Reus;41.155294;1.097153;Digi,Orange,Vodafone;CL Argentera, 25
+47;Tarragona;Reus;41.109608;1.124558;Movistar,Vodafone;CR SALOU (C-240) Polígono 29 Parcela 15, S/N
+48;Tarragona;Reus;41.161744;1.075144;Orange,Vodafone;AV FALSET, 146
+49;Tarragona;Reus;41.155833;1.108861;Digi;CL ALEUS 4 N2-6, S/N
+50;Tarragona;Reus;41.147731;1.108122;Movistar;VP C.VIDAL I BARRAQUER N2-49, 47
+51;Tarragona;Reus;41.16165;1.113933;Movistar;AV Maria Fortuny, 85
+52;Tarragona;Reus;41.163836;1.067158;Movistar;AV FALSET, 160
+53;Tarragona;Reus;41.140619;1.114758;Digi;VP AV Mediterrani, 5
+54;Tarragona;Reus;41.169078;1.097486;Movistar,Orange,Vodafone;PS NORD, 90
+55;Tarragona;Reus;41.159633;1.075069;Movistar;CL CASTILLEJOS DELS, 33
+56;Tarragona;Reus;41.117197;1.099378;Movistar;VP Poligono 32 - Parcela 29, Aiguesverds., S/N
+57;Tarragona;Reus;41.152833;1.108722;Digi,Orange;VP AR ROBUSTER, 49
+58;Tarragona;Reus;41.151158;1.101364;Digi,Orange;CL MARE MOLAS, 26
+59;Tarragona;Reus;41.157506;1.105272;Movistar;VP AV PRAT DE LA RIBA, 2
+60;Tarragona;Reus;41.158172;1.106611;Movistar;PZ LLIBERTAT, 9
+61;Tarragona;Reus;41.163186;1.102175;Movistar;VP Almoster, S/N
+62;Tarragona;Reus;41.147997;1.156069;Movistar,Orange,Vodafone;CR TARRAGONA AEROPORT KM:879, NA
+63;Tarragona;Reus;41.159642;1.122953;Movistar;CL Faio, 2
+64;Tarragona;Reus;41.145383;1.123056;Movistar;AV DR JOSEP LAPORTE, 2
+65;Tarragona;Reus;41.166186;1.110692;Movistar,Orange,Vodafone;CM SELVA DEL CAMP DE LA 2 TENNIS REUS DEPORTIU, NA
+66;Tarragona;Reus;41.167089;1.128819;Movistar,Orange,Vodafone;VP DELS COLUMBRETS 41(A) N2-45, S/N
+67;Tarragona;Reus;41.155881;1.103653;Movistar;CL Sant Joan, 34
+68;Tarragona;Reus;41.157125;1.111628;Movistar;CL Roser, 16
+69;Tarragona;Reus;41.143111;1.129611;Movistar;AV BELLISENT, 40
+70;Tarragona;Reus;41.129558;1.186536;Movistar;AV MERCADERS DELS, (VIA O) 3
+71;Tarragona;Reus;41.13575;1.099778;Movistar;VP Rubio, 00007
+72;Tarragona;Reus;41.162211;1.108003;Movistar;CL Antoni Gaudi, 00066A
+73;Tarragona;Reus;41.156383;1.102531;Movistar;CL president Companys, 00002
+74;Tarragona;Reus;41.151817;1.112817;Movistar;CL Cambrils, 00002
+75;Tarragona;Reus;41.147764;1.111064;Movistar;AV Salou, 00003
+76;Tarragona;Reus;41.161611;1.080306;Orange;AV FALSET, 125
+77;Tarragona;Reus;41.163228;1.084761;Orange;VP POLÍGONO 73 PARCELA 21 (MONTEROLS), S/N
+78;Tarragona;Ametlla De Mar (L');40.885139;0.793508;Orange,Vodafone;VP POLIGONO 48 PARCELA 16, SN
+79;Tarragona;Ametlla De Mar (L');40.929661;0.836708;Orange,Vodafone;VP UR S JORGE S AUTOP, 52
+80;Tarragona;Ametlla De Mar (L');40.8855;0.806028;Digi,Orange,Vodafone;CL Mar, 20
+81;Tarragona;Ametlla De Mar (L');40.910575;0.810319;Movistar,Orange,Vodafone;VP Llevant, 3
+82;Tarragona;Ametlla De Mar (L');40.897569;0.749769;Orange,Vodafone;VP POLÍGONO 26 PARCELA 12, S/N
+83;Tarragona;Ametlla De Mar (L');40.882342;0.800281;Orange,Vodafone;CL CAMARLES, 4
+84;Tarragona;Ametlla De Mar (L');40.926789;0.840011;Movistar;CR CTRA. N-340, (calafat),
+85;Tarragona;Ametlla De Mar (L');40.901667;0.816369;Movistar;VP VG DEL CARME-3 CALES, 3
+86;Tarragona;Ametlla De Mar (L');40.884481;0.798417;Digi;VP Polígono 49 Parcela 35PIXAVAQUES, S/N
+87;Tarragona;Ametlla De Mar (L');40.912639;0.801944;Movistar;AV Tres Cales, 00050
+88;Tarragona;Ametlla De Mar (L');40.850839;0.753422;Orange;VP POLÍGONO 56 PARCELA 53, S/N
+89;Tarragona;Ampolla (L');40.818442;0.706392;Orange,Vodafone;VP POLIGONO 76 PARCELA 8, S/N
+90;Tarragona;Ampolla (L');40.825531;0.7297;Movistar,Orange,Vodafone;VP Pol.73 Parc.8 CAP ROIG, S/N
+91;Tarragona;Ampolla (L');40.806917;0.696175;Movistar,Orange,Vodafone;VP POLIGONO 81 PARCELA 18, S/N
+92;Tarragona;Ampolla (L');40.813514;0.711447;Movistar;CL BUSSO, 14
+93;Tarragona;Aldea (L');40.768367;0.629764;Orange,Vodafone;VP MAS ROIG, S/N
+94;Tarragona;Aldea (L');40.747828;0.623056;Movistar,Orange,Vodafone;AV CATALUNYA, 294
+95;Tarragona;Aldea (L');40.748828;0.5887;Orange;VP POLIGONO 3 PARCELA 6, S/N
+96;Tarragona;Ulldecona;40.616025;0.430878;Vodafone;LG CENTRO ABERTIS CERRO GORDO,
+97;Tarragona;Ulldecona;40.601747;0.450925;Orange,Vodafone;VP POLIGONO 54 PARCELA 71, S/N
+98;Tarragona;Ulldecona;40.6007;0.446331;Movistar;CL Barcelona, 31
+99;Tarragona;Ulldecona;40.589886;0.453444;Movistar;VP Poligono 61 - Parcela 559, La Cogula., S/N
+100;Tarragona;Ulldecona;40.610369;0.347908;Movistar;VP Polígono 1 Parcela 90 MOLI DE BORDALES, S/N
+101;Tarragona;Ulldecona;40.588636;0.453981;Orange;VP POLIGONO 61 PARCELA 551, S/N
+102;Lleida;Artesa De Lleida;41.546436;0.722183;Orange,Vodafone;ZN Polígono 6 Parcela 25
+103;Lleida;Artesa De Lleida;41.546186;0.698167;Movistar,Orange,Vodafone;ZN POLIGONO 15 PARCELA 55
+104;Lleida;Artesa De Lleida;41.554889;0.703194;Movistar;CL HORTES, 12
+105;Lleida;Albatàrrec;41.559833;0.624414;Orange,Vodafone;ZN POLIGONO INDUSTRIAL PLA DEL DOLE
+106;Lleida;Albatàrrec;41.558644;0.614214;Movistar;ZN Polígono 501 Parcela 30
+107;Lleida;Albatàrrec;41.571958;0.605003;Movistar;CL Doctor Robert, 51
+108;Lleida;Albi (L');41.427186;0.944569;Orange,Vodafone;ZN POLÍGONO 7 PARCELA 363
+109;Lleida;Tarrés;41.417331;1.010033;Orange,Vodafone;ZN Polígono 4 Parcela 18
+110;Lleida;Tarrés;41.423722;1.0185;Orange,Vodafone;ZN POLÍGONO 1 PARCELA 199
+111;Tarragona;Vimbodí I Poblet;41.408375;1.059419;Orange,Vodafone;VP Polígono 6 Parcela 91, NA
+112;Tarragona;Vimbodí I Poblet;41.404497;1.047264;Movistar;CL Polígono 31 Parcela 41, S/N
+113;Tarragona;Montblanc;41.391344;1.191917;Orange,Vodafone;LG POL 24 PARCEL 150
+114;Tarragona;Montblanc;41.348903;1.224519;Orange,Vodafone;VP POLIGONO 34, PARCELA 075, S/N
+115;Tarragona;Montblanc;41.388622;1.167083;Movistar,Orange,Vodafone;VP AVE MADRID-BARCELONA PK 494, 825, S/N
+116;Tarragona;Montblanc;41.357136;1.191611;Vodafone;VP POLÍGONO 36 PARCELA 9058, S/N
+117;Tarragona;Montblanc;41.395939;1.135064;Orange,Vodafone;VP POLIGONO 14. PARCELA 123, S/N
+118;Tarragona;Montblanc;41.374033;1.164128;Orange,Vodafone;CL M.STA TECLA, 5
+119;Tarragona;Montblanc;41.371794;1.151181;Orange,Vodafone;VP POLIGONO 9 PARCELA 22, -
+120;Tarragona;Montblanc;41.371033;1.155672;Orange,Vodafone;CL CL JOAN AMADES Suelo PP 6_17 - PARCEL.LA 7E, S/N
+121;Tarragona;Montblanc;41.311681;1.123008;Movistar;VP Polígono 42 Parcela 94, S/N
+122;Tarragona;Montblanc;41.373944;1.168036;Digi;CL BATLLE DIONIS MESTRE, 12
+123;Tarragona;Montblanc;41.340106;1.217489;Movistar;VP Poligono 35 - Parcela 36, Salvat., S/N
+124;Tarragona;Montblanc;41.365906;1.182581;Orange;VP POLÍGONO 29 PARCELA 3, S/N
+125;Tarragona;Pla De Santa Maria (El);41.3493;1.320819;Orange,Vodafone;CM POLIGONO 12 PARCELA 23, S/N
+126;Tarragona;Pla De Santa Maria (El);41.364106;1.301017;Orange,Vodafone;VP POLÍGONO 3 PARCELA 15, S/N
+127;Tarragona;Pla De Santa Maria (El);41.351578;1.29545;Movistar;CL Rossinyol, 15 (B)
+128;Tarragona;Cabra Del Camp;41.39725;1.274156;Orange,Vodafone;CM 4, S/N
+129;Tarragona;Cabra Del Camp;41.394731;1.268567;Orange,Vodafone;VP POLIGONO 1 PARCELA 131, S/N
+130;Tarragona;Cabra Del Camp;41.386122;1.293003;Movistar;VP Pol.6 Parc.114 CASTELLTALLAT, S/N
+131;Tarragona;Cabra Del Camp;41.394925;1.269228;Movistar;VP POLÍGONO 1 PARCELA 131, SN
+132;Tarragona;Rodonyà;41.282853;1.433419;Orange,Vodafone;VP POLIGONO 2 PARCELA 9, N/A
+133;Tarragona;Rodonyà;41.286225;1.396025;Orange,Vodafone;VP Polígono 1 Parcela 38, S/N
+134;Tarragona;Rodonyà;41.283308;1.400214;Movistar;CL AMETLLERS UA 9 - PARCEL.LA ZV1, S/N
+135;Tarragona;Rodonyà;41.274742;1.435731;Orange;CL EMPORDA, 41
+136;Tarragona;Tortosa;40.776808;0.543583;Orange,Vodafone;CM DE L'ARDIACA, --
+137;Tarragona;Tortosa;40.810458;0.520978;Orange,Vodafone;CL SEBINA, 16
+138;Tarragona;Tortosa;40.807058;0.567906;Orange,Vodafone;VP Polígono 116 Parcela 47, N/A
+139;Tarragona;Tortosa;40.825556;0.507939;Movistar,Orange,Vodafone;AV MOLINS DEL COMTE, 49
+140;Tarragona;Tortosa;40.803819;0.520292;Digi,Orange,Vodafone;AV GENERALITAT, 110
+141;Tarragona;Tortosa;40.816944;0.523028;Movistar,Orange,Vodafone;VP RB Felip Pedrell, 128
+142;Tarragona;Tortosa;40.840417;0.444844;Orange,Vodafone;CM CEMENTIRI DELS REGUERS, 6
+143;Tarragona;Tortosa;40.811056;0.524239;Orange,Vodafone;CL ESPLANETES, 27
+144;Tarragona;Tortosa;40.813778;0.516206;Orange,Vodafone;PZ 1 D'OCTUBRE, 8
+145;Tarragona;Tortosa;40.812836;0.523481;Movistar,Orange,Vodafone;CL MONTCADA, 32
+146;Tarragona;Tortosa;40.765167;0.598456;Vodafone;VP AR PP POLIGON CATALUNYA SUD, SN
+147;Tarragona;Tortosa;40.764483;0.554908;Orange,Vodafone;CL D POL IND BAIX EBRE, 20(B)
+148;Tarragona;Tortosa;40.811161;0.521161;Digi;CL Pescadors, 11
+149;Tarragona;Tortosa;40.806828;0.567992;Movistar;VP POLIGONO 116 PARCELA 9001, S/N
+150;Tarragona;Tortosa;40.814333;0.508694;Digi;CR NOVA ESTACIO, 27
+151;Tarragona;Tortosa;40.884497;0.510975;Movistar;VP Polígono 1 Parcela 19 BITEM, S/N
+152;Tarragona;Tortosa;40.767822;0.552739;Movistar;CL E POL IND BAIX EBRE, S/N
+153;Tarragona;Tortosa;40.780778;0.534008;Movistar;VP Polígono 125 Parcela 37SANT LLATZER, S/N
+154;Tarragona;Tortosa;40.79375;0.522486;Movistar;VP AR PP PORTAL DE CIUTAT NORD, S/N
+155;Tarragona;Tortosa;40.872139;0.512664;Orange,Vodafone;VP Polígono 67 Parcela 50, S/N
+156;Tarragona;Tortosa;40.760167;0.552822;Orange;CL ECIJA, 1
+157;Tarragona;Sant Carles De La Ràpita;40.623497;0.585553;Orange,Vodafone;CL TORRETA, --
+158;Tarragona;Sant Carles De La Ràpita;40.609972;0.587078;Orange,Vodafone;PS MARITIM, 80
+159;Tarragona;Sant Carles De La Ràpita;40.622478;0.589125;Digi;AV Doctor Ferran, 51
+160;Tarragona;Sant Carles De La Ràpita;40.615914;0.589011;Orange,Vodafone;PZ LLUIS COMPANYS, 29
+161;Tarragona;Alcanar;40.556719;0.528439;Orange,Vodafone;CM VIROL, 6
+162;Tarragona;Alcanar;40.593306;0.568328;Orange,Vodafone;CR N-340 KM 159.6, S/N
+163;Tarragona;Alcanar;40.576436;0.546697;Movistar,Orange,Vodafone;CL CN, 340
+164;Tarragona;Alcanar;40.596733;0.555319;Orange,Vodafone;VP POLÍGONO 6 PARCELA 328, S/N
+165;Tarragona;Alcanar;40.544978;0.484667;Orange,Vodafone;CR MIRADOR, 4
+166;Tarragona;Alcanar;40.546264;0.483325;Digi;CL Santa Anna, 22
+167;Tarragona;Alcanar;40.600886;0.566878;Digi;VP Políg 6 Parcela 236 CODONYOL, S/N
+168;Tarragona;Alcanar;40.554861;0.525547;Movistar;CL Polígono 8 Parcela 256, S/N
+169;Tarragona;Perelló (El);40.873158;0.725481;Movistar,Orange,Vodafone;VP POLÍGONO 15 PARCELA 9, S/N
+170;Tarragona;Perelló (El);40.843458;0.745903;Orange,Vodafone;VP Poligono 18 parcela 19, NA
+171;Tarragona;Perelló (El);40.843017;0.745878;Movistar;VP Polígono 18 Parcela 58, S/N
+172;Tarragona;Perelló (El);40.895139;0.734889;Movistar;VP Polígono 11 Parcela 5 CODINAS, S/N
+173;Tarragona;Perelló (El);40.830325;0.732369;Orange;VP POLIGONO 71, PARCELA 6, 0
+174;Tarragona;Calafell;41.204128;1.593667;Orange,Vodafone;AV LITUANIA, S/N
+175;Tarragona;Calafell;41.187797;1.577161;Orange,Vodafone;CL PINTOR MIR, 1
+176;Tarragona;Calafell;41.192958;1.605561;Movistar,Orange,Vodafone;CR Barcelona, 96 N2-98
+177;Tarragona;Calafell;41.188361;1.566833;Movistar,Orange,Vodafone;AV MOSSEN JAUME SOLER, 2
+178;Tarragona;Calafell;41.195494;1.581928;Movistar,Orange,Vodafone;CL CREMADELL, 2
+179;Tarragona;Calafell;41.191772;1.613431;Orange,Vodafone;CL DAVID DE MAS, 51
+180;Tarragona;Calafell;41.191169;1.599722;Movistar,Orange,Vodafone;CL TAMESI, 19
+181;Tarragona;Calafell;41.188528;1.569542;Orange,Vodafone;CL SANT PERE, 46
+182;Tarragona;Calafell;41.209106;1.610403;Orange,Vodafone;CL COSTES DEL GARRAF, 60
+183;Tarragona;Calafell;41.209439;1.597967;Vodafone;VP POLIGONO 7 PARCELA 78, S/N
+184;Tarragona;Calafell;41.189608;1.571842;Movistar;CL PESCADOR, 20
+185;Tarragona;Calafell;41.193386;1.560611;Movistar,Vodafone;PS Doctor Letamendi, 55
+186;Tarragona;Calafell;41.202383;1.598414;Movistar;VP AV Espanya, 130 (C)
+187;Tarragona;Calafell;41.190356;1.605914;Movistar;VP PS MARITIM SANT JOAN DE DEU 235, S/N
+188;Tarragona;Calafell;41.209517;1.591908;Movistar;VP Polígono 7 Parcela 9002 AUTOPISTA C-32, S/N
+189;Tarragona;Calafell;41.232231;1.595044;Movistar,Orange;CL Polígono 4 Parcela 8 LA FORADADA, S/N
+190;Tarragona;Calafell;41.196889;1.571639;Movistar;CL MANUEL SOLER 19 N2-25, S/N
+191;Tarragona;Calafell;41.201417;1.565944;Movistar;RB Mossen Jaume Tobella, 98
+192;Tarragona;Calafell;41.191361;1.599111;Movistar;CL LLUIS COMPANYS, 15
+193;Tarragona;Calafell;41.188797;1.578628;Movistar;CL Estany, 00009
+194;Tarragona;Calafell;41.187403;1.573839;Orange;CL MONTURIOL, 2
+195;Tarragona;Alió;41.297503;1.309439;Orange,Vodafone;VP CM CEMENTIRI POLÍGONO 3 PARCELA 3, 3
+196;Tarragona;Valls;41.285375;1.250842;Movistar,Orange,Vodafone;PZ PATI DEL CASTELL 14, S/N
+197;Tarragona;Valls;41.302408;1.204783;Movistar,Orange,Vodafone;VP Polígono 22 Parcela 118, S/N
+198;Tarragona;Valls;41.303508;1.265472;Orange,Vodafone;CL ARTESANS, 22
+199;Tarragona;Valls;41.293833;1.255028;Movistar,Orange,Vodafone;CL MESTRAL, 1
+200;Tarragona;Valls;41.285919;1.266667;Movistar,Orange,Vodafone;VP POLÍGONO 12 PARCELA 24, S/N
+201;Tarragona;Valls;41.283056;1.251111;Vodafone;CL MURALLA S FRANCESC, 46
+202;Tarragona;Valls;41.283472;1.237206;Orange,Vodafone;VP POLIGONO 19 PARCELA 76, SN
+203;Tarragona;Valls;41.311639;1.268375;Movistar,Orange,Vodafone;CL Artesans(Pol Industrial), 65
+204;Tarragona;Valls;41.288706;1.25165;Movistar;VP PS Caputxins, 31
+205;Tarragona;Valls;41.299533;1.261319;Movistar;CL Eladi Homs, 2
+206;Tarragona;Valls;41.317486;1.259133;Orange;CL BLANQUERS, 71
+207;Tarragona;Vallmoll;41.227442;1.2485;Orange,Vodafone;CL DEL ROURE, 16
+208;Tarragona;Vallmoll;41.246403;1.247272;Movistar;CL Afores, S/N
+209;Tarragona;Perafort;41.173347;1.238931;Orange,Vodafone;VP POLÍGONO 9 PARCELA 31, S/N
+210;Tarragona;Perafort;41.199644;1.238789;Vodafone;VP
+211;Tarragona;Perafort;41.183817;1.251061;Movistar,Orange;CL CL NOU 94, S/N
+212;Tarragona;Vila-Seca;41.075158;1.177586;Orange,Vodafone;CR D' HIPÓLIT LÁZARO, 22
+213;Tarragona;Vila-Seca;41.095439;1.151481;Orange,Vodafone;AV ALCALDE PERE MOLÁS, 36
+214;Tarragona;Vila-Seca;41.114419;1.154747;Orange,Vodafone;AV AVENIDA DE LA VILA DEL COMU, NA
+215;Tarragona;Vila-Seca;41.077444;1.179722;Digi,Orange,Vodafone;CL ISAAC ALBENIZ, 25
+216;Tarragona;Vila-Seca;41.109828;1.149811;Movistar,Orange,Vodafone;CL MONTSENY, 8
+217;Tarragona;Vila-Seca;41.111022;1.145525;Orange,Vodafone;PZ Esglezia, 18
+218;Tarragona;Vila-Seca;41.068119;1.174822;Digi,Orange;CM RACO DEL, 13
+219;Tarragona;Vila-Seca;41.116831;1.146975;Digi;AV Generalitat, 11
+220;Tarragona;Vila-Seca;41.095764;1.176297;Movistar;CM CAMÍ DE LES POQUES SOGUES, --
+221;Tarragona;Vila-Seca;41.107642;1.147228;Movistar,Orange;VP RAMON D'OLZINA, 52
+222;Tarragona;Vila-Seca;41.096064;1.151314;Movistar;AV Alcalde Pere Molas, 36
+223;Tarragona;Vila-Seca;41.110875;1.140486;Movistar;VP GENERALITAT, 30
+224;Tarragona;Vila-Seca;41.083558;1.182694;Movistar;PS Pau Casals, 139
+225;Tarragona;Tarragona;41.116011;1.249878;Orange,Vodafone;CL CANYELLES, 7
+226;Tarragona;Tarragona;41.118292;1.262158;Orange,Vodafone;PS SANT ANTONI, 100
+227;Tarragona;Tarragona;41.111775;1.243967;Vodafone;CL JAUME I, 46-A
+228;Tarragona;Tarragona;41.111606;1.216633;Orange,Vodafone;CL D-POLIGONO IND. FRANCOLI, 3
+229;Tarragona;Tarragona;41.117492;1.249289;Vodafone;RB NOVA, 103
+230;Tarragona;Tarragona;41.113467;1.251936;Movistar,Orange,Vodafone;CR DEL GENERAL MORAGUES, 4
+231;Tarragona;Tarragona;41.121167;1.274789;Movistar,Orange,Vodafone;CL Via Augusta, 145
+232;Tarragona;Tarragona;41.121728;1.216144;Movistar,Orange,Vodafone;CL Tenerife, 6
+233;Tarragona;Tarragona;41.114344;1.256078;Orange,Vodafone;RB NOVA, 7
+234;Tarragona;Tarragona;41.1225;1.243317;Movistar,Orange,Vodafone;AV ARGENTINA, 15
+235;Tarragona;Tarragona;41.14;1.248333;Digi,Orange,Vodafone;CL ED XILE (S.PERE I S.PAU), S/N
+236;Tarragona;Tarragona;41.114239;1.199111;Orange,Vodafone;CR VALENCIA 236 N2-238, SN
+237;Tarragona;Tarragona;41.110689;1.204183;Digi,Orange,Vodafone;VP CL ENTREVIES D', 7
+238;Tarragona;Tarragona;41.134644;1.354256;Movistar,Orange,Vodafone;PS ESQUIROL, 38
+239;Tarragona;Tarragona;41.110644;1.249161;Movistar,Orange,Vodafone;CL REBOLLEDO, 20
+240;Tarragona;Tarragona;41.137192;1.257342;Movistar,Orange,Vodafone;CL MIQUEL SERVET, 16
+241;Tarragona;Tarragona;41.115369;1.247878;Orange,Vodafone;CL CRISTOFOR COLOM, 26
+242;Tarragona;Tarragona;41.142158;1.227242;Orange,Vodafone;CL MERCURI, 23
+243;Tarragona;Tarragona;41.117725;1.25565;Movistar,Orange,Vodafone;CL CAVALLERS, 12
+244;Tarragona;Tarragona;41.132792;1.24505;Movistar,Orange,Vodafone;AV PAISOS CATALANS, 26
+245;Tarragona;Tarragona;41.121925;1.192933;Orange,Vodafone;CL CARRER TRETZE, 34
+246;Tarragona;Tarragona;41.118753;1.246617;Orange,Vodafone;RB NOVA, 125
+247;Tarragona;Tarragona;41.119672;1.252778;Orange,Vodafone;AV CATALUNYA, 16
+248;Tarragona;Tarragona;41.128614;1.244056;Orange,Vodafone;CL JOAN SERRA VILARO, 7
+249;Tarragona;Tarragona;41.116336;1.253358;Orange,Vodafone;CL S FRANCESC, 14
+250;Tarragona;Tarragona;41.123572;1.236508;Movistar,Orange,Vodafone;PZ CORTS CATALANES, 4
+251;Tarragona;Tarragona;41.118867;1.209594;Digi,Orange,Vodafone;CL RIU BESOS 6 N2-8, S/N
+252;Tarragona;Tarragona;41.112231;1.225778;Movistar,Orange,Vodafone;CL Poligon Industrial Francoli, 21
+253;Tarragona;Tarragona;41.132567;1.201856;Movistar,Orange,Vodafone;CL JOSEP M FOLCH I TORRES, 8
+254;Tarragona;Tarragona;41.137389;1.273944;Movistar;VP Polígono 5 Parcela 211, S/N
+255;Tarragona;Tarragona;41.116414;1.243661;Movistar;AV Ramon i Cajal, 47
+256;Tarragona;Tarragona;41.133444;1.253656;Digi;CR Pont d''Armentera, 22
+257;Tarragona;Tarragona;41.115833;1.251356;Movistar;VP CL FORTUNY 1, S/N
+258;Tarragona;Tarragona;41.117606;1.259494;Movistar;CL Arc de Sant Bernat, 3
+259;Tarragona;Tarragona;41.147911;1.313433;Movistar,Orange;VP POLÍGONO 37 PARCELA 81, S/N
+260;Tarragona;Tarragona;41.122092;1.193353;Digi;CL Tretze, 21
+261;Tarragona;Tarragona;41.109889;1.241325;Movistar;CL Sant Pere, 34
+262;Tarragona;Tarragona;41.132194;1.204431;Movistar;CL Josep Maria Folch i Torres, 5
+263;Tarragona;Tarragona;41.112061;1.244019;Movistar,Orange;CL JAUME I, 46
+264;Tarragona;Tarragona;41.111589;1.249689;Movistar;CL S MIQUEL, 12
+265;Tarragona;Tarragona;41.143858;1.230767;Movistar;CL CARRER DE L´OR, 13
+266;Tarragona;Tarragona;41.115983;1.253697;Movistar;CL August, 21
+267;Tarragona;Tarragona;41.114833;1.247458;Movistar;VP PZ PONENT, 5
+268;Tarragona;Tarragona;41.116975;1.238372;Movistar,Orange;AV RAMÓN I CAJAL, 69
+269;Tarragona;Tarragona;41.126375;1.272789;Movistar;CM BUDALLERA, 14(I)
+270;Tarragona;Tarragona;41.117742;1.249867;Movistar;CL ROVIRA I VIRGILI, 5
+271;Tarragona;Tarragona;41.121108;1.240467;Movistar;AV FRANCESC MACIA, 2
+272;Tarragona;Tarragona;41.122858;1.254061;Movistar;CL S AUGURI, 3
+273;Tarragona;Tarragona;41.115;1.256808;Movistar;VP RB VELLA, 2
+274;Tarragona;Tarragona;41.116425;1.238578;Movistar;VP ROMA, 28
+275;Tarragona;Tarragona;41.11875;1.220172;Movistar;CL FRANCOLI, 57 N2-59
+276;Tarragona;Tarragona;41.119969;1.251044;Movistar;CL ROVIRA I VIRGILI
+277;Tarragona;Tarragona;41.119014;1.250972;Movistar;CL Lopez Pelaez, 27
+278;Tarragona;Tarragona;41.121781;1.266906;Movistar;CL JOAN FUSTER, 32
+279;Tarragona;Tarragona;41.136331;1.220808;Movistar;CL Granit, 00027
+280;Tarragona;Tarragona;41.116861;1.26475;Movistar;PS MARITIM RAFAEL CASANOVA, 3
+281;Tarragona;Tarragona;41.132469;1.252858;Movistar;CM DE LA MUNTANYETA SANT PERE S/N
+282;Tarragona;Tarragona;41.124342;1.23875;Movistar;CL Doctor Mallafre Guasch, 4
+283;Tarragona;Tarragona;41.141583;1.295556;Movistar;VP Polígono 37 Parcela 80, S/N
+284;Tarragona;Tarragona;41.121492;1.244536;Movistar;AV ANDORRA, 9
+285;Tarragona;Tarragona;41.115878;1.248903;Movistar;VP PZ CORSINI, 9
+286;Tarragona;Tarragona;41.162078;1.242022;Movistar;CL Esglesia, 1
+287;Tarragona;Tarragona;41.129667;1.291583;Movistar;CL COTA LA, 1
+288;Tarragona;Tarragona;41.118833;1.194444;Movistar;CL Vint, 37
+289;Tarragona;Tarragona;41.121058;1.241967;Movistar;RB PRESIDENT COMPANYS, 00007
+290;Tarragona;Tarragona;41.111661;1.214464;Movistar;VP Vell de Salou, 00004
+291;Tarragona;Tarragona;41.117328;1.248369;Movistar;RB Nova, 00106
+292;Tarragona;Tarragona;41.115628;1.254933;Movistar;CL Sant Agusti, 00013
+293;Tarragona;Tarragona;41.118508;1.252342;Movistar;AV Maria Cristina, 00017
+294;Tarragona;Tarragona;41.134819;1.226506;Orange;CR TARRAGONA-CONSTANTI, 58
+295;Lleida;Lleida;41.616736;0.620078;Movistar,Orange,Vodafone;CL VALLCALENT, 1
+296;Lleida;Lleida;41.62135;0.618381;Orange,Vodafone;AV ALCALDE ROVIRA ROURE, 28
+297;Lleida;Lleida;41.622381;0.634406;Movistar,Orange,Vodafone;CL CAMI DE CORBINS, 6
+298;Lleida;Lleida;41.61025;0.634194;Orange,Vodafone;AV LES GARRIGUES, 33
+299;Lleida;Lleida;41.630056;0.624583;Movistar,Orange,Vodafone;AV BALAFIA, 17
+300;Lleida;Lleida;41.6125;0.613628;Orange,Vodafone;PS GRAN PASSEIG DE RONDA, 21
+301;Lleida;Lleida;41.609525;0.670975;Orange,Vodafone;CL F, 8
+302;Lleida;Lleida;41.622961;0.566219;Movistar,Orange,Vodafone;VP POLIGONO 30 PARCELA 9098
+303;Lleida;Lleida;41.625;0.659417;Movistar,Orange,Vodafone;AV INDUSTRIA, 501B
+304;Lleida;Lleida;41.616042;0.628056;Orange,Vodafone;PZ SANT JOAN, 18
+305;Lleida;Lleida;41.601978;0.603547;Movistar,Orange,Vodafone;ZN Polígono 28 Parcela 9057
+306;Lleida;Lleida;41.598944;0.65335;Movistar,Orange,Vodafone;ZN POLÍGONO 21 PARCELA 9104
+307;Lleida;Lleida;41.6004;0.644219;Orange,Vodafone;AV PLA D'URGELL, 5
+308;Lleida;Lleida;41.618992;0.629611;Movistar,Orange,Vodafone;TR Carme, 17
+309;Lleida;Lleida;41.634633;0.640597;Movistar,Orange,Vodafone;ZN Polígono 13 Parcela 385
+310;Lleida;Lleida;41.603864;0.6422;Movistar,Orange,Vodafone;CL CASTELLDANS, 9
+311;Lleida;Lleida;41.605278;0.607083;Movistar,Orange,Vodafone;ZN PARQUE TECNOLOGICO GARDENY
+312;Lleida;Lleida;41.626633;0.613306;Orange,Vodafone;AV ALCALDE ROVIRA ROURE, 80
+313;Lleida;Lleida;41.641347;0.556156;Orange,Vodafone;ZN POLIGONO 8 PARCELA 157
+314;Lleida;Lleida;41.614319;0.625811;Vodafone;CL MAJOR, 24
+315;Lleida;Lleida;41.623733;0.637597;Movistar,Orange,Vodafone;CL CORREGIDOR ESCOFET, 24
+316;Lleida;Lleida;41.625889;0.629306;Orange,Vodafone;CL PINTOR ALBERT VIVES, 2
+317;Lleida;Lleida;41.613472;0.618417;Orange,Vodafone;CL CANONGE BRUGULAT, 14
+318;Lleida;Lleida;41.630667;0.607139;Orange,Vodafone;ZN Polígono 9 Parcela 631
+319;Lleida;Lleida;41.621444;0.624514;Digi,Orange,Vodafone;CL PALLARS, 4
+320;Lleida;Lleida;41.625689;0.625339;Digi,Orange,Vodafone;CL EL VALLES, 15
+321;Lleida;Lleida;41.612711;0.679419;Movistar,Orange,Vodafone;CL D, 45
+322;Lleida;Lleida;41.630833;0.596764;Movistar,Orange,Vodafone;AV ALCALDE ROVIRA ROURE, 214
+323;Lleida;Lleida;41.637064;0.628806;Movistar,Orange,Vodafone;AV SANT PERE, 36
+324;Lleida;Lleida;41.588961;0.573056;Movistar,Orange,Vodafone;ZN Polígono 29 Parcela 284
+325;Lleida;Lleida;41.623739;0.62105;Orange,Vodafone;PS GRAN PASSEIG DE RONDA, 154
+326;Lleida;Lleida;41.613558;0.624556;Orange,Vodafone;CL CAVALLERS, 6
+327;Lleida;Lleida;41.584164;0.727417;Orange,Vodafone;VP POLIGONO 18 PARCELA 20
+328;Lleida;Lleida;41.686847;0.482197;Movistar,Orange,Vodafone;VP POLIGONO 6 PARCELA 6, S/N
+329;Lleida;Lleida;41.613922;0.619097;Movistar;VP ARAGO, 29
+330;Lleida;Lleida;41.5936;0.719931;Movistar;ZN Polígono 17 Parcela 16
+331;Lleida;Lleida;41.65275;0.525247;Movistar;ZN Polígono 7 Parcela 94
+332;Lleida;Lleida;41.622056;0.639008;Movistar;AV TORTOSA, 35
+333;Lleida;Lleida;41.622667;0.61875;Digi,Movistar;PS GRAN PASSEIG DE RONDA, 147
+334;Lleida;Lleida;41.640797;0.559272;Movistar;ZN Poligono 8 - Parcela 782
+335;Lleida;Lleida;41.660244;0.650658;Movistar;VP Polígono 13 Parcela 423
+336;Lleida;Lleida;41.619036;0.620936;Movistar;CL SANT MARTI, 53
+337;Lleida;Lleida;41.616797;0.628819;Movistar;VP AV Francesc Macia, 37
+338;Lleida;Lleida;41.600197;0.644444;Digi;AV PLA D'URGELL, 4
+339;Lleida;Lleida;41.617083;0.6125;Movistar,Vodafone;PS GRAN PASSEIG DE RONDA, 63
+340;Lleida;Lleida;41.622753;0.623056;Movistar;CL PALLARS, 37
+341;Lleida;Lleida;41.617033;0.613167;Digi;PS Gran Passeig de Ronda, 63
+342;Lleida;Sarroca De Lleida;41.457314;0.563356;Movistar;ZN Polígono 4 Parcela 1
+343;Lleida;Lleida;41.610178;0.616119;Movistar;PS GRAN PASSEIG DE RONDA, 2
+344;Lleida;Lleida;41.61725;0.617242;Movistar;CL Bisbe Ruano, 20
+345;Lleida;Lleida;41.614711;0.626372;Movistar;CL Major, 6
+346;Lleida;Lleida;41.612111;0.6145;Movistar;VP LLUIS COMPANYS, 44
+347;Lleida;Lleida;41.60475;0.639825;Movistar;CL Impressor Botel, 3
+348;Lleida;Lleida;41.605886;0.623389;Movistar;CL Pere de Cabrera, 16
+349;Lleida;Lleida;41.613853;0.655261;Movistar;CL DEL COGUL, 6
+350;Lleida;Lleida;41.622622;0.628578;Movistar;AV SANT RUF, 30
+351;Lleida;Lleida;41.612917;0.610167;Movistar;BL PRINCEP JOAN CARLES, 40
+352;Lleida;Lleida;41.617889;0.633167;Movistar;CL General Brito, 21
+353;Lleida;Lleida;41.618;0.621211;Movistar;CL CAMP DE MART Nº20
+354;Lleida;Lleida;41.619158;0.632092;Movistar;PZ NOGUEROLA, 1
+355;Lleida;Lleida;41.613583;0.625278;Movistar;CL MAJOR, 33
+356;Lleida;Lleida;41.615608;0.623978;Movistar;CL Sant Andreu, 14
+357;Lleida;Lleida;41.630081;0.622283;Movistar;AV Alcalde Porqueres, 106
+358;Lleida;Lleida;41.630417;0.607167;Movistar;VP Partida Bova, 4
+359;Lleida;Lleida;41.602083;0.580781;Movistar;ZN Complex la Caparella
+360;Lleida;Lleida;41.609444;0.620139;Movistar;AV Madrid, 9
+361;Lleida;Lleida;41.615619;0.64485;Movistar;CL Llorenç Agusti, 105
+362;Lleida;Lleida;41.618942;0.628428;Movistar;CL Parra, 27
+363;Lleida;Lleida;41.613306;0.613139;Digi;PS RONDA, 37
+364;Lleida;Lleida;41.612472;0.636639;Movistar;CL Camí de Picos, 20
+365;Lleida;Lleida;41.624606;0.69655;Movistar;CR L-11 Km.5
+366;Lleida;Lleida;41.608875;0.664917;Digi,Orange;CL NOSTRA SENYORA DELS ÀNGEL, 17
+367;Lleida;Lleida;41.625172;0.610469;Movistar;AV Alcalde Rovira Roure, 87
+368;Lleida;Lleida;41.625994;0.637175;Movistar;CL RAMON ARGILES, 14
+369;Lleida;Lleida;41.617464;0.620506;Movistar;AV Balmes, 10
+370;Lleida;Lleida;41.618656;0.618658;Movistar;PZ Ricard Vinyes, 5
+371;Lleida;Puigverd De Lleida;41.538708;0.734717;Movistar;ZN Poligono 11 Parcela 16
+372;Lleida;Lleida;41.615961;0.627758;Movistar;PZ Sant Joan, 21
+373;Lleida;Lleida;41.617517;0.628928;Movistar;CL Carme, 8
+374;Lleida;Lleida;41.611839;0.621622;Movistar;CL Sant Antoni, 39
+375;Lleida;Lleida;41.618361;0.619822;Movistar;AV Balmes, 30
+376;Lleida;Lleida;41.618708;0.620717;Movistar;CL Bonaire, 15
+377;Lleida;Lleida;41.622139;0.623661;Movistar;CL Alfred Pereña, 53
+378;Lleida;Lleida;41.617836;0.617056;Movistar;CL Vallcalent, 36
+379;Lleida;Lleida;41.620783;0.618194;Movistar;AV Alcalde Rovira Roure, 11
+380;Lleida;Lleida;41.618244;0.618217;Movistar;CL Torres de Sanui, 32
+381;Lleida;Lleida;41.620939;0.621586;Movistar;CL Alfred pereña , 24
+382;Lleida;Lleida;41.610908;0.632481;Movistar;CL Riu Ter, 1
+383;Lleida;Lleida;41.676217;0.478542;Vodafone;CL CASTELL, 2
+384;Lleida;Lleida;41.608989;0.6121;Orange;CL Gardeny
+385;Lleida;Lleida;41.615292;0.621031;Orange;CL RAMBLA ARGAON, 14
+386;Lleida;Lleida;41.620072;0.621069;Orange;AV PRAT DE LA RIBA, 19
+387;Lleida;Lleida;41.609703;0.636528;Orange;AV BARCELONA, 85
+388;Lleida;Solsona;41.994931;1.526592;Orange,Vodafone;CL Ensija, 13
+389;Lleida;Solsona;41.990219;1.515836;Digi,Orange,Vodafone;CL PERE MARTIR COLOMES, 40
+390;Lleida;Solsona;41.999833;1.521875;Movistar;ZN BERGUEDA, DEL, S/N
+391;Lleida;Solsona;41.989972;1.54375;Movistar;CR MANRESA, 14
+392;Lleida;Solsona;41.992389;1.510972;Orange;CL JACINT VERDAGUER, D'EN, 19
+393;Lleida;Solsona;41.994853;1.519564;Orange;CR BASSELLA, DE, 1
+394;Lleida;Balaguer;41.788194;0.810908;Orange,Vodafone;CL BARCELONA, 54
+395;Lleida;Balaguer;41.791117;0.812597;Movistar,Orange,Vodafone;CL SANT CRIST, 59
+396;Lleida;Balaguer;41.755194;0.768556;Vodafone;VP Polígono 5 Parcela 255
+397;Lleida;Balaguer;41.791944;0.808333;Orange,Vodafone;AV PERE III, 17
+398;Lleida;Balaguer;41.776039;0.818206;Orange,Vodafone;CL XALOC, 3
+399;Lleida;Balaguer;41.797181;0.806697;Orange,Vodafone;CL PLA D'ALMATA, S/N
+400;Lleida;Vallfogona De Balaguer;41.751097;0.821642;Movistar,Orange,Vodafone;VP Polígono 12 Parcela 11
+401;Lleida;Os De Balaguer;41.820194;0.801694;Vodafone;ZN Polígono 3 Parcela 219
+402;Lleida;Alòs De Balaguer;41.8795;0.948025;Movistar;VP POLIGONO 1 PARCELA 25
+403;Lleida;Balaguer;41.789506;0.809017;Digi;PS ESTACIO, 3
+404;Lleida;Alòs De Balaguer;41.913286;0.958119;Movistar;ZN Polígono 4 Parcela 95
+405;Lleida;Os De Balaguer;41.872197;0.733736;Movistar,Orange;ZN Polígono 6 Parcela 140
+406;Lleida;Balaguer;41.756433;0.763047;Movistar;ZN Gravera sorigue
+407;Lleida;Balaguer;41.774028;0.817278;Movistar;CL VALLFOGONA, 103
+408;Lleida;Balaguer;41.755403;0.768306;Orange;ZN Polígono 5 Parcela 255
+409;Lleida;Mollerussa;41.630194;0.898222;Digi,Orange,Vodafone;CL NORD, 1
+410;Lleida;Mollerussa;41.624317;0.884017;Orange,Vodafone;CR TORREGROSSA, 6
+411;Lleida;Mollerussa;41.628625;0.895281;Digi,Orange,Vodafone;CL BALMES, 20
+412;Lleida;Mollerussa;41.617775;0.870883;Movistar;CR Torregrossa, S/N
+413;Lleida;Cervera;41.672861;1.272222;Orange,Vodafone;AV D'AGRAMUNT, 16
+414;Lleida;Cervera;41.678333;1.283556;Orange,Vodafone;AV PRESIDENT MACIA, 51
+415;Lleida;Cervera;41.670606;1.271403;Movistar;AV Duran i Sampere, 43
+416;Lleida;Cervera;41.681031;1.294092;Movistar;ZN Poligono 4 Parcela 47
+417;Lleida;Cervera;41.661944;1.282442;Movistar;ZN Polígono 9 Parcela 374
+418;Lleida;Cervera;41.671514;1.250914;Movistar;AV DEL SEGRIA, 18
+419;Tarragona;Creixell;41.173033;1.431833;Movistar,Orange,Vodafone;VP Poligono 3 parcela 131, NA
+420;Tarragona;Creixell;41.185806;1.429467;Vodafone;VP POLÍGONO 2 PARCELA 4, S/N
+421;Tarragona;Creixell;41.167194;1.4392;Movistar,Orange,Vodafone;CL EGARA, 3
+422;Tarragona;Creixell;41.165036;1.447792;Movistar;AV MERCAT, 57
+423;Tarragona;Creixell;41.162722;1.440611;Movistar;CR Nacional Tres-Cents Quaranta, 1180
+424;Tarragona;Creixell;41.161897;1.452258;Orange,Vodafone;VP CARRER DE L´ILLA DE MALTA, 5
+425;Tarragona;Cambrils;41.069294;1.059758;Movistar,Orange,Vodafone;CL LLUIS COMPANYS, 14
+426;Tarragona;Cambrils;41.056283;1.026514;Movistar,Orange,Vodafone;CL ERIDA, 3
+427;Tarragona;Cambrils;41.069456;1.074028;Orange,Vodafone;AV JOAN SEBASTIAN BACH, 22
+428;Tarragona;Cambrils;41.070217;1.079822;Orange,Vodafone;VP TN SUP 20, SN
+429;Tarragona;Cambrils;41.073789;1.115039;Orange,Vodafone;AV DIPUTACIO, 190
+430;Tarragona;Cambrils;41.067567;1.08875;Orange,Vodafone;AV DIPUTACIO, 67
+431;Tarragona;Cambrils;41.088525;1.085789;Orange,Vodafone;VP POLIGONO 8 PARCELA 5, SN
+432;Tarragona;Cambrils;41.071308;1.100758;Movistar,Orange,Vodafone;AV DIPUTACIO, 141
+433;Tarragona;Cambrils;41.069547;1.052014;Orange,Vodafone;CL BARCELONA, 24
+434;Tarragona;Cambrils;41.081222;1.036281;Orange,Vodafone;VP POLIGONO 39 PARCELA 1, SN
+435;Tarragona;Cambrils;41.072572;1.052378;Orange,Vodafone;CL Pere III, 06
+436;Tarragona;Cambrils;41.071097;1.052175;Digi;AV VIDAL I BARRAQUER, 2
+437;Tarragona;Cambrils;41.062947;1.031706;Movistar,Orange,Vodafone;CL VALLS, 2
+438;Tarragona;Cambrils;41.0655;1.060053;Movistar;CL CONSOLAT DE MAR, 1
+439;Tarragona;Cambrils;41.069933;1.073375;Movistar;AV TOMAS VICTORIA, 11
+440;Tarragona;Cambrils;41.092939;1.084011;Movistar;VP Polígono 8 Parcela 107VILAGRASSA, S/N
+441;Tarragona;Cambrils;41.067089;1.089608;Movistar;AV Diputacio, 67
+442;Tarragona;Cambrils;41.069794;1.043117;Movistar,Orange,Vodafone;VP POLIGONO 31 PARCELA 31, -
+443;Tarragona;Cambrils;41.065664;1.064508;Movistar;PS MIRAMAR. Club Nautic, 5
+444;Tarragona;Cambrils;41.076725;1.094672;Movistar,Orange;CL PINTOR CUSACHS, S/N
+445;Tarragona;Cambrils;41.068236;1.057192;Movistar;CL Balears, 3
+446;Tarragona;Cambrils;41.067306;1.064333;Movistar;CL VINYOLS, 3
+447;Tarragona;Cambrils;41.070333;1.081481;Movistar;AV OLEASTRUM, 12
+448;Tarragona;Cambrils;41.060806;1.02035;Movistar;VP POLIGONO 21 2, S/N
+449;Tarragona;Cambrils;41.086625;1.093292;Movistar;AV Vilafortuny, 130
+450;Tarragona;Cambrils;41.078611;1.051056;Movistar;CL Quetgles, 2
+451;Tarragona;Cambrils;41.073392;1.055669;Movistar;AV Adelaida, 00001
+452;Tarragona;Cambrils;41.065428;1.061753;Orange;CL CONSOLAT DEL MAR, 9999
+453;Terol;Teruel;40.351939;-1.096314;Movistar,Vodafone;VP DISEMINADOS, 124
+454;Terol;Teruel;40.333919;-1.108717;Orange,Vodafone;RD TURIA, 8
+455;Terol;Teruel;40.341889;-1.106808;Orange,Vodafone;CL TOMÁS NOUGUÉS, 4
+456;Terol;Teruel;40.3626;-1.158592;Movistar,Orange,Vodafone;CL PARCELA 208, 9
+457;Terol;Teruel;40.361719;-1.139503;Orange,Vodafone;VP POLÍGONO 26, PARCELA 13, S/N
+458;Terol;Teruel;40.331492;-1.086439;Movistar,Orange,Vodafone;CL Los Enebros, 74
+459;Terol;Teruel;40.325747;-1.121131;Movistar,Orange,Vodafone;VP POLÍGONO 58, PARCELA 79, S/N
+460;Terol;Teruel;40.343375;-1.106564;Vodafone;CL JOAQUIN COSTA, 8
+461;Terol;Teruel;40.334275;-1.099494;Movistar,Orange,Vodafone;AV SAGUNTO, 79
+462;Terol;Teruel;40.299603;-1.122014;Movistar,Orange,Vodafone;VP POLIGONO 38 PARCELA 19, S/N
+463;Terol;Teruel;40.342269;-1.108786;Vodafone;PS OVALO, HOTEL REINA CRISTINA, 1
+464;Terol;Teruel;40.378392;-1.174011;Orange,Vodafone;CL BULEVAR PLATEA I UNA, 7
+465;Terol;Teruel;40.353722;-1.107833;Orange,Vodafone;CL ALCAÑIZ, 62
+466;Terol;Teruel;40.332136;-1.093717;Orange,Vodafone;CL RAMÓN J. SENDER, 8
+467;Terol;Teruel;40.415539;-1.195617;Orange,Vodafone;VP POLÍGONO 428, PARCELA 139, S/N
+468;Terol;Teruel;40.342894;-1.107831;Digi,Orange,Vodafone;CL DE LOS AMANTES, 9
+469;Terol;Teruel;40.357528;-1.103689;Digi;VP
+470;Terol;Teruel;40.333828;-1.108928;Digi;AV AMERICA, 1
+471;Terol;Teruel;40.328153;-1.0719;Movistar;VP Polígono 33 Parcela 235,, S/N
+472;Terol;Teruel;40.358419;-1.149222;Movistar;CL AMPL PAZ, UE2 CS
+473;Terol;Teruel;40.344278;-1.108719;Movistar;CL TEMPRADO, 12
+474;Terol;Teruel;40.340689;-1.107519;Movistar;PZ SAN JUAN
+475;Terol;Teruel;40.341881;-1.104131;Movistar;VP RD DE AMBELES, 1
+476;Terol;Teruel;40.348603;-1.108542;Movistar;PZ Mansuetos, 2
+477;Terol;Teruel;40.331528;-1.108008;Movistar;PZ Playa de Aro, 1
+478;Terol;Teruel;40.406783;-1.200567;Movistar;CL Terrero, S/N
+479;Terol;Teruel;40.411339;-1.082094;Movistar;VP Polígono 609 Parcela 437 MUP 394 BOALAJE, S/N
+480;Terol;Teruel;40.266611;-1.056667;Movistar;VP Pol.112 Parc.1 , S/N
+481;Terol;Teruel;40.370589;-1.161461;Movistar;CL paris, 7
+482;Terol;Teruel;40.331164;-1.093053;Movistar;CL RAMON J. SENDER, 15(B)
+483;Terol;Teruel;40.329872;-1.102425;Movistar;VP CASTRALVO, 30
+484;Terol;Teruel;40.3517;-1.108361;Movistar;CR Alcañiz, 52
+485;Terol;Teruel;40.343447;-1.106753;Movistar;CL DE JOAQUÍN COSTA, 5
+486;Terol;Teruel;40.343767;-1.105792;Movistar;CL JOAQUIN COSTA, 34
+487;Terol;Teruel;40.331678;-1.089636;Movistar;CL PROF. FRANCISCO GRANDE COVIÁN, 1
+488;Terol;Teruel;40.327975;-1.072869;Orange;VP POLIGONO 33 PARCELA 110, S/N
+489;Terol;Teruel;40.345517;-1.110875;Orange;CL SAN COSME, 19
+490;Tarragona;Salou;41.070822;1.147172;Movistar,Orange,Vodafone;CL ALFONS V EL MAGNANIM, 9
+491;Tarragona;Salou;41.057811;1.164861;Movistar,Orange,Vodafone;CL PUNTA DE CAVALL, 29
+492;Tarragona;Salou;41.075806;1.143939;Digi,Orange,Vodafone;AV ANDORRA, S/N
+493;Tarragona;Salou;41.089111;1.131864;Orange,Vodafone;CR C 31B, KM 0
+494;Tarragona;Salou;41.078492;1.121097;Orange,Vodafone;CL Barenys, NA
+495;Tarragona;Salou;41.080706;1.164525;Movistar,Orange,Vodafone;CL AVENC DE L', 37
+496;Tarragona;Salou;41.089503;1.159881;Movistar,Orange,Vodafone;CR ER CRT, 1
+497;Tarragona;Salou;41.069494;1.153153;Digi,Orange,Vodafone;CL VENDRELL, 23
+498;Tarragona;Salou;41.067403;1.151019;Digi,Orange,Vodafone;CL Vendrell, 1
+499;Tarragona;Salou;41.075736;1.129236;Movistar,Orange,Vodafone;VP MIRAMAR, 12
+500;Tarragona;Salou;41.0786;1.133583;Movistar,Orange,Vodafone;VP BRUMAR, 8
+501;Tarragona;Salou;41.061575;1.168664;Orange,Vodafone;CR DE LA COSTA, 61
+502;Tarragona;Salou;41.076372;1.135197;Orange,Vodafone;CL JOAN MIARNAU CIURANA, 4
+503;Tarragona;Salou;41.081992;1.131786;Orange,Vodafone;CL BARCELONA, 58
+504;Tarragona;Salou;41.085092;1.102864;Orange,Vodafone;VP POLIGONO 35 PARCELA 12, 10
+505;Tarragona;Salou;41.081483;1.133236;Movistar;CL Ebre, 9
+506;Tarragona;Salou;41.074453;1.151144;Digi,Orange,Vodafone;CL POMPEU FABRA, 26
+507;Tarragona;Salou;41.078278;1.166361;Movistar;CL Cau de Rafalet, 13
+508;Tarragona;Salou;41.074347;1.117614;Digi;PS MIRAMAR 91 AGUSTINA ARAGON B, S/N
+509;Tarragona;Salou;41.074083;1.142403;Movistar;PS JAUME I , 31
+510;Tarragona;Salou;41.084306;1.155819;Movistar,Orange,Vodafone;VP ER CRT 1, S/N
+511;Tarragona;Salou;41.062;1.163489;Movistar;CL DE LA GINESTA, 3
+512;Tarragona;Salou;41.076333;1.138972;Movistar;CL Major, 17
+513;Tarragona;Salou;41.075833;1.139278;Movistar;CL Madrid, 10
+514;Tarragona;Salou;41.080433;1.129542;Movistar;CL CIUTAT DE REUS, 5
+515;Tarragona;Salou;41.087042;1.148317;Movistar,Orange,Vodafone;AV ALCALDE PERE MOLAS / PORT AVENTURA EDIF. A, S/N
+516;Tarragona;Salou;41.0805;1.10825;Movistar;CL Afores, 99950
+517;Tarragona;Salou;41.074731;1.119483;Orange;CL DEL SOL, 75
+518;Tarragona;Salou;41.082183;1.143653;Orange;AV PAISOS CATALANS, 11
+519;Lleida;Rosselló;41.689169;0.601325;Orange,Vodafone;ZN POLIGONO 6 PARCELA 1
+520;Lleida;Rosselló;41.696753;0.599283;Orange,Vodafone;CR VALL D'ARAN, 14
+521;Lleida;Rosselló;41.696775;0.596514;Movistar;AV Catalunya, 20
+522;Lleida;Rosselló;41.693925;0.608131;Movistar;CM Benavent, S/N
+523;Castelló;Vila-real;39.934761;-0.095992;Orange,Vodafone;AV CEDRE, 56. VILA-REAL, CASTELLÓN/CASTELLÓ
+524;Castelló;Vila-real;39.940986;-0.101336;Orange,Vodafone;CL SANT RAMON, 1. VILA-REAL, CASTELLÓN/CASTELLÓ
+525;Castelló;Vila-real;39.947183;-0.091044;Orange,Vodafone;AV CASTELLÓ, 75. VILA-REAL, CASTELLÓN/CASTELLÓ
+526;Castelló;Vila-real;39.954008;-0.133236;Orange,Vodafone;CM VILA REAL ONDA VELL, 30. VILA-REAL, CASTELLÓN/CASTELLÓ
+527;Castelló;Vila-real;39.942208;-0.114444;Orange,Vodafone;CR CTRA DE ONDA CV 185 (VIVER - AGROVILL, SL), KM 65.6. VILA-REAL, CASTELLÓN/CASTELLÓ
+528;Castelló;Vila-real;39.923628;-0.092814;Orange,Vodafone;CM VELL DE BURRIANA, 170. VILA-REAL, CASTELLÓN/CASTELLÓ
+529;Castelló;Vila-real;39.930792;-0.115944;Orange,Vodafone;CM ARTANA VILA-REAL, 63. VILA-REAL, CASTELLÓN/CASTELLÓ
+530;Castelló;Vila-real;39.953939;-0.110328;Orange,Vodafone;CL MONESTIR DEL PUIG, 20. VILA-REAL, CASTELLÓN/CASTELLÓ
+531;Castelló;Vila-real;39.939889;-0.109611;Orange,Vodafone;AV ALEMANYA, 46. VILA-REAL, CASTELLÓN/CASTELLÓ
+532;Castelló;Vila-real;39.948319;-0.149792;Orange,Vodafone;CR CV-20, KM 4. VILA-REAL, CASTELLÓN/CASTELLÓ
+533;Castelló;Vila-real;39.944931;-0.096636;Movistar,Orange,Vodafone;CL Penyagolosa, 2. VILA-REAL, CASTELLÓN/CASTELLÓ
+534;Castelló;Vila-real;39.93595;-0.108658;Digi,Orange,Vodafone;CL PIETAT, 104. VILA-REAL, CASTELLÓN/CASTELLÓ
+535;Castelló;Vila-real;39.942514;-0.103;Movistar,Orange,Vodafone;CL Calvari, 2. VILA-REAL, CASTELLÓN/CASTELLÓ
+536;Castelló;Vila-real;39.938475;-0.096989;Movistar,Orange,Vodafone;AV FRANCESC TARREGA, 24. VILA-REAL, CASTELLÓN/CASTELLÓ
+537;Castelló;Vila-real;39.934208;-0.105328;Digi,Orange,Vodafone;CL HOSPITAL, 36. VILA-REAL, CASTELLÓN/CASTELLÓ
+538;Castelló;Vila-real;39.928778;-0.105;Movistar;CL Matilde Salvador, 1. VILA-REAL, CASTELLÓN/CASTELLÓ
+539;Castelló;Vila-real;39.935247;-0.098711;Digi;CL CARLOS SARTHOU, 3. VILA-REAL, CASTELLÓN/CASTELLÓ
+540;Castelló;Vila-real;39.942597;-0.152133;Movistar;CM DE MIRALCAMP, S/N. VILA-REAL, CASTELLÓN/CASTELLÓ
+541;Castelló;Vila-real;39.9245;-0.097236;Movistar;VP CARINYENA, 12. VILA-REAL, CASTELLÓN/CASTELLÓ
+542;Castelló;Vila-real;39.946458;-0.089422;Movistar;CM Travessa, 15. VILA-REAL, CASTELLÓN/CASTELLÓ
+543;Castelló;Vila-real;39.947058;-0.158211;Movistar;CR CV-20 (VILA-REAL - ONDA) KM 61,800. VILA-REAL, CASTELLÓN/CASTELLÓ
+544;Castelló;Vila-real;39.94005;-0.115972;Movistar;CL Miralcamp, 128. VILA-REAL, CASTELLÓN/CASTELLÓ
+545;Castelló;Vila-real;39.921161;-0.094706;Movistar;VP PD CARINYENA 242, S/N. VILA-REAL, CASTELLÓN/CASTELLÓ
+546;Castelló;Vila-real;39.92765;-0.105411;Orange,Vodafone;CR VALENCIA BARNA, 130. VILA-REAL, CASTELLÓN/CASTELLÓ
+547;Castelló;Castello de la plana;39.981053;-0.039761;Vodafone;CL HERRERO, 23. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+548;Castelló;Castello de la plana;39.971931;0.012325;Movistar,Vodafone;AV PUERTO, 12. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+549;Castelló;Castello de la plana;39.992658;-0.038864;Vodafone;RD MAGDALENA, 75. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+550;Castelló;Castello de la plana;39.97125;-0.071722;Movistar,Vodafone;CL ITALIA, 207. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+551;Castelló;Castello de la plana;39.989064;-0.033889;Orange,Vodafone;CL RAFALAFENA, 1. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+552;Castelló;Castello de la plana;39.975775;-0.04895;Orange,Vodafone;AV DE VALENCIA, 98. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+553;Castelló;Castello de la plana;39.999233;-0.106022;Movistar,Orange,Vodafone;VP POLIGONO 108 PARCELA 11, S/N. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+554;Castelló;Castello de la plana;39.981417;-0.050042;Orange,Vodafone;CL JACINTO BENAVENTE, 23. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+555;Castelló;Castello de la plana;39.988319;-0.052292;Movistar,Orange,Vodafone;CL PINTOR OLIET, 18. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+556;Castelló;Castello de la plana;39.985264;-0.074581;Vodafone;VP POLIGONO 76, PARCELA 108, S/N. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+557;Castelló;Castello de la plana;39.981442;-0.006556;Movistar,Orange,Vodafone;VP POLIGONO 148, PARCELA 071, S/N. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+558;Castelló;Castello de la plana;39.985606;-0.034842;Orange,Vodafone;PZ CARDONA VIVES, 7. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+559;Castelló;Castello de la plana;39.996539;-0.073492;Movistar,Vodafone;CL UNIVERSITAT JAUME I, 2. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+560;Castelló;Castello de la plana;39.978792;-0.092019;Movistar,Vodafone;VP POLÍGONO 79 PARCELA 47, S/N. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+561;Castelló;Castello de la plana;39.983278;-0.031333;Orange,Vodafone;AV HERMANOS BOU, 23. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+562;Castelló;Castello de la plana;39.990403;-0.048358;Orange,Vodafone;CL PINTOR LOPEZ, 8. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+563;Castelló;Castello de la plana;39.988242;-0.041083;Orange,Vodafone;CL PINTOR CASTELL, 2. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+564;Castelló;Castello de la plana;39.979211;-0.062194;Movistar,Orange,Vodafone;AV ENRIQUE GIMENO, 82. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+565;Castelló;Castello de la plana;39.999947;-0.043794;Movistar,Orange,Vodafone;CL CUADRA BORRIOLENC, 38. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+566;Castelló;Castello de la plana;40.019808;-0.147497;Orange,Vodafone;VP POLÍGONO 101 PARCELA 148, SN. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+567;Castelló;Castello de la plana;39.972075;-0.058675;Orange,Vodafone;VP GV TARREGA MONTEBLANCO, 13. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+568;Castelló;Castello de la plana;39.994825;-0.025253;Vodafone;CL JOSE MARIA CASES DE ORDAL, 4(G). CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+569;Castelló;Castello de la plana;39.961833;-0.064525;Orange,Vodafone;CM PI GROS, 81. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+570;Castelló;Castello de la plana;39.985569;-0.030744;Digi,Orange,Vodafone;CL TORREBLANCA, 22. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+571;Castelló;Castello de la plana;39.981858;-0.019553;Orange,Vodafone;CL SAN JORGE DEL MAESTRAZGO, 17. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+572;Castelló;Castello de la plana;39.966069;-0.031967;Digi,Vodafone;CM 157 - PARCELA 13, 27. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+573;Castelló;Castello de la plana;39.991794;0.026469;Vodafone;AV CASTALIA, 40. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+574;Castelló;Castello de la plana;40.010433;0.025103;Orange,Vodafone;CM UR CAMINO SERRADAL, 119. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+575;Castelló;Castello de la plana;39.985972;-0.052272;Orange,Vodafone;AV ALCORA, 26. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+576;Castelló;Castello de la plana;39.983908;-0.044683;Movistar,Orange,Vodafone;CL REPÚBLICA ARGENTINA, 19. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+577;Castelló;Castello de la plana;39.995639;0.015864;Digi,Orange,Vodafone;VP POLIGONO 33 PARCELA 32, S/N. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+578;Castelló;Castello de la plana;39.95455;0.0028;Digi,Vodafone;VP PL SERRALLO, 3. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+579;Castelló;Castello de la plana;39.985072;-0.038719;Movistar,Vodafone;CL ENMEDIO, 20. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+580;Castelló;Castello de la plana;40.020139;-0.149306;Digi;VP POL. 101, PARC. 146, S/N. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+581;Castelló;Castello de la plana;39.983703;-0.0488;Digi;CL GRAN VÍA TÁRREGA MONTEBLANCO, 28. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+582;Castelló;Castello de la plana;39.975322;0.013033;Digi;CL MAGALLANES, 39. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+583;Castelló;Castello de la plana;39.996719;-0.043169;Movistar;AV Tombatosals, 41. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+584;Castelló;Castello de la plana;39.986858;-0.040281;Digi;AV REY DON JAIME, 23. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+585;Castelló;Castello de la plana;39.989831;-0.053233;Movistar,Vodafone;CL Castellfort, 67. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+586;Castelló;Castello de la plana;39.988336;-0.035194;Movistar;PZ Aulas, 3. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+587;Castelló;Castello de la plana;39.990608;-0.039789;Digi;RD Magdalena, 68. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+588;Castelló;Castello de la plana;39.990056;-0.04725;Digi;AV Cardenal Costa, 17. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+589;Castelló;Castello de la plana;39.973417;-0.069028;Movistar;CL Luxemburgo, 70. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+590;Castelló;Castello de la plana;39.997225;-0.036558;Digi,Vodafone;CL SANTA MARÍA ROSA MOLÁS, 25. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+591;Castelló;Castello de la plana;39.98715;-0.035094;Movistar;CL MAYOR, 82. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+592;Castelló;Castello de la plana;39.986533;-0.036314;Digi;CL Mayor, 55. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+593;Castelló;Castello de la plana;39.985531;-0.075328;Movistar,Orange;PG 76 - PARCELA 102. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+594;Castelló;Castello de la plana;39.9755;-0.048694;Digi;AV Valencia, 73-B. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+595;Castelló;Castello de la plana;39.991747;-0.064619;Movistar,Vodafone;CL JOSE BERTOMEU GIMENO, 12. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+596;Castelló;Castello de la plana;39.980083;-0.043222;Digi,Orange;AV Valencia, 12. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+597;Castelló;Castello de la plana;39.990769;-0.036703;Movistar;CL San Roque, 15. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+598;Castelló;Castello de la plana;39.993889;-0.037889;Digi,Orange;RD MAGDALENA, 94. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+599;Castelló;Castello de la plana;39.992792;0.025153;Movistar;AV Golf, 2. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+600;Castelló;Castello de la plana;39.979653;-0.017056;Digi;AV Hermanos Bou, 239. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+601;Castelló;Castello de la plana;39.997403;-0.068508;Digi,Orange;VP CR BORRIOL, NDUP-D, S/N. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+602;Castelló;Castello de la plana;39.984294;-0.019008;Movistar;AV Mar, 65. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+603;Castelló;Castello de la plana;39.987708;-0.047872;Movistar,Orange;PS MORELLA, 1. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+604;Castelló;Castello de la plana;39.984131;-0.040483;Movistar;CL Navarra, 27. CASTELLÓN DE LA PLANA/CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+605;Castelló;Castello de la plana;40.013678;-0.033792;Movistar,Orange,Vodafone;VP POLÍGONO 133 PARCELA 143, S/N. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+606;Castelló;Castello de la plana;39.977364;0.018778;Movistar;AV INTERIOR, S/N. CASTELLÓN DE LA PLANA/CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+607;Castelló;Castello de la plana;39.975144;-0.001717;Movistar;AV HERMANOS BOU, 154. CASTELLÓN DE LA PLANA/CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+608;Castelló;Castello de la plana;40.0097;0.024872;Movistar;CL LAS ERAS, 11. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+609;Castelló;Castello de la plana;39.975653;-0.050911;Movistar;CL Rio Jucar, 12. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+610;Castelló;Castello de la plana;39.975536;-0.055589;Movistar;CL Manuel Azaña, 15. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+611;Castelló;Castello de la plana;39.987436;-0.042147;Digi;CL Zaragoza, 33. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+612;Castelló;Castello de la plana;39.980231;-0.032336;Digi;CL PARE RICARDO, 16. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+613;Castelló;Castello de la plana;39.983006;-0.03375;Digi;CL Prim, 11. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+614;Castelló;Castello de la plana;39.989947;-0.033103;Movistar;AV Virgen del Lidon, 19. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+615;Castelló;Castello de la plana;39.963869;-0.064303;Movistar;CR Valencia, 143. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+616;Castelló;Castello de la plana;39.970483;-0.058614;Digi;CL RAMBLA DE LA VIUDA, 8. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+617;Castelló;Castello de la plana;39.986278;-0.053028;Movistar;CL PINTOR OLIET, 39. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+618;Castelló;Castello de la plana;39.974386;-0.050289;Movistar;AV VALENCIA, 93. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+619;Castelló;Castello de la plana;39.977186;-0.046386;Movistar;AV VALENCIA, 45. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+620;Castelló;Castello de la plana;39.981583;-0.029908;Movistar;CL Martin Alonso, 00001. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+621;Castelló;Castello de la plana;39.978578;-0.034903;Movistar;CL MADRE VEDRUNA, 22. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+622;Castelló;Castello de la plana;40.008669;0.032381;Movistar,Orange,Vodafone;AV FERRANDIS SALVADOR, 59. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+623;Castelló;Castello de la plana;39.98095;-0.035175;Vodafone;CL MAESTRO FALLA, 19. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+624;Castelló;Castello de la plana;39.990269;-0.034181;Orange;AV CAPUCHINOS, 23. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+625;Castelló;Castello de la plana;39.984194;-0.040708;Orange;CL NAVARRA, 31. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+626;Castelló;Castello de la plana;39.974456;0.013975;Orange;CL SEBASTIAN ELCANO, 18. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+627;Castelló;Castello de la plana;39.992222;0.024972;Orange;AV DEL GOLF, 2. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+628;Castelló;Castello de la plana;39.970675;-0.073178;Orange;AV LAIRON, 34. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+629;Castelló;Castello de la plana;39.991769;-0.064836;Orange;CL JOSE BERTOMEU GIMENO, 10. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+630;Castelló;Castello de la plana;39.985458;-0.016944;Orange;CL JUAN PABLO II, 13. CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+631;Castelló;Castello de la plana;39.985228;-0.038819;Orange;CL JOSE PASCUAL TIRADO, 12. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+632;Castelló;Castello de la plana;39.983244;-0.023881;Orange;AV DEL MAR, 44. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+633;Castelló;Castello de la plana;39.980167;-0.080639;Orange;CL BULGARIA, 1E. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+634;Castelló;Castello de la plana;39.975611;-0.003306;Orange;AV HERMANOS BOU, 266. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+635;Castelló;Castello de la plana;40.010653;-0.040861;Orange;CL FEDERICO BOSCH TARREGA, 14. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+636;Castelló;Castello de la plana;39.980472;-0.034039;Orange;CL CREVILLENTE, 9. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+637;Castelló;Benicasim;40.063086;0.054258;Orange,Vodafone;VP POLIGONO 4, PARCELA 13, SN. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+638;Castelló;Benicasim;40.031733;0.045133;Vodafone;CL Ribalta. Edificio Heliópolis, 4. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+639;Castelló;Benicasim;40.047556;0.062814;Digi,Vodafone;AV GRAN AVINGUDA JAUME I, 139. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+640;Castelló;Benicasim;40.040111;0.054056;Digi,Vodafone;AV FERRANDIS SALVADOR, 116. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+641;Castelló;Benicasim;40.05435;0.077853;Vodafone;CL BISBE SERRA, 1. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+642;Castelló;Benicasim;40.025072;0.041819;Orange,Vodafone;CL APÓSTOL SANTIAGO, 66. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+643;Castelló;Benicasim;40.045967;0.016367;Movistar,Vodafone;CL MELODIA, 18. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+644;Castelló;Benicasim;40.037972;0.047286;Movistar,Vodafone;CL Senia Sevilla, 24. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+645;Castelló;Benicasim;40.047669;0.056053;Vodafone;VP POLIGONO 7 (SUP), 195. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+646;Castelló;Benicasim;40.053222;0.063397;Movistar;PZ Estacio, 1. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+647;Castelló;Benicasim;40.057911;0.066975;Digi;CL SANT ANTONI, 29. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+648;Castelló;Benicasim;40.058;0.0875;Movistar;CL PORTAZGO (HOTEL TERMALISMO), S/N. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+649;Castelló;Benicasim;40.051628;0.022864;Movistar;CL Carrasca, 308 A. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+650;Castelló;Benicasim;40.037294;0.050542;Movistar;AV FERRANDIS SALVADOR, 138. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+651;Castelló;Benicasim;40.050611;0.067367;Orange,Vodafone;CL LAS VEGAS, 9. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+652;Castelló;Benicasim;40.048286;0.06825;Movistar;CL Corte, 77. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+653;Castelló;Benicasim;40.064772;0.076181;Movistar;PG 6 Parcela, 122. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+654;Castelló;Benicasim;40.036847;0.039131;Movistar;AV Gran Avinguda Jaume I, 364. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+655;Castelló;Benicasim;40.054592;0.063231;Orange;CL SANTO TOMAS, 30. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+656;Castelló;Benicasim;40.046736;0.025408;Orange;CL OLIVOS, 20-C. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+657;Castelló;Oropesa del mar;40.072331;0.112661;Orange,Vodafone;VP POLIGONO 6 PARCELA 58. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+658;Castelló;Oropesa del mar;40.087144;0.142394;Orange,Vodafone;CL GIBRALTAR, 13. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+659;Castelló;Oropesa del mar;40.106606;0.152128;Digi,Orange,Vodafone;PS MARÍTIMO DEL MEDITERRÁNEO, 106. ORPESA/OROPESA DEL MAR, CASTELLÓN/CASTELLÓ
+660;Castelló;Oropesa del mar;40.082611;0.144286;Orange,Vodafone;CL ALMERÍA, 3-5. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+661;Castelló;Oropesa del mar;40.0944;0.144119;Digi,Orange,Vodafone;AV DEL MAR, 38. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+662;Castelló;Oropesa del mar;40.091564;0.138011;Orange,Vodafone;CL VELAZQUEZ, 48. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+663;Castelló;Oropesa del mar;40.091628;0.132297;Orange,Vodafone;AV DE LA PLANA, 11. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+664;Castelló;Oropesa del mar;40.119978;0.153317;Digi,Orange,Vodafone;AV JARDIN, 49. ORPESA/OROPESA DEL MAR, CASTELLÓN/CASTELLÓ
+665;Castelló;Oropesa del mar;40.072292;0.112444;Movistar;VP POLÍGONO 6 PARCELA 58, S/N. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+666;Castelló;Oropesa del mar;40.084622;0.143208;Digi,Orange;AV DEL FARO, 72. ORPESA/OROPESA DEL MAR, CASTELLÓN/CASTELLÓ
+667;Castelló;Oropesa del mar;40.091575;0.138917;Digi;CL Ferrand Primer de Antequera, 44. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+668;Castelló;Oropesa del mar;40.058989;0.094058;Movistar,Orange;CL URBANIZACION PLAYETAS (HOTEL EL CID), 100. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+669;Castelló;Oropesa del mar;40.086733;0.1455;Movistar;CL GREGAL, 5. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+670;Castelló;Oropesa del mar;40.111978;0.150033;Digi,Orange,Vodafone;AV Central, 00010. ORPESA/OROPESA DEL MAR, CASTELLÓN/CASTELLÓ
+671;Castelló;Oropesa del mar;40.109894;0.148936;Digi,Orange,Vodafone;CL ELS TERRERS, 7. ORPESA/OROPESA DEL MAR, CASTELLÓN/CASTELLÓ
+672;Castelló;Oropesa del mar;40.080678;0.127253;Movistar;CL CUCUT, 38. ORPESA/OROPESA DEL MAR, CASTELLÓN/CASTELLÓ
+673;Castelló;Oropesa del mar;40.057836;0.097003;Movistar,Orange,Vodafone;UR PLAYETAS, 33. OROPESA DEL MAR/ORPESA, CASTELLÓN/CASTELLÓ
+674;Castelló;Oropesa del mar;40.095108;0.132819;Orange,Vodafone;CL JOSE RIVERA FORNER, 83. ORPESA/OROPESA DEL MAR, CASTELLÓN/CASTELLÓ
+675;Castelló;Cabanes;40.161881;0.162967;Orange,Vodafone;CR Valencia - Barcelona (N-340). Km 1004,. CABANES, CASTELLÓN/CASTELLÓ
+676;Castelló;Cabanes;40.155458;0.044708;Orange,Vodafone;PZ ELS HOSTALS, 2. CABANES, CASTELLÓN/CASTELLÓ
+677;Castelló;Cabanes;40.155478;0.040594;Movistar;CR DE ZARAGOZA, 38. CABANES, CASTELLÓN/CASTELLÓ
+678;Castelló;Cabanes;40.134961;0.152017;Movistar;VP POLÍGONO 8 PARCELA 324, S/N. CABANES, CASTELLÓN/CASTELLÓ
+679;Castelló;Cabanes;40.156433;0.161711;Movistar;VP POLIGONO 21 PARCELA 796, S/N. CABANES, CASTELLÓN/CASTELLÓ
+680;Castelló;Cabanes;40.145808;0.032264;Movistar;AV Costa Rica, 4. CABANES, CASTELLÓN/CASTELLÓ
+681;Castelló;Cabanes;40.158658;0.019356;Movistar;CL CL SECTOR S4 2(B), S/N. CABANES, CASTELLÓN/CASTELLÓ
+682;Castelló;Cabanes;40.134606;0.147106;Orange,Vodafone;VP POLÍGONO 8 PARCELA 452, S/N. CABANES, CASTELLÓN/CASTELLÓ
+683;Castelló;Santa magdalena de pulpis;40.351997;0.266311;Orange,Vodafone;VP POLÍGONO 17 PARCELA 239, S/N. SANTA MAGDALENA DE PULPIS, CASTELLÓN/CASTELLÓ
+684;Castelló;Santa magdalena de pulpis;40.369844;0.328986;Movistar;VP PL POLIGONO 17 DS, 38, S/N. SANTA MAGDALENA DE PULPIS, CASTELLÓN/CASTELLÓ
+685;Castelló;Santa magdalena de pulpis;40.349747;0.293211;Movistar;VP POLÍGONO 14 PARCELA 146., S/N. SANTA MAGDALENA DE PULPIS, CASTELLÓN/CASTELLÓ
+686;Castelló;Santa magdalena de pulpis;40.353867;0.296861;Orange,Vodafone;VP POLIGONO 14. PARCCELA 48, S/N. SANTA MAGDALENA DE PULPIS, CASTELLÓN/CASTELLÓ
+687;Castelló;Peniscola;40.399422;0.357211;Vodafone;VP POLIGONO 17 PARCELA 107, S/N. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+688;Castelló;Peniscola;40.360497;0.387375;Orange,Vodafone;CL DE HOLANDA, 34. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+689;Castelló;Peniscola;40.373669;0.405514;Orange,Vodafone;AV PAPA LUNA, 34. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+690;Castelló;Peniscola;40.386222;0.409447;Movistar,Orange,Vodafone;CL TERUEL, 1. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+691;Castelló;Peniscola;40.346506;0.384236;Movistar,Orange,Vodafone;PG 9 - PARCELA 89. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+692;Castelló;Peniscola;40.367697;0.4027;Movistar,Orange,Vodafone;CL MARJALS, 5. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+693;Castelló;Peniscola;40.372953;0.389769;Orange,Vodafone;VP POLIGONO 14, 87(A). PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+694;Castelló;Peniscola;40.3593;0.402472;Digi;CL VIRGEN ERMITANA, 11. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+695;Castelló;Peniscola;40.394394;0.407422;Digi,Orange;VP DS POLÍGONO 5, PARCELA 161, S/N. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+696;Castelló;Peniscola;40.334583;0.37125;Movistar,Orange,Vodafone;VP POLÍGONO 8 PARCELA 186, S/N. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+697;Castelló;Peniscola;40.410506;0.369897;Movistar;VP POLÍGONO 1 PARCELA 188, S/N. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+698;Castelló;Peniscola;40.376106;0.405922;Movistar;AV Papa Luna, 47. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+699;Castelló;Peniscola;40.369236;0.392139;Movistar;VP UR CARABELA, 71. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+700;Castelló;Peniscola;40.389603;0.407064;Movistar;AV Papa Luna, 103 27. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+701;Castelló;Peniscola;40.362142;0.397108;Movistar,Orange;CL Maestrat, 19. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+702;Castelló;Peniscola;40.362744;0.397219;Movistar,Orange,Vodafone;CL Don Antonio Pascual, 00033. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+703;Castelló;Peniscola;40.357583;0.407694;Orange,Vodafone;CL MAYOR, 38. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+704;Castelló;Peniscola;40.359722;0.402833;Orange,Vodafone;CL JAUME I, 5. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+705;Castelló;Peniscola;40.399053;0.356497;Orange,Vodafone;VP POLIGONO 17 PARCELA 107, SN. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+706;Castelló;Peniscola;40.372847;0.390122;Orange;AV DE LA ESTACIÓN, 87. PENÍSCOLA/PEÑÍSCOLA, CASTELLÓN/CASTELLÓ
+707;Castelló;Vinaros;40.507825;0.42905;Orange,Vodafone;VP POLIGONO 59 PARCELA 202, SN. VINARÒS, CASTELLÓN/CASTELLÓ
+708;Castelló;Vinaros;40.472961;0.477764;Digi,Orange,Vodafone;CL Almas, 8. VINARÒS, CASTELLÓN/CASTELLÓ
+709;Castelló;Vinaros;40.493558;0.495028;Movistar,Orange,Vodafone;CR COSTA, 130. VINARÒS, CASTELLÓN/CASTELLÓ
+710;Castelló;Vinaros;40.456664;0.454933;Orange,Vodafone;VP POLIGONO 33 URBANIZACION 32, S/N. VINARÒS, CASTELLÓN/CASTELLÓ
+711;Castelló;Vinaros;40.465414;0.461917;Digi,Orange,Vodafone;CM Capsades, 14. VINARÒS, CASTELLÓN/CASTELLÓ
+712;Castelló;Vinaros;40.482889;0.471389;Digi,Orange,Vodafone;CM VELL DE ROSSELL, S/N. VINARÒS, CASTELLÓN/CASTELLÓ
+713;Castelló;Vinaros;40.468592;0.466469;Digi,Orange,Vodafone;CL ASTURIAS, 20. VINARÒS, CASTELLÓN/CASTELLÓ
+714;Castelló;Vinaros;40.507708;0.429278;Movistar;VP POLIGONO 59 PARCELA 202, S/N. VINARÒS, CASTELLÓN/CASTELLÓ
+715;Castelló;Vinaros;40.502253;0.499861;Movistar,Orange,Vodafone;CL TRIADOR V, 3. VINARÒS, CASTELLÓN/CASTELLÓ
+716;Castelló;Vinaros;40.491153;0.477511;Movistar,Orange,Vodafone;VP POLIGONO 25 PARCELA 96, SN. VINARÒS, CASTELLÓN/CASTELLÓ
+717;Castelló;Vinaros;40.467122;0.4742;Digi;CL ARCIPRESTE BONO, 49. VINARÒS, CASTELLÓN/CASTELLÓ
+718;Castelló;Vinaros;40.480914;0.482175;Movistar;AV Francisco Jose Balada, 00015. VINARÒS, CASTELLÓN/CASTELLÓ
+719;Castelló;Vinaros;40.448358;0.455975;Movistar;AV FRANCISCO BAILA TOSCA, 44. VINARÒS, CASTELLÓN/CASTELLÓ
+720;Castelló;Vinaros;40.463911;0.449589;Movistar;AV GIL D'ATROSILLO, 14. VINARÒS, CASTELLÓN/CASTELLÓ
+721;Castelló;Vinaros;40.467531;0.475089;Orange,Vodafone;AV PAIS VALENCIA, 1. VINARÒS, CASTELLÓN/CASTELLÓ
+722;Castelló;Vinaros;40.485486;0.488092;Orange,Vodafone;AV FCO. JOSE BALADA, 55. VINARÒS, CASTELLÓN/CASTELLÓ
+723;Castelló;Vinaros;40.475022;0.473261;Orange,Vodafone;AV MARIA AUXILIADORA (DE), 2. VINARÒS, CASTELLÓN/CASTELLÓ
+724;Castelló;Benicarlo;40.417961;0.423886;Digi,Orange,Vodafone;CL FERRERO BERTO, 21. BENICARLÓ, CASTELLÓN/CASTELLÓ
+725;Castelló;Benicarlo;40.428881;0.414461;Orange,Vodafone;PG 20 PARCELA 50. BENICARLÓ, CASTELLÓN/CASTELLÓ
+726;Castelló;Benicarlo;40.4211;0.412931;Digi,Orange,Vodafone;CM TRAVESIA SAN MATEO, 13. BENICARLÓ, CASTELLÓN/CASTELLÓ
+727;Castelló;Benicarlo;40.434508;0.398111;Orange,Vodafone;VP POLIGONO INDUSTRIAL, COLLET, 210. BENICARLÓ, CASTELLÓN/CASTELLÓ
+728;Castelló;Benicarlo;40.420689;0.426953;Digi,Orange,Vodafone;CL PENYAGOLOSA, 9. BENICARLÓ, CASTELLÓN/CASTELLÓ
+729;Castelló;Benicarlo;40.412528;0.423861;Movistar,Orange,Vodafone;AV DE LES CORTS VALENCIANES, 15. BENICARLÓ, CASTELLÓN/CASTELLÓ
+730;Castelló;Benicarlo;40.417647;0.426456;Digi,Orange;CL HERNAN CORTES, 9. BENICARLÓ, CASTELLÓN/CASTELLÓ
+731;Castelló;Benicarlo;40.406892;0.421944;Digi;AV Papa Luna, 70. BENICARLÓ, CASTELLÓN/CASTELLÓ
+732;Castelló;Benicarlo;40.423483;0.421828;Movistar;CL Tarragona, 18. BENICARLÓ, CASTELLÓN/CASTELLÓ
+733;Castelló;Benicarlo;40.459731;0.409264;Orange,Vodafone;VP POLIGONO 3, PARCELA 370, SN. BENICARLÓ, CASTELLÓN/CASTELLÓ
+734;Castelló;Benicarlo;40.432878;0.399114;Orange,Vodafone;CL PL INDUSTRIAL COLLET, 101(B), 101(B). BENICARLÓ, CASTELLÓN/CASTELLÓ
+735;Castelló;Benicarlo;40.417764;0.424078;Orange;CL FERRERES BRETO, 21. BENICARLÓ, CASTELLÓN/CASTELLÓ
+736;Castelló;Onda;39.9645;-0.262639;Orange,Vodafone;PZ ESPAÑA, 21. ONDA, CASTELLÓN/CASTELLÓ
+737;Castelló;Onda;39.955889;-0.274278;Digi,Orange,Vodafone;VP POLIGONO 28 PARCELA 178, S/N. ONDA, CASTELLÓN/CASTELLÓ
+738;Castelló;Onda;39.953933;-0.185764;Orange,Vodafone;CL BARRANC DE RATILS, S/N. ONDA, CASTELLÓN/CASTELLÓ
+739;Castelló;Onda;39.961464;-0.235883;Orange,Vodafone;VP POLIGONO 46 PARCELA 311, S/N. ONDA, CASTELLÓN/CASTELLÓ
+740;Castelló;Onda;39.968403;-0.275342;Digi,Orange,Vodafone;VP POLIGONO 49, PARCELA 28, SN. ONDA, CASTELLÓN/CASTELLÓ
+741;Castelló;Onda;39.955944;-0.255614;Digi,Orange,Vodafone;VP PARTIDA SANT FRANCESC PL 26, PRC 46, S/N. ONDA, CASTELLÓN/CASTELLÓ
+742;Castelló;Onda;39.964264;-0.250981;Orange,Vodafone;CL CLARA CAMPOAMOR, 13 (A). ONDA, CASTELLÓN/CASTELLÓ
+743;Castelló;Onda;39.980378;-0.235444;Orange,Vodafone;CL TRENCADELLA, 3. ONDA, CASTELLÓN/CASTELLÓ
+744;Castelló;Onda;39.965567;-0.259675;Digi;CL MARÍA CASES, 3. ONDA, CASTELLÓN/CASTELLÓ
+745;Castelló;Onda;39.951611;-0.1805;Digi;ZN BETXI APEADERO, 39B. ONDA, CASTELLÓN/CASTELLÓ
+746;Castelló;Onda;39.961642;-0.235053;Movistar;CR VILLARREAL ONDA - KM 55. ONDA, CASTELLÓN/CASTELLÓ
+747;Castelló;Onda;39.958911;-0.222853;Movistar;CR Villarreal Viver PTO Burr, 62. ONDA, CASTELLÓN/CASTELLÓ
+748;Castelló;Onda;39.956194;-0.211486;Digi,Orange,Vodafone;CM LA RAMBLA, S/N. ONDA, CASTELLÓN/CASTELLÓ
+749;Castelló;Onda;39.972286;-0.241597;Digi,Orange,Vodafone;AV L,ALCORA, 25. ONDA, CASTELLÓN/CASTELLÓ
+750;Castelló;Onda;39.964894;-0.265389;Digi;CL Canonigo Villar, 24. ONDA, CASTELLÓN/CASTELLÓ
+751;Castelló;Onda;39.965078;-0.227014;Orange,Vodafone;CL CAMI DE RATILS (NAVE 4), 22. ONDA, CASTELLÓN/CASTELLÓ
+752;Castelló;Onda;39.953719;-0.199903;Orange,Vodafone;CR CARRETERA VILLAREAL ONDA KM 6, SN. ONDA, CASTELLÓN/CASTELLÓ
+753;Castelló;Alcora;40.079608;-0.217244;Orange,Vodafone;VP POLIGONO 44 PARCELA 164, S/N. ALCORA (L'), CASTELLÓN/CASTELLÓ
+754;Castelló;Alcora;40.076006;-0.213453;Orange,Vodafone;CL VALL, 8. ALCORA (L'), CASTELLÓN/CASTELLÓ
+755;Castelló;Alcora;40.068825;-0.19685;Movistar,Orange,Vodafone;CR CASTELLÓN, 31. ALCORA (L'), CASTELLÓN/CASTELLÓ
+756;Castelló;Alcora;40.060686;-0.183103;Movistar,Orange,Vodafone;CM VIEJO DE CASTELLON, 11. ALCORA (L'), CASTELLÓN/CASTELLÓ
+757;Castelló;Alcora;40.0475;-0.170542;Orange,Vodafone;CR CASTELLON, 138. ALCORA (L'), CASTELLÓN/CASTELLÓ
+758;Castelló;Alcora;40.025708;-0.193519;Orange,Vodafone;PG 16 - PARCELA 151. ALCORA (L'), CASTELLÓN/CASTELLÓ
+759;Castelló;Alcora;40.070942;-0.210658;Movistar,Orange,Vodafone;CL MAESTRO FABREGAT VICENTE, 5. ALCORA (L'), CASTELLÓN/CASTELLÓ
+760;Castelló;Alcora;40.111806;-0.212478;Movistar,Orange;CR CV-190. ALCORA (L'), CASTELLÓN/CASTELLÓ
+761;Castelló;Alcora;40.078139;-0.212144;Movistar,Orange;CL Peiro, 40. ALCORA (L'), CASTELLÓN/CASTELLÓ
+762;Castelló;Alcora;40.067542;-0.274858;Movistar,Orange;VP POLÍGONO 39 PARCELA 96, S/N. ALCORA (L'), CASTELLÓN/CASTELLÓ
+763;Castelló;Alcora;40.066947;-0.2284;Orange,Vodafone;CM DE LA LOMA, S/N. ALCORA (L'), CASTELLÓN/CASTELLÓ
+764;Castelló;Borriana;39.888381;-0.087703;Orange,Vodafone;CL EL RAVAL, 66. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+765;Castelló;Borriana;39.863417;-0.07555;Movistar,Orange,Vodafone;VP Mediterrania, 00008. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+766;Castelló;Borriana;39.868833;-0.068117;Digi,Orange,Vodafone;VP Mediterrania, 74. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+767;Castelló;Borriana;39.887661;-0.0867;Digi;CL Trabajo, 2. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+768;Castelló;Borriana;39.861439;-0.066719;Digi;AV MEDITERRANEO 1, 36C. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+769;Castelló;Borriana;39.888656;-0.081208;Digi,Orange,Vodafone;PZ MERCE DE LA, 3. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+770;Castelló;Borriana;39.891006;-0.082542;Movistar;RD Poeta Calzada, C2. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+771;Castelló;Borriana;39.885733;-0.081725;Movistar,Orange,Vodafone;PZ Generalitat Valenciana, 4. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+772;Castelló;Borriana;39.878556;-0.111528;Digi;AV Argent, 5. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+773;Castelló;Borriana;39.894181;-0.077406;Orange,Vodafone;VP POLIGONO 53 PARCELA 260, S/N. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+774;Castelló;Borriana;39.892386;-0.086583;Orange;PZ JARDIN DEL BESO, 2. BORRIANA/BURRIANA, CASTELLÓN/CASTELLÓ
+775;Castelló;Nules;39.849608;-0.157908;Movistar,Orange,Vodafone;AV CONSTITUCIÓN, 71. NULES, CASTELLÓN/CASTELLÓ
+776;Castelló;Nules;39.828325;-0.109533;Orange,Vodafone;AV MALLORCA, 51. NULES, CASTELLÓN/CASTELLÓ
+777;Castelló;Nules;39.855478;-0.157817;Orange,Vodafone;CL CALDERON BARCA, 39. NULES, CASTELLÓN/CASTELLÓ
+778;Castelló;Nules;39.856006;-0.151919;Digi,Orange;CL Sagrada Familia, 27. NULES, CASTELLÓN/CASTELLÓ
+779;Castelló;Nules;39.827328;-0.110367;Movistar;AV MALLORCA, 19. NULES, CASTELLÓN/CASTELLÓ
+780;Castelló;Nules;39.830531;-0.165175;Movistar,Orange;CL POLIGONO INDUSTRIAL LA MINA, 22. NULES, CASTELLÓN/CASTELLÓ
+781;Castelló;Nules;39.837692;-0.166158;Vodafone;VP POLIGONO 29 PARCELA 133, SN. NULES, CASTELLÓN/CASTELLÓ
+782;Lleida;Alpicat;41.665575;0.525522;Orange,Vodafone;AV ALPICAT, 2
+783;Lleida;Alpicat;41.667333;0.569567;Orange,Vodafone;CM de Rovinals, s/n
+784;Lleida;Alpicat;41.66625;0.5575;Movistar,Orange,Vodafone;CL HORTA, 30
+785;Lleida;Alpicat;41.650058;0.567389;Movistar;CL Cami Vell, S/N
+786;Terol;Andorra;40.972869;-0.444822;Movistar,Orange,Vodafone;VP Polígono 40 Parcela 76. , S/N
+787;Terol;Andorra;40.974142;-0.407906;Orange,Vodafone;VP POLÍGONO 36 PARCELA 669, S/N
+788;Terol;Andorra;40.991989;-0.380944;Orange,Vodafone;VP CU CENTRAL TÉRMICA, 1
+789;Terol;Andorra;40.987167;-0.431261;Movistar;VP Poligono 30 - Parcela 60, , S/N
+790;Terol;Andorra;40.973725;-0.407558;Orange;VP POLIGONO 36 - PARCELA 669. COLLADOS
+791;Tarragona;Margalef;41.287822;0.751144;Movistar,Orange,Vodafone;VP POLÍGONO 10 PARCELA 42, S/N
+792;Terol;Alcorisa;40.8973;-0.393214;Orange,Vodafone;VP POLIGONO 35. PARCELA 579, S/N
+793;Terol;Alcorisa;40.897044;-0.393047;Movistar;VP Polígono 35 Parcela 10579, S/N
+794;Tarragona;Amposta;40.71725;0.563731;Orange,Vodafone;VP Polígono 31 Parcela 335, NA
+795;Tarragona;Amposta;40.645525;0.686889;Movistar,Orange,Vodafone;PZ JARDI DEL, 1
+796;Tarragona;Amposta;40.712083;0.579056;Orange,Vodafone;AV STA BARBARA, 2
+797;Tarragona;Amposta;40.652286;0.591042;Orange,Vodafone;VP POLIGONO 23 PARCELA 125, SN
+798;Tarragona;Amposta;40.708742;0.5742;Orange,Vodafone;AV CATALUNYA, 117
+799;Tarragona;Amposta;40.661192;0.788436;Movistar,Orange,Vodafone;VP PS. RIET DEL, 7
+800;Tarragona;Amposta;40.711058;0.575717;Digi,Orange;CL STA TERESA JESUS, 10
+801;Tarragona;Amposta;40.710147;0.579764;Movistar;CL Miquel Granell, 2
+802;Tarragona;Amposta;40.702119;0.579433;Movistar;CL Sant Cristofol, 127
+803;Tarragona;Amposta;40.705317;0.579772;Movistar;AV Rapita, 141
+804;Tarragona;Amposta;40.706003;0.577686;Movistar;AV Catalunya, S/N
+805;Tarragona;Amposta;40.713089;0.581131;Movistar;VP PZ AJUNTAMENT DE L' 7 N2-8, S/N
+806;Tarragona;Amposta;40.707478;0.580539;Movistar;CL Barcelona, 26
+807;Tarragona;Amposta;40.703333;0.569119;Movistar,Orange,Vodafone;CR CARRETERA DE SANTA BARBARA, 25
+808;Tarragona;Amposta;40.688967;0.581189;Movistar;CL Po, 25
+809;Lleida;Bellpuig;41.633056;1.009722;Movistar,Orange,Vodafone;VP TR VIA FERREA, 1
+810;Lleida;Vilanova De Bellpuig;41.616539;0.967592;Movistar,Orange,Vodafone;ZN Polígono 1 Parcela 88
+811;Lleida;Bellpuig;41.623456;1.011883;Movistar;AV PREIXANA , 24
+812;Lleida;Bellpuig;41.625389;1.007556;Movistar;AV GARRIGUES, 5
+813;Lleida;Valls De Valira (Les);42.424508;1.471056;Vodafone;VP
+814;Lleida;Valls De Valira (Les);42.398481;1.462022;Movistar,Orange,Vodafone;ZN POLÍGONO 12 PARCELA 276
+815;Lleida;Naut Aran;42.706653;0.942303;Vodafone;VP POLIGONO 10 PARCELA 865
+816;Lleida;Naut Aran;42.728972;0.963208;Movistar,Orange,Vodafone;VP POLÍGONO 10 PARCELA 868
+817;Lleida;Naut Aran;42.700244;0.93185;Orange,Vodafone;CR a Berret C 142B
+818;Lleida;Naut Aran;42.700997;0.876761;Orange,Vodafone;PG POLIGIONO 7 PARCELA 9000
+819;Lleida;Naut Aran;42.665536;0.976389;Vodafone;VP Poligono 10 Parcela 936
+820;Lleida;Naut Aran;42.695936;0.936286;Vodafone;CL PERIMETRAU, AG.BAQUEIRA, S/N
+821;Lleida;Naut Aran;42.701778;0.932383;Movistar;CR C 142B
+822;Lleida;Naut Aran;42.700167;0.875617;Movistar;VP Poligono 7 - Parcela 1315
+823;Lleida;Naut Aran;42.698258;0.934628;Movistar;VP Polígono 10 Parcela 3501
+824;Lleida;Naut Aran;42.708769;0.914719;Movistar;MT Polígono 10 Parcela 875
+825;Lleida;Naut Aran;42.6995;0.930306;Movistar;VP CR PORT,DETH,AG.BAQUEIRA 16
+826;Lleida;Naut Aran;42.703194;0.936028;Movistar;CR C-142-B
+827;Lleida;Naut Aran;42.701194;0.871694;Movistar;CR DE BAQUEIRA, FRENTE PARADOR ARTIES, 5
+828;Lleida;Naut Aran;42.707792;0.913264;Movistar;CR DE BAQUEIRA ,
+829;Lleida;Naut Aran;42.703192;0.934903;Movistar;CR C-142B , 2,3
+830;Castelló;Moncofa;39.800414;-0.130503;Orange,Vodafone;AV DEL PORT, 2. MONCOFA, CASTELLÓN/CASTELLÓ
+831;Castelló;Moncofa;39.807881;-0.146842;Orange,Vodafone;CL SANT JOAQUIM, 1. MONCOFA, CASTELLÓN/CASTELLÓ
+832;Castelló;Moncofa;39.791267;-0.139111;Orange,Vodafone;CL MARBELLA, 58. MONCOFA, CASTELLÓN/CASTELLÓ
+833;Castelló;Moncofa;39.801453;-0.132789;Digi;AV DEL PORT, 35. MONCOFA, CASTELLÓN/CASTELLÓ
+834;Castelló;Moncofa;39.808706;-0.150833;Digi,Orange;CL SENIA, 56. MONCOFA, CASTELLÓN/CASTELLÓ
+835;Castelló;Moncofa;39.796164;-0.134197;Movistar;CL Peruga, 134. MONCOFA, CASTELLÓN/CASTELLÓ
+836;Castelló;Moncofa;39.806306;-0.127217;Movistar,Orange,Vodafone;CL ORPESA, 26. MONCOFA, CASTELLÓN/CASTELLÓ
+837;Tarragona;Bràfim;41.273333;1.337222;Orange,Vodafone;VP POLÍGONO 1 PARCELA 65, S/N
+838;Tarragona;Bràfim;41.288731;1.350108;Movistar;VP POLÍGONO 4 PARCELA 52 (ELS PALOUS), S/N
+839;Lleida;Cogul (El);41.469767;0.696397;Orange,Vodafone;ZN POLÍGONO 1 PARCELA 168
+840;Lleida;Cogul (El);41.466842;0.687639;Movistar;VP Polígono 4 Parcela 148
+841;Lleida;Albagés (L');41.446389;0.741861;Movistar,Orange,Vodafone;ZN Depósito municipal agua
+842;Lleida;Talavera;41.582592;1.335675;Orange,Vodafone;ZN POLÍGONO 1 PARCELA 149
+843;Lleida;Talavera;41.574214;1.380719;Movistar;ZN Polígono 5 Parcela 147
+844;Lleida;Talavera;41.599694;1.400861;Orange,Vodafone;VP POLIGONO 4 PARCELA 192, SN
+845;Tarragona;Cunit;41.197133;1.634;Orange,Vodafone;CL LLUIS VIDAL, 6
+846;Tarragona;Cunit;41.211972;1.616914;Movistar,Orange,Vodafone;CL PIRINEUS, 77
+847;Tarragona;Cunit;41.192333;1.621325;Movistar,Orange,Vodafone;CL CUBELLES, 23
+848;Tarragona;Cunit;41.198458;1.638614;Orange,Vodafone;CL JOAN MARAGALL, 22
+849;Tarragona;Cunit;41.196544;1.617072;Digi,Orange,Vodafone;CL Rossello, 3
+850;Tarragona;Cunit;41.198528;1.637083;Digi;VP CR STA COLOMA 30, S/N
+851;Tarragona;Cunit;41.223611;1.622081;Movistar;CL Tulipa, 131
+852;Tarragona;Vila-Rodona;41.2949;1.363928;Orange,Vodafone;VP POLÍGONO 16 PARCELA 238, S/N
+853;Castelló;Castellnovo;39.867928;-0.459508;Orange,Vodafone;VP POLIGONO 1 PARCELA 275, S/N. CASTELLNOVO, CASTELLÓN/CASTELLÓ
+854;Castelló;Castellnovo;39.868578;-0.460253;Digi;VP POLÍGONO 1 PARCELA 275, S/N. CASTELLNOVO, CASTELLÓN/CASTELLÓ
+855;Castelló;Castellnovo;39.861294;-0.458381;Movistar;CL Comandante Perez, 19. CASTELLNOVO, CASTELLÓN/CASTELLÓ
+856;Castelló;Torreblanca;40.218953;0.196286;Movistar,Orange,Vodafone;AV DEL MAR, 48. TORREBLANCA, CASTELLÓN/CASTELLÓ
+857;Castelló;Torreblanca;40.192686;0.221067;Orange,Vodafone;CL SAN JUAN, 136. TORREBLANCA, CASTELLÓN/CASTELLÓ
+858;Castelló;Torreblanca;40.195222;0.223556;Digi;AV Castellon, 1. TORREBLANCA, CASTELLÓN/CASTELLÓ
+859;Castelló;Torreblanca;40.221161;0.194967;Digi;PZ San Bartolome, 3. TORREBLANCA, CASTELLÓN/CASTELLÓ
+860;Tarragona;Montferri;41.267894;1.370428;Orange,Vodafone;VP POLÍGONO 16 PARCELA 87, S/N
+861;Castelló;Alcala de xivert;40.256992;0.281408;Orange,Vodafone;VP POLIGONO 14, PARCELA 322, S/N. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+862;Castelló;Alcala de xivert;40.236106;0.272053;Movistar,Orange,Vodafone;CL QUATRE TERMES DELS, 3. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+863;Castelló;Alcala de xivert;40.234872;0.262578;Movistar,Orange,Vodafone;VP POLÍGONO 17 PARCELA 286, S/N. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+864;Castelló;Alcala de xivert;40.263033;0.288942;Orange,Vodafone;PD MALENTIVET (POLIGONO 13 - PARCELA 333A), 2. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+865;Castelló;Alcala de xivert;40.244403;0.276219;Digi,Orange,Vodafone;CL ROMERAL, 12. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+866;Castelló;Alcala de xivert;40.302819;0.226383;Digi,Orange,Vodafone;PS Heroes de Marruecos, 66-A. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+867;Castelló;Alcala de xivert;40.277497;0.217567;Movistar;VP POLÍGONO 42 PARCELA 262, S/N. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+868;Castelló;Alcala de xivert;40.2513;0.280692;Digi,Orange;CL ARALAR, 1. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+869;Castelló;Alcala de xivert;40.235333;0.221417;Movistar;VP POLÍGONO 18 PARCELA 550, S/N. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+870;Castelló;Alcala de xivert;40.261722;0.289167;Movistar;VP PD MALENTIVET 5 POLÍGONO 4 POL 13 PAR 333C, S/N. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+871;Castelló;Alcala de xivert;40.312867;0.231003;Movistar,Orange,Vodafone;VP PD SEQUIA LABA, 214. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+872;Castelló;Alcala de xivert;40.264833;0.258086;Orange,Vodafone;VP POLÍGONO 14 PARCELA 226, S/N. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+873;Castelló;Alcala de xivert;40.235064;0.221294;Orange,Vodafone;VP POLIGONO 18, PARCELA 552, S/N. ALCALÀ DE XIVERT, CASTELLÓN/CASTELLÓ
+874;Tarragona;Gandesa;41.054622;0.448964;Orange,Vodafone;PZ PLAZA PLANA, 28
+875;Tarragona;Gandesa;41.051908;0.438819;Movistar;PZ Ajuntament, 1
+876;Terol;Camarena De La Sierra;40.100956;-1.025536;Orange,Vodafone;VP POLIGONO 135 PARCELA 20, SN
+877;Terol;Camarena De La Sierra;40.115789;-1.021906;Orange,Vodafone;VP POLÍGONO 6, PARCELA 559, S/N
+878;Terol;Camarena De La Sierra;40.148192;-1.038708;Movistar;VP Polígono 5 Parcela 787 MUP 218, S/N
+879;Terol;Camarena De La Sierra;40.100208;-1.025397;Vodafone;Torre de Retevisión del Pico de Javalambre,
+880;Castelló;Almassora;39.945258;-0.064469;Orange,Vodafone;PZ PEDRO CORNEL, 2. ALMASSORA, CASTELLÓN/CASTELLÓ
+881;Castelló;Almassora;39.938819;-3e-06;Orange,Vodafone;CL ILLES COLUMBRETES, 31. ALMASSORA, CASTELLÓN/CASTELLÓ
+882;Castelló;Almassora;39.959244;-0.078694;Movistar,Orange,Vodafone;CR N340A , KM 61.7. ALMASSORA, CASTELLÓN/CASTELLÓ
+883;Castelló;Almassora;39.940875;-0.06015;Digi,Orange,Vodafone;AV BURRIANA, 15. ALMASSORA, CASTELLÓN/CASTELLÓ
+884;Castelló;Almassora;39.954506;-0.068717;Orange,Vodafone;CL PEREZ PONZ, 3. ALMASSORA, CASTELLÓN/CASTELLÓ
+885;Castelló;Almassora;39.946083;-0.06525;Digi,Orange;CL PURÍSIMA, 33. ALMASSORA, CASTELLÓN/CASTELLÓ
+886;Castelló;Almassora;39.921372;-0.005814;Digi,Orange,Vodafone;CL PD PLA TORRE URB, 510. ALMASSORA, CASTELLÓN/CASTELLÓ
+887;Castelló;Almassora;39.965458;-0.130039;Digi,Orange,Vodafone;VP POLIGONO 1 PARCELA 428, S/N. ALMASSORA, CASTELLÓN/CASTELLÓ
+888;Castelló;Almassora;39.949319;-0.061167;Movistar,Orange,Vodafone;CL JESÚS Y MARÍA, 142. ALMASSORA, CASTELLÓN/CASTELLÓ
+889;Castelló;Almassora;39.957711;-0.083856;Movistar,Orange;CM HOSTALAZOS, S/N. ALMASSORA, CASTELLÓN/CASTELLÓ
+890;Castelló;Almassora;39.952653;-0.074031;Digi,Orange;CL Industria, 12. ALMASSORA, CASTELLÓN/CASTELLÓ
+891;Castelló;Almassora;39.962728;-0.092464;Digi,Orange,Vodafone;CM PLA DE MUSEROS, S/N. ALMASSORA, CASTELLÓN/CASTELLÓ
+892;Castelló;Almassora;39.949569;-0.071511;Orange,Vodafone;CL SAN RAFAEL, 123. ALMASSORA, CASTELLÓN/CASTELLÓ
+893;Castelló;Pina de montalgrao;40.028747;-0.628464;Orange,Vodafone;CM POLIGONO 4 PARCELA 269, SN. PINA DE MONTALGRAO, CASTELLÓN/CASTELLÓ
+894;Castelló;Pina de montalgrao;40.020208;-0.656253;Orange,Vodafone;PG 8 PARCELA 577, SN. PINA DE MONTALGRAO, CASTELLÓN/CASTELLÓ
+895;Castelló;Pina de montalgrao;40.028642;-0.628197;Movistar;VP POLÍGONO 4 PARCELA 269, S/N. PINA DE MONTALGRAO, CASTELLÓN/CASTELLÓ
+896;Terol;Cella;40.449594;-1.291864;Orange,Vodafone;VP POLÍGONO 26 PARCELA 58, S/N
+897;Terol;Cella;40.457994;-1.240128;Movistar;VP Polígono 6 Parcela 147, S/N
+898;Terol;Cella;40.449858;-1.291839;Movistar;VP Polígono 26 Parcela 58 , S/N
+899;Terol;Cella;40.450231;-1.291986;Vodafone;Torre de Retevisión de Cella,
+900;Lleida;Alguaire;41.737228;0.584761;Movistar,Orange,Vodafone;CL Pou, 37
+901;Lleida;Alguaire;41.729725;0.546378;Movistar,Orange,Vodafone;ZN Polígono 504 Parcela 55
+902;Lleida;Guissona;41.784222;1.294569;Orange,Vodafone;CL DR.R.TORRES, s/n
+903;Lleida;Guissona;41.787497;1.286253;Orange,Vodafone;CL TAPIOLES, S/N
+904;Lleida;Guissona;41.785417;1.286778;Movistar;CL AMADORET, S/N
+905;Lleida;Almacelles;41.732486;0.438694;Movistar,Orange,Vodafone;CL Escoles, S/N
+906;Lleida;Almacelles;41.734428;0.449353;Orange,Vodafone;ZN POLÍGONO 7 PARCELA 231
+907;Lleida;Almacelles;41.712967;0.474767;Orange,Vodafone;ZN POLÍGONO 1 PARCELA 10
+908;Lleida;Almacelles;41.718158;0.447208;Movistar;ZN Polígono 2 Parcela 204
+909;Lleida;Almenar;41.786008;0.569369;Orange,Vodafone;ZN Poligono 2 parcela 19
+910;Lleida;Almenar;41.789058;0.577256;Movistar;ZN Polígono 16 Parcela 123
+911;Tarragona;Constantí;41.154344;1.213225;Orange,Vodafone;CL ESGLESIA VELLA, 1
+912;Tarragona;Constantí;41.162425;1.162761;Movistar,Orange,Vodafone;VP DINAMARCA -POL.IND. 48 N2-66, S/N
+913;Tarragona;Constantí;41.151636;1.217544;Digi;CL Coma, 8
+914;Tarragona;Constantí;41.161361;1.179056;Movistar;CL Paisos Baixos, S/N
+915;Lleida;Artesa De Segre;41.891928;1.054994;Movistar,Orange,Vodafone;ZN Polígono 10 Parcela 112
+916;Lleida;Artesa De Segre;41.924353;1.056714;Orange,Vodafone;VP POLIGONO 13. PARCELA 50
+917;Lleida;Artesa De Segre;41.902419;1.094425;Orange,Vodafone;ZN POLIGONO 25, PARCELA 15
+918;Lleida;Artesa De Segre;41.863097;1.099183;Vodafone;MT Polígono 26 Parcela 212
+919;Lleida;Artesa De Segre;41.893806;1.046639;Movistar;CR Agramunt, 48
+920;Lleida;Artesa De Segre;41.867367;1.111756;Orange;CM Polígono 26 Parcela 236
+921;Lleida;Bassella;41.968889;1.262456;Orange,Vodafone;VP POLÍGONO 4 PARCELA 55
+922;Lleida;Bassella;42.024333;1.337972;Movistar,Orange,Vodafone;MT POLIGONO 10 PARCELA 16
+923;Lleida;Bassella;41.968611;1.261667;Movistar;ZN Poligono 4 Parcela 55
+924;Lleida;Bassella;42.0025;1.294653;Movistar;ZN Polígono 5 Parcela 224
+925;Tarragona;Santa Coloma De Queralt;41.539917;1.39485;Orange,Vodafone;VP POLÍGONO 18 PARCELA 97, NA
+926;Tarragona;Santa Coloma De Queralt;41.528992;1.367936;Orange,Vodafone;VP POLÍGONO 9 PARCELA 52, S/N
+927;Tarragona;Santa Coloma De Queralt;41.528481;1.368119;Movistar;VP Polígono 9 Parcela 52CABANA, S/N
+928;Tarragona;Santa Coloma De Queralt;41.549111;1.41995;Movistar,Orange,Vodafone;VP POLÍGONO 1 PARCELA 190, S/N
+929;Tarragona;Mont-Roig Del Camp;41.004769;0.934889;Orange,Vodafone;AV DE BARCELONA, 137
+930;Tarragona;Mont-Roig Del Camp;41.028206;0.962664;Orange,Vodafone;AV AVENIDA DE LES PALMERES, 01
+931;Tarragona;Mont-Roig Del Camp;41.071947;0.977822;Movistar,Orange,Vodafone;VP POLIGONO 34 PARCELA 167 (TERRES), SN
+932;Tarragona;Mont-Roig Del Camp;41.037706;0.955931;Orange,Vodafone;VP POLÍGONO 40 PARCELA 13, S/N
+933;Tarragona;Mont-Roig Del Camp;41.010222;0.9406;Orange,Vodafone;AV BARCELONA, 67
+934;Tarragona;Mont-Roig Del Camp;41.045658;0.995586;Movistar,Orange,Vodafone;CL CENIAS, 4
+935;Tarragona;Mont-Roig Del Camp;41.015014;0.949022;Digi,Orange,Vodafone;PS Passeig Maritim, 70
+936;Tarragona;Mont-Roig Del Camp;41.041119;0.978711;Movistar,Orange,Vodafone;VP POLIGONO 39 PARCELA 19, -
+937;Tarragona;Mont-Roig Del Camp;41.003325;0.932872;Movistar,Orange,Vodafone;AV DE BARCELONA, 188
+938;Tarragona;Mont-Roig Del Camp;41.008833;0.937139;Digi,Orange;VP AV PARIS, 23
+939;Tarragona;Mont-Roig Del Camp;41.040592;0.951433;Movistar;VP Polígono 58 Parcela 56, S/N
+940;Tarragona;Mont-Roig Del Camp;41.061075;1.005533;Movistar;VP Pol.8 Parc.5 POBLAS, S/N
+941;Tarragona;Mont-Roig Del Camp;41.086444;0.961722;Movistar;CL Cambrils, 9
+942;Tarragona;Mont-Roig Del Camp;41.030394;0.965803;Movistar;VP Prats, 62(D)
+943;Tarragona;Mont-Roig Del Camp;41.003464;0.937472;Movistar;VP MARITIM DEL, 71 (B)
+944;Tarragona;Mont-Roig Del Camp;41.000619;0.92925;Movistar;VP AV BARCELONA DE 242, 242
+945;Tarragona;Mont-Roig Del Camp;41.085547;0.9604;Orange,Vodafone;CL MONTSERRAT LLORENS MARTI, 15
+946;Tarragona;Roda De Berà;41.175158;1.487336;Orange,Vodafone;CL GIRONA, 14
+947;Tarragona;Roda De Berà;41.182222;1.4615;Orange,Vodafone;AV FELIX MARTORELL, 6
+948;Tarragona;Roda De Berà;41.185731;1.456625;Orange,Vodafone;CL Doctor Pujol, 2
+949;Tarragona;Roda De Berà;41.194031;1.454233;Orange,Vodafone;VP Polígono 7 Parcela 75, S/N
+950;Tarragona;Roda De Berà;41.175475;1.473306;Orange,Vodafone;AV BELGICA, 12
+951;Tarragona;Roda De Berà;41.169858;1.475189;Movistar,Orange,Vodafone;CL Puig, 5
+952;Tarragona;Roda De Berà;41.175633;1.487153;Movistar;CL MAS GARBI, 21
+953;Tarragona;Roda De Berà;41.186006;1.457072;Movistar;CL Joan Carles I, 15
+954;Tarragona;Roda De Berà;41.167889;1.460056;Movistar,Orange,Vodafone;CL BARCELONA, 2
+955;Tarragona;Roda De Berà;41.172306;1.486419;Movistar;CL Sinia, 00026
+956;Lleida;Agramunt;41.787917;1.102356;Movistar,Orange,Vodafone;CL BAIXADA CONVENT, 3
+957;Lleida;Agramunt;41.779111;1.106028;Movistar;ZN Polígono 5 Parcela 77
+958;Lleida;Agramunt;41.847917;1.050389;Movistar,Orange,Vodafone;CR DE MONTCLAR D'URGELL LV-3022, S/N
+959;Castelló;Segorbe;39.841717;-0.477656;Vodafone;VP POLIGONO 11 PARCELA 3. SEGORBE, CASTELLÓN/CASTELLÓ
+960;Castelló;Segorbe;39.851264;-0.488872;Movistar,Orange,Vodafone;CL Marcelino Blasco, 1. SEGORBE, CASTELLÓN/CASTELLÓ
+961;Castelló;Segorbe;39.841956;-0.4772;Movistar,Orange,Vodafone;CL CLUE 23 CALLE L3 6, S/N. SEGORBE, CASTELLÓN/CASTELLÓ
+962;Castelló;Segorbe;39.8495;-0.488606;Digi,Orange,Vodafone;CL CLARA CAMPOAMOR, 2. SEGORBE, CASTELLÓN/CASTELLÓ
+963;Castelló;Segorbe;39.847014;-0.487222;Movistar;AV España, 78. SEGORBE, CASTELLÓN/CASTELLÓ
+964;Castelló;Segorbe;39.851856;-0.493236;Orange,Vodafone;CM sb monte san blas, 35. SEGORBE, CASTELLÓN/CASTELLÓ
+965;Castelló;Segorbe;39.858719;-0.508386;Orange;ZN JUNTO A CAMINO VEREDA REAL. SEGORBE, CASTELLÓN/CASTELLÓ
+966;Tarragona;Móra La Nova;41.107911;0.660306;Orange,Vodafone;VP POLIGONO 4 PARCELA 61, S/N
+967;Tarragona;Móra La Nova;41.100597;0.651161;Movistar,Orange,Vodafone;CL MAJOR, 98
+968;Lleida;Cubells;41.851025;0.952428;Orange,Vodafone;ZN Polígono 5 Parcela 42
+969;Lleida;Cubells;41.851125;0.952806;Movistar;ZN Poligono 5 Parcela 42
+970;Terol;Alcañiz;41.0245;-0.100844;Orange,Vodafone;PG LAS HORCAS, 87
+971;Terol;Alcañiz;41.049036;-0.129767;Orange,Vodafone;AV ARAGÓN, 25
+972;Terol;Alcañiz;41.049286;-0.146481;Orange,Vodafone;VP POLÍGONO 30, PARCELA 133, S/N
+973;Terol;Alcañiz;41.077517;-0.197358;Movistar,Vodafone;VP CIRCUITO MOTORLAND. EDIFICIO DEL PADDOCK
+974;Terol;Alcañiz;41.053389;-0.153528;Orange,Vodafone;AV Zaragoza 88 Hotel Ciudad de Alcaniz
+975;Terol;Alcañiz;41.116564;-0.234931;Movistar,Orange,Vodafone;VP POLÍGONO 501, PARCELA 446, S/N
+976;Terol;Alcañiz;41.091033;-0.182875;Movistar;VP POLIGONO 56, S/N
+977;Terol;Alcañiz;41.048308;-0.130611;Movistar;CL Corregimiento, 1
+978;Terol;Alcañiz;41.024356;-0.099919;Movistar;VP PL HORCAS LAS, S/N
+979;Terol;Alcañiz;41.053444;-0.154925;Movistar;AV ZARAGOZA, 104
+980;Terol;Alcañiz;41.060961;-0.126792;Movistar;VP DS DISEMINADOS Pol.689 Parc.10060, S/N
+981;Terol;Torrecilla De Alcañiz;40.960958;-0.093822;Movistar;VP POLIGONO 4, PARCELA 760, S/N
+982;Terol;Alcañiz;41.082758;-0.200375;Movistar,Orange,Vodafone;VP CIUDAD DEL MOTOR DE ARAGÓN, S/N
+983;Terol;Alcañiz;41.050825;-0.133956;Movistar;CL SANTA PAU, 2
+984;Terol;Alcañiz;41.064822;-0.154453;Movistar;VP Escatron, S/N
+985;Terol;Alcañiz;41.052117;-0.130422;Movistar;PZ Paola Blasco, S/N
+986;Terol;Alcañiz;41.138322;-0.150067;Movistar;VP POLIGONO 675, PARCELA 72, S/N
+987;Terol;Alcañiz;41.090483;-0.181042;Orange,Vodafone;VP POL. 682 PARC. 19, LA FERRETA, S/N
+988;Terol;Alcañiz;41.077236;-0.196628;Orange;VP CIUDAD MOTOR DE ARAGON, S/N
+989;Terol;Alcañiz;41.082425;-0.208919;Orange;VP CU CIUDAD MOTOR DE ARAGON SS, S/N
+990;Terol;Alcañiz;41.078853;-0.208506;Orange;VP CU CIUDAD MOTOR DE ARAGON SS, S/N
+991;Terol;Alcañiz;41.079903;-0.191081;Orange;VP CIUDAD MOTOR DE ARAGON, S/N
+992;Lleida;Torà;41.819156;1.400444;Orange,Vodafone;ZN Polígono 1 Parcela 275, -
+993;Lleida;Torà;41.807264;1.408306;Movistar;ZN Polígono 3 Parcela 79
+994;Castelló;Vallibona;40.584344;0.008561;Orange,Vodafone;PG 23 - PARCELA 26. VALLIBONA, CASTELLÓN/CASTELLÓ
+995;Castelló;Alqueries;39.89565;-0.112792;Orange,Vodafone;CL JAIME CHICHARRO, 7-9. ALQUERIES, LES/ALQUERÍAS DEL NIÑO PERDIDO, CASTELLÓN/CASTELLÓ
+996;Castelló;Alqueries;39.896406;-0.128958;Orange,Vodafone;PG 10 PARCELA , 28. ALQUERIES, LES/ALQUERÍAS DEL NIÑO PERDIDO, CASTELLÓN/CASTELLÓ
+997;Castelló;Alqueries;39.894178;-0.108511;Digi;CL JAIME CHICHARRO, 63. ALQUERIES, LES/ALQUERÍAS DEL NIÑO PERDIDO, CASTELLÓN/CASTELLÓ
+998;Castelló;Alqueries;39.8784;-0.126428;Orange,Vodafone;VP POLIGONO 5 PARCELA 370, S/N. ALQUERIES, LES/ALQUERÍAS DEL NIÑO PERDIDO, CASTELLÓN/CASTELLÓ
+999;Castelló;Alqueries;39.895139;-0.111014;Orange;CL MIJARES, 27. ALQUERIES, LES/ALQUERÍAS DEL NIÑO PERDIDO, CASTELLÓN/CASTELLÓ
+1000;Castelló;Montanejos;40.068081;-0.524856;Orange,Vodafone;CL VISTA ALEGRE, 13. MONTANEJOS, CASTELLÓN/CASTELLÓ
+1001;Castelló;Montanejos;40.068967;-0.525881;Movistar;VP Polígono 5 Parcela 9008, S/N. MONTANEJOS, CASTELLÓN/CASTELLÓ
+1002;Lleida;Montellà I Martinet;42.355883;1.705736;Orange,Vodafone;CR V-4055 TORRE Retevisión Montellà-Martinet ,
+1003;Lleida;Torre De Cabdella (La);42.443889;0.991139;Movistar,Orange,Vodafone;ZN POLÍGONO 5 PARCELA 80
+1004;Lleida;Torre De Cabdella (La);42.388033;0.971447;Vodafone;VP SERRAT ROIG, VP
+1005;Lleida;Senterada;42.326317;0.923542;Orange,Vodafone;ZN Polígono 4 Parcela 120
+1006;Tarragona;Castellvell Del Camp;41.191297;1.083303;Movistar,Orange,Vodafone;VP PD SUVIANS POLIGONO 2 PARCELA 101, S/N
+1007;Lleida;Golmés;41.639619;0.932472;Digi,Orange,Vodafone;ZN Polígono 3 Parcela 28
+1008;Castelló;Toras;39.922233;-0.691333;Orange,Vodafone;CM POLIGONO 2 PARCELA 380, SN. TORÁS, CASTELLÓN/CASTELLÓ
+1009;Castelló;Toras;39.921428;-0.6905;Movistar;VP CL N 2, 2. TORÁS, CASTELLÓN/CASTELLÓ
+1010;Castelló;Albocasser;40.357589;0.024097;Orange,Vodafone;CL HERNAN CORTES, 1. ALBOCÀSSER, CASTELLÓN/CASTELLÓ
+1011;Castelló;Albocasser;40.322361;-0.026389;Movistar;VP POLÍGONO 10 PARCELA 134, S/N. ALBOCÀSSER, CASTELLÓN/CASTELLÓ
+1012;Castelló;Albocasser;40.358056;0.023667;Movistar;CL Vileta, 6. ALBOCÀSSER, CASTELLÓN/CASTELLÓ
+1013;Lleida;Alcarràs;41.569706;0.521297;Orange,Vodafone;CL LA BASSA, 108(A)
+1014;Lleida;Alcarràs;41.622742;0.398394;Movistar,Orange,Vodafone;VP POLIGONO 14 - PARCELA 9032
+1015;Lleida;Alcarràs;41.562906;0.524383;Movistar,Orange,Vodafone;PZ ESGLESIA, 1
+1016;Lleida;Alcarràs;41.587183;0.512344;Movistar;ZN Polígono 4 Parcela 67
+1017;Lleida;Alcarràs;41.574511;0.548319;Movistar;CL Ax
+1018;Lleida;Alcarràs;41.555925;0.499739;Movistar;CL CALLE D - POLIGONO POLINASA
+1019;Lleida;Alcarràs;41.627453;0.525686;Orange;ZN POLIGONO 5 PARCELA 9011
+1020;Castelló;Sant joan de moro;40.053611;-0.147222;Orange,Vodafone;VP POLIGONO 7 PARCELA 263, S/N. SANT JOAN DE MORÓ, CASTELLÓN/CASTELLÓ
+1021;Castelló;Sant joan de moro;40.060586;-0.137517;Movistar;PZ Juan Renau, 15. SANT JOAN DE MORÓ, CASTELLÓN/CASTELLÓ
+1022;Castelló;Sant joan de moro;40.039686;-0.157642;Movistar,Orange;CL T ZONA INDUSTRIAL, 3A. SANT JOAN DE MORÓ, CASTELLÓN/CASTELLÓ
+1023;Castelló;Sant joan de moro;40.039592;-0.157456;Vodafone;Junto a la empresa Tecnimol y barranco pantano. SANT JOAN DE MORÓ, CASTELLÓN/CASTELLÓ
+1024;Castelló;Vilafames;40.113758;-0.053975;Orange,Vodafone;CL DIPUTACIO, 22. VILAFAMÉS, CASTELLÓN/CASTELLÓ
+1025;Castelló;Vilafames;40.120956;-0.024094;Orange,Vodafone;VP POLIGONO 9 PARCELA 3, S/N. VILAFAMÉS, CASTELLÓN/CASTELLÓ
+1026;Castelló;Vilafames;40.118181;-0.049975;Orange,Vodafone;CL ALACANT, 7. VILAFAMÉS, CASTELLÓN/CASTELLÓ
+1027;Castelló;Vilafames;40.091406;-0.059556;Movistar;VP POLÍGONO 11 PARCELA 82, S/N. VILAFAMÉS, CASTELLÓN/CASTELLÓ
+1028;Castelló;Vilafames;40.11975;-0.051961;Movistar;CR VILLAFAMES VALL DALBA KM 0.1, S N. VILAFAMÉS, CASTELLÓN/CASTELLÓ
+1029;Castelló;Vilafames;40.119781;-0.016242;Movistar;VP POLÍGONO 9 PARCELA 39, S/N. VILAFAMÉS, CASTELLÓN/CASTELLÓ
+1030;Castelló;Artana;39.892597;-0.257486;Orange,Vodafone;CL CERVANTES, 22. ARTANA, CASTELLÓN/CASTELLÓ
+1031;Castelló;Artana;39.892142;-0.257156;Movistar;CL DEL CRISTO, 28. ARTANA, CASTELLÓN/CASTELLÓ
+1032;Terol;Aguaviva;40.806094;-0.209742;Movistar;VP Polígono 3 Parcela 1141, S/N
+1033;Terol;Montalbán;40.828822;-0.785106;Movistar;VP Políg 28 Parcela 495 MUP_430 SUR DEL RIO, S/N
+1034;Terol;Albentosa;40.101967;-0.7711;Movistar,Orange,Vodafone;CL BARRIO ALTO, S/N
+1035;Terol;Albentosa;40.1224;-0.750797;Movistar;VP Políg 22 Parcela 3, S/N
+1036;Lleida;Maials;41.363167;0.518967;Orange,Vodafone;ZN POLÍGONO 1 PARCELA 118
+1037;Lleida;Maials;41.363336;0.519167;Movistar;ZN Poligono 1 Parcela 118
+1038;Terol;Valderrobres;40.869703;0.162628;Movistar,Orange,Vodafone;VP POLÍGONO 25, PARCELA 3, S/N
+1039;Terol;Valderrobres;40.914786;0.191075;Movistar,Vodafone;VP Polígono 5 Parcela 17., S/N
+1040;Lleida;Aitona;41.467803;0.464056;Orange,Vodafone;ZN POLÍGONO 38 PARCELA 5
+1041;Lleida;Aitona;41.493042;0.455797;Orange,Vodafone;VP POLÍGONO 5 PARCELA 39
+1042;Lleida;Aitona;41.473617;0.460003;Movistar;ZN Poligono 28 Parcela 63
+1043;Tarragona;Tivissa;41.042664;0.732586;Movistar,Orange,Vodafone;CL CASTELL, 2
+1044;Tarragona;Tivissa;41.099778;0.704878;Movistar,Orange,Vodafone;CL Afores, S/N
+1045;Tarragona;Tivissa;41.077919;0.741428;Movistar;VP Polígono 21 Parcela 156PREGONELLES, S/N
+1046;Castelló;Navajas;39.873972;-0.512056;Movistar,Orange,Vodafone;VP POLIGONO 8 PARCELA 223, S/N. NAVAJAS, CASTELLÓN/CASTELLÓ
+1047;Lleida;Borges Blanques (Les);41.521167;0.866389;Orange,Vodafone;PZ RAMON ARQUES, 1
+1048;Lleida;Borges Blanques (Les);41.509269;0.8378;Vodafone;ZN POLÍGONO 5 PARCELA 9024
+1049;Lleida;Borges Blanques (Les);41.518667;0.876175;Orange,Vodafone;ZN Polígono 11 Parcela 64
+1050;Lleida;Borges Blanques (Les);41.517406;0.873081;Movistar;AV Carme, 138
+1051;Lleida;Borges Blanques (Les);41.509669;0.839897;Movistar,Orange;ZN Polígono 5 Parcela 113
+1052;Lleida;Borges Blanques (Les);41.505183;0.846761;Orange;CM LES VERDUNES, 15
+1053;Castelló;Soneja;39.815742;-0.432592;Orange,Vodafone;CL PROYECTO 2, 2B. SONEJA, CASTELLÓN/CASTELLÓ
+1054;Castelló;Soneja;39.815525;-0.429272;Movistar;CL MUSICO JUAN FCO GIL MTNEZ, 11. SONEJA, CASTELLÓN/CASTELLÓ
+1055;Tarragona;Figuera (La);41.211019;0.739142;Orange,Vodafone;VP POLÍGONO 5 PARCELA 215, S/N
+1056;Tarragona;Figuera (La);41.210719;0.739044;Movistar;VP Polígono 5 Parcela 215, S/N
+1057;Lleida;Almatret;41.298486;0.433378;Vodafone;ZN POLIGONO 01 PARCELA 171
+1058;Lleida;Almatret;41.302536;0.432189;Movistar;ZN POLIGONO 1 PARCELA 52
+1059;Tarragona;Torredembarra;41.144633;1.411214;Orange,Vodafone;CL FERROCARRIL, 17
+1060;Tarragona;Torredembarra;41.157722;1.418375;Orange,Vodafone;VP POLIGONO 7 PARCELA 10, -
+1061;Tarragona;Torredembarra;41.158397;1.395569;Orange,Vodafone;VP POLIGONO 1, PARCELA 74, S/N
+1062;Tarragona;Torredembarra;41.144039;1.402975;Movistar,Orange,Vodafone;CL MERCAT, 09
+1063;Tarragona;Torredembarra;41.145153;1.400322;Orange,Vodafone;CL INDIANS, 22
+1064;Tarragona;Torredembarra;41.136961;1.394153;Orange,Vodafone;CL CALLE CIPRES, 32
+1065;Tarragona;Torredembarra;41.143889;1.395722;Orange,Vodafone;CL ONZE SETEMBRE, 8
+1066;Tarragona;Torredembarra;41.155036;1.415961;Movistar;CL PIRINEUS DELS 16 N2-18, S/N
+1067;Tarragona;Torredembarra;41.13945;1.398236;Movistar;VP AV Oliveres, 16
+1068;Tarragona;Torredembarra;41.144511;1.410903;Movistar;CL PESCADORS, 13
+1069;Tarragona;Torredembarra;41.153736;1.3923;Movistar;CL Riera de Gaia, 38
+1070;Tarragona;Torredembarra;41.157908;1.431644;Movistar;VP CR NACIONAL, 340-451
+1071;Tarragona;Torredembarra;41.145644;1.398672;Movistar;CL Alt Sant Pere, 33
+1072;Tarragona;Torredembarra;41.153447;1.400786;Orange,Vodafone;VP POLIGONO 1 PARCELA 37, -
+1073;Castelló;Coves de vinroma;40.310114;0.130561;Orange,Vodafone;CM POLÍGONO 19 PARCELA 349, SN. COVES DE VINROMÀ (LES), CASTELLÓN/CASTELLÓ
+1074;Castelló;Coves de vinroma;40.378194;0.142889;Movistar,Orange,Vodafone;VP POLIGONO 11 PARCELA 13, SN. COVES DE VINROMÀ (LES), CASTELLÓN/CASTELLÓ
+1075;Castelló;Coves de vinroma;40.284372;0.086811;Vodafone;VP POLIGONO 30, PARCELA 115, SN. COVES DE VINROMÀ (LES), CASTELLÓN/CASTELLÓ
+1076;Tarragona;Tivenys;40.902181;0.503442;Orange,Vodafone;VP POLÍGONO 29 PARCELA 122 (ROJAL), S/N
+1077;Tarragona;Tivenys;40.901822;0.506272;Movistar;VP Pol.11 Parc.26 LES PLANES, S/N
+1078;Terol;Mazaleón;41.050378;0.103664;Movistar,Orange,Vodafone;VP PARAJE MONTÍCULO DEL CASTILLO, S/N
+1079;Lleida;Lladorre;42.638231;1.249231;Movistar,Orange,Vodafone;ZN Polígono 4 Parcela 468
+1080;Lleida;Lladorre;42.678983;1.225267;Orange;CR Polígono 3 Parcela 11
+1081;Terol;Muniesa;41.028544;-0.821253;Movistar;VP Polígono 1 Parcela 181, S/N
+1082;Terol;Muniesa;41.14935;-0.756542;Movistar;VP POLÍGONO 31 PARCELA 12, S/N
+1083;Lleida;Sant Ramon;41.723828;1.356322;Vodafone;CL DEL CASTELL, 9
+1084;Lleida;Sant Ramon;41.72905;1.368783;Orange,Vodafone;ZN Polígono 2 Parcela 469
+1085;Lleida;Sant Ramon;41.727667;1.372567;Movistar;ZN Polígono 2 Parcela 485
+1086;Terol;Monroyo;40.787794;-0.036914;Movistar,Orange,Vodafone;VP POLÍGONO 5, PARCELA 93, S/N
+1087;Terol;Cantavieja;40.523639;-0.411886;Movistar;VP DS DISEMINADOS, 801
+1088;Castelló;Ribesalbes;40.014528;-0.271058;Orange,Vodafone;VP POLIGONO 4 PARCELA 60, S/N. RIBESALBES, CASTELLÓN/CASTELLÓ
+1089;Castelló;Ribesalbes;40.014719;-0.271175;Movistar;VP POLÍGONO 4 PARCELA 60, S/N. RIBESALBES, CASTELLÓN/CASTELLÓ
+1090;Castelló;Vilafranca;40.427575;-0.274792;Orange,Vodafone;VP POLÍGONO 26, PARCELA 52, S/N. VILAFRANCA/VILLAFRANCA DEL CID, CASTELLÓN/CASTELLÓ
+1091;Lleida;Castelló De Farfanya;41.817167;0.735306;Movistar;ZN Polígono 2 Parcela 327
+1092;Lleida;Castelló De Farfanya;41.816967;0.734139;Orange,Vodafone;ZN POLÍGONO 2 PARCELA 327
+1093;Tarragona;Espluga De Francolí (L');41.398628;1.107867;Orange,Vodafone;VP Polígono 18 Parcela 154, S/N
+1094;Tarragona;Espluga De Francolí (L');41.404642;1.095789;Orange,Vodafone;VP POLÍGONO 40, PARCELA 9103, S/N
+1095;Tarragona;Espluga De Francolí (L');41.397397;1.090108;Orange,Vodafone;VP POLIGONO 32 PARCELA 54, -
+1096;Tarragona;Espluga De Francolí (L');41.379639;1.093389;Movistar;VP Polígono 27 Parcela 32 LES MASIES, S/N
+1097;Tarragona;Espluga De Francolí (L');41.399403;1.117083;Movistar;VP Polígono 16 Parcela 9CREU DE L'HORTA, S/N
+1098;Tarragona;Espluga De Francolí (L');41.397508;1.103361;Movistar;CL Bellavista, 1
+1099;Tarragona;Flix;41.226017;0.537928;Movistar,Orange,Vodafone;VP POLÍGONO 4 PARCELA 33, SN
+1100;Castelló;Almenara;39.755225;-0.224617;Orange,Vodafone;CL DE LA CREU, 36. ALMENARA, CASTELLÓN/CASTELLÓ
+1101;Castelló;Almenara;39.751728;-0.218986;Orange,Vodafone;CL DE LA ESTACION, S/N. ALMENARA, CASTELLÓN/CASTELLÓ
+1102;Castelló;Almenara;39.742169;-0.184719;Orange,Vodafone;CL BO MAR DEL 7(G), 7. ALMENARA, CASTELLÓN/CASTELLÓ
+1103;Castelló;Almenara;39.744578;-0.175553;Movistar,Orange,Vodafone;CL CALAMONCS, 8. ALMENARA, CASTELLÓN/CASTELLÓ
+1104;Castelló;Almenara;39.754592;-0.222986;Digi;CL CREU, 79-81. ALMENARA, CASTELLÓN/CASTELLÓ
+1105;Castelló;Eslida;39.872194;-0.3247;Orange,Vodafone;PG 10 - PARCELA 684. ESLIDA, CASTELLÓN/CASTELLÓ
+1106;Castelló;Eslida;39.88015;-0.297211;Movistar,Orange,Vodafone;VP POLÍGONO 8, PARCELA 211, S/N. ESLIDA, CASTELLÓN/CASTELLÓ
+1107;Terol;Alcalá De La Selva;40.352083;-0.698111;Movistar,Orange,Vodafone;VP BO MAJADAS-PINAR, 44
+1108;Terol;Alcalá De La Selva;40.372514;-0.719256;Movistar;CL Calle Rocha, S/N
+1109;Terol;Valdelinares;40.381928;-0.637419;Orange,Vodafone;VP POLÍGONO 18 PARCELA 10, S/N
+1110;Terol;Valdelinares;40.391997;-0.604742;Movistar;VP Polígono 6 Parcela 33 , S/N
+1111;Terol;Mosqueruela;40.354319;-0.4656;Movistar;VP POLIGONO 35 PARCELA 24
+1112;Castelló;Cinctorres;40.561803;-0.245031;Orange,Vodafone;VP POLIGONO 11 PARCELA 19, SN. CINCTORRES, CASTELLÓN/CASTELLÓ
+1113;Castelló;Cinctorres;40.572247;-0.220989;Movistar,Orange,Vodafone;VP POLIGONO 14 PARCELA 278, S/N. CINCTORRES, CASTELLÓN/CASTELLÓ
+1114;Tarragona;Borges Del Camp (Les);41.170611;1.021303;Movistar,Orange,Vodafone;AV SRA.MAGDALENA MARTORELL, 88
+1115;Lleida;Coma I La Pedra (La);42.201244;1.569592;Orange,Vodafone;ZN Polígono 5 Parcela 35
+1116;Lleida;Coma I La Pedra (La);42.167814;1.564894;Orange,Vodafone;ZN POLÍGONO 1 PARCELA 5
+1117;Lleida;Coma I La Pedra (La);42.170403;1.564472;Movistar;ZN Refugio Bages, S/N
+1118;Lleida;Coma I La Pedra (La);42.169247;1.564678;Orange;VP POL. 1 PARC. 4
+1119;Terol;Valdealgorfa;40.974286;-0.024381;Movistar,Orange,Vodafone;VP POLÍGONO 5, PARCELA 521, S/N
+1120;Lleida;Miralcamp;41.584575;0.8845;Orange,Vodafone;ZN POLIGONO 8 PARCELA 16, -
+1121;Lleida;Miralcamp;41.596411;0.880256;Orange,Vodafone;ZN Polígono 10 Parcela 34
+1122;Lleida;Miralcamp;41.605278;0.878056;Movistar;PZ ESGLESIA, 2
+1123;Castelló;Altura;39.867769;-0.522078;Movistar,Orange,Vodafone;VP POLIGONO 9 PARCELA 43, SN. ALTURA, CASTELLÓN/CASTELLÓ
+1124;Castelló;Altura;39.853631;-0.523886;Orange,Vodafone;VP PD SANTA BARBARA 569 POLIGONO 11 PARCELA 569, S/N. ALTURA, CASTELLÓN/CASTELLÓ
+1125;Lleida;Isona I Conca Dellà;42.175222;0.946278;Movistar,Vodafone;MT ROC DE NERET
+1126;Lleida;Isona I Conca Dellà;42.120267;1.060128;Movistar;VP Polígono 3 Parcela 110
+1127;Castelló;Morella;40.669822;-0.060878;Orange,Vodafone;PG 7 - PARCELA 28. MORELLA, CASTELLÓN/CASTELLÓ
+1128;Castelló;Morella;40.620508;-0.100394;Orange,Vodafone;CL PADRE RAMÓN QUEROL, 9. MORELLA, CASTELLÓN/CASTELLÓ
+1129;Castelló;Morella;40.601094;-0.096478;Orange,Vodafone;VP POLIGONO 63, PARCELA 59, S/N. MORELLA, CASTELLÓN/CASTELLÓ
+1130;Castelló;Morella;40.570044;-0.070456;Orange,Vodafone;VP POLIGONO 24 PARCELA 18, SN. MORELLA, CASTELLÓN/CASTELLÓ
+1131;Castelló;Morella;40.636397;-0.092586;Movistar;MT ALJUB. MORELLA, CASTELLÓN/CASTELLÓ
+1132;Castelló;Morella;40.537081;0.052364;Movistar;VP POLÍGONO 37 PARCELA 4, S/N. MORELLA, CASTELLÓN/CASTELLÓ
+1133;Castelló;Morella;40.610711;-0.092144;Movistar;VP POLIGONO 15 PARCELA 76, S/N. MORELLA, CASTELLÓN/CASTELLÓ
+1134;Castelló;Morella;40.619722;-0.09975;Movistar;CL Padre Ramon Querol, 9. MORELLA, CASTELLÓN/CASTELLÓ
+1135;Castelló;Morella;40.659447;-0.124639;Orange,Vodafone;CM POLIGONO 79 PARCELA 252, SN. MORELLA, CASTELLÓN/CASTELLÓ
+1136;Tarragona;Camarles;40.77415;0.66875;Movistar,Orange,Vodafone;CL VINT, S/N
+1137;Tarragona;Camarles;40.767983;0.654722;Movistar;AV Glen H Hiner, 77
+1138;Tarragona;Roquetes;40.825025;0.499264;Orange,Vodafone;VP PD VALLFARTA POLÍGONO 35 PARCELA 114, S/N
+1139;Tarragona;Roquetes;40.818775;0.505497;Movistar,Orange,Vodafone;CL ESCORIAL, 2(A)
+1140;Terol;Caminreal;40.836339;-1.317356;Orange,Vodafone;
+1141;Terol;Caminreal;40.838419;-1.321542;Movistar;CL JUAN CARLOS I, 12
+1142;Terol;Mezquita De Jarque;40.713458;-0.8884;Movistar;VP Pol.550 Parc.1 LOMA, S/N
+1143;Terol;Mezquita De Jarque;40.713675;-0.888675;Orange;VP POLÍGONO 550 PARCELA 1, S/N
+1144;Castelló;Traiguera;40.524892;0.285608;Orange,Vodafone;VP POLIGONO 31 PARCELA 308, SN. TRAIGUERA, CASTELLÓN/CASTELLÓ
+1145;Castelló;Traiguera;40.525233;0.293261;Movistar;AV Juan Carlos I, 63. TRAIGUERA, CASTELLÓN/CASTELLÓ
+1146;Castelló;Traiguera;40.524647;0.285456;Movistar;VP POLÍGONO 31 PARCELA 308, S/N. TRAIGUERA, CASTELLÓN/CASTELLÓ
+1147;Lleida;Tàrrega;41.655672;1.152642;Movistar,Orange,Vodafone;ZN Polígono 14 Parcela 129
+1148;Lleida;Tàrrega;41.652403;1.135158;Orange,Vodafone;PS SIMÓ CANET, S.N.
+1149;Lleida;Tàrrega;41.657872;1.182381;Orange,Vodafone;ZN POLÍGONO 17 PARCELA 215
+1150;Lleida;Tàrrega;41.645025;1.175;Orange,Vodafone;PG POLÍGONO 17, PARCELAS 207
+1151;Lleida;Tàrrega;41.650486;1.139569;Movistar,Orange,Vodafone;CL SEGLE XX, 2
+1152;Lleida;Tàrrega;41.722175;1.111881;Orange,Vodafone;ZN POLIGONO 21 PARCELA 196, -
+1153;Lleida;Tàrrega;41.649286;1.134117;Movistar,Orange,Vodafone;CL Industria, 7
+1154;Lleida;Tàrrega;41.642475;1.137867;Orange,Vodafone;AV JOSEP TERRADELLES, 1
+1155;Lleida;Tàrrega;41.647639;1.142847;Movistar,Orange,Vodafone;CL JACINT VERDAGUER, 5
+1156;Lleida;Tàrrega;41.662744;1.139722;Movistar;ZN Polígono 13 Parcela 78
+1157;Lleida;Tàrrega;41.647789;1.118603;Movistar;AV J.TREPAT I GALCERAN, 38
+1158;Lleida;Tàrrega;41.696514;1.117636;Orange;ZN POLÍGONO 20 PARCELA 195
+1159;Lleida;Coll De Nargó;42.170833;1.325217;Vodafone;ZN Polígono 2 Parcela 263
+1160;Lleida;Coll De Nargó;42.154456;1.311714;Movistar;ZN Polígono 5 Parcela 32
+1161;Terol;Bronchales;40.511717;-1.582275;Orange,Vodafone;VP POLÍGONO INDUSTRIAL EL SANTO, 8
+1162;Terol;Bronchales;40.511158;-1.588444;Movistar;VP Políg 4 Parcela 252, S/N
+1163;Terol;Bronchales;40.511883;-1.582917;Orange;Polígono Industrial,
+1164;Terol;Orihuela Del Tremedal;40.543994;-1.650578;Orange,Vodafone;VP POLÍGONO 15 PARCELA 212, S/N
+1165;Terol;Orihuela Del Tremedal;40.528867;-1.650825;Movistar;VP Pol 15 Par 204M.U.P. 28 PINAR DE LAS FUENTES, S/N
+1166;Tarragona;Santa Bàrbara;40.706114;0.497394;Orange,Vodafone;VP POLÍGONO 11 PARCELA 91, MOLI FOGUET, S/N
+1167;Tarragona;Santa Bàrbara;40.706114;0.496983;Movistar;VP Polígono 11 Parcela 91, S/N
+1168;Castelló;Rossell;40.6142;0.221769;Orange,Vodafone;CM NUMERO 3, Polígono 18, 8B. ROSSELL, CASTELLÓN/CASTELLÓ
+1169;Castelló;Rossell;40.61795;0.222378;Movistar;CL DR. JUAN SAIZ, 32. ROSSELL, CASTELLÓN/CASTELLÓ
+1170;Terol;Valdeltormo;40.983339;0.082128;Orange,Vodafone;VP POLÍGONO 3, PARCELA 152, S/N
+1171;Terol;Valdeltormo;40.983906;0.083111;Movistar;VP Pol.3 Parc.158 CREBETA, S/N
+1172;Terol;Manzanera;40.045386;-0.866575;Movistar;REPETIDOR DE TV PARA EL BALNEARIO,
+1173;Terol;Manzanera;40.043589;-0.832589;Orange;VP Polígono 57 Parcela 57, S/N
+1174;Terol;Puebla De Valverde (La);40.218078;-0.942797;Movistar;VP Polígono 115 Parcela 76, S/N
+1175;Lleida;Tremp;42.164333;0.896472;Digi,Orange,Vodafone;CL Sant Jordi, 20
+1176;Lleida;Tremp;42.201333;0.873283;Vodafone;ZN Polígono 20 Parcela 187
+1177;Lleida;Tremp;42.223167;0.721083;Movistar;ZN Polígono 31 Parcela 19
+1178;Lleida;Tremp;42.125472;0.709389;Movistar;ZN Polígono 27 Parcela 159
+1179;Lleida;Tremp;42.167836;0.890389;Movistar;CL Canadenca, S/N
+1180;Lleida;Tremp;42.125911;0.709128;Orange,Vodafone;ZN Poligono 27 Parcela 159, -
+1181;Terol;Santa Eulalia;40.567039;-1.309742;Orange,Vodafone;VP POLÍGONO 501, PARCELA 7, S/N
+1182;Terol;Santa Eulalia;40.567592;-1.327256;Movistar;VP Políg 519 Parcela 3512 , S/N
+1183;Tarragona;Alcover;41.258169;1.176656;Movistar,Orange,Vodafone;VP POLIGONO 11 PARCELA 146, -
+1184;Tarragona;Alcover;41.274461;1.187014;Movistar,Orange,Vodafone;VP POLÍGONO 7, PARCELA 171, S/N
+1185;Tarragona;Banyeres Del Penedès;41.278456;1.556067;Digi,Orange,Vodafone;VP Poligono 10 parcela 35, NA
+1186;Tarragona;Banyeres Del Penedès;41.287569;1.582519;Orange,Vodafone;VP POLIGONO 2 PARCELA 27, SN
+1187;Tarragona;Banyeres Del Penedès;41.264039;1.539025;Orange;VP PISTA DE PROVES IDIADA, S/N
+1188;Castelló;Useras;40.159989;-0.168347;Vodafone;PG 9 - PARCELA 369. USERAS/USERES (LES), CASTELLÓN/CASTELLÓ
+1189;Castelló;Useras;40.163369;-0.109642;Orange,Vodafone;PG 4. PARCELA 22.. USERAS/USERES (LES), CASTELLÓN/CASTELLÓ
+1190;Tarragona;Arnes;40.904336;0.259811;Movistar,Orange,Vodafone;VP POLIGONO 1 PARCELA 104, S/N
+1191;Tarragona;Fatarella (La);41.1865;0.496925;Movistar,Orange,Vodafone;VP Polígono 19 Parcela 137, S/N
+1192;Tarragona;Fatarella (La);41.169086;0.473717;Movistar,Orange,Vodafone;VP POLÍGONO 21 PARCELA 22, S/N
+1193;Terol;Mirambel;40.593492;-0.315025;Movistar;VP POLÍGONO 7 PARCELA 42, s/n
+1194;Lleida;Vielha E Mijaran;42.704889;0.795556;Orange,Vodafone;CL LUIS CALBETO, 14
+1195;Lleida;Vielha E Mijaran;42.699647;0.795036;Digi;CL NAUT, 10
+1196;Lleida;Vielha E Mijaran;42.626389;0.763;Movistar;CR Polígono 1 Parcela 9090 CARRETERA N 230
+1197;Lleida;Vielha E Mijaran;42.674647;0.785139;Movistar,Orange,Vodafone;ZN POLIGONO 1 PARCELA 377
+1198;Lleida;Vielha E Mijaran;42.732617;0.785036;Movistar;ZN Polígono 8 Parcela 350
+1199;Lleida;Vielha E Mijaran;42.6968;0.795589;Movistar;MT Polígono 2 Parcela 486
+1200;Lleida;Vielha E Mijaran;42.695033;0.824561;Movistar;ZN Polígono 4 Parcela 291
+1201;Lleida;Alfarràs;41.833269;0.568039;Orange,Vodafone;ZN Polígono 5 Parcela 172
+1202;Castelló;Sot de ferrer;39.783494;-0.393472;Orange,Vodafone;VP POLÍGONO 18 PARCELA 27, S/N. SOT DE FERRER, CASTELLÓN/CASTELLÓ
+1203;Castelló;Sot de ferrer;39.800611;-0.409833;Orange,Vodafone;VP POLIGONO 13 PARCELA 13, SN. SOT DE FERRER, CASTELLÓN/CASTELLÓ
+1204;Castelló;Sot de ferrer;39.802272;-0.409186;Movistar;VP POLÍGONO 14 PARCELA 9, S/N. SOT DE FERRER, CASTELLÓN/CASTELLÓ
+1205;Tarragona;Bisbal Del Penedès (La);41.295506;1.474047;Orange,Vodafone;VP Polígono 7 Parcela 78, S/N
+1206;Tarragona;Bisbal Del Penedès (La);41.285833;1.485636;Movistar,Orange,Vodafone;VP POLIGONO 6, PARCELA 181, N/A
+1207;Tarragona;Bisbal Del Penedès (La);41.264919;1.500183;Orange;VP PD PISTA PROVES IDIADA, S/N
+1208;Terol;Villel;40.235967;-1.182592;Movistar;VP Polígono 18 Parcela 1 , S/N
+1209;Terol;Villel;40.236089;-1.179358;Vodafone;VP POLIGONO 18 PARCELA 1, S/N
+1210;Terol;Monreal Del Campo;40.78545;-1.345608;Orange,Vodafone;VP POLIGONO 539 PARCELA 139, S/N
+1211;Terol;Monreal Del Campo;40.785358;-1.345397;Digi;VP Polígono 539 Parcela 96., S/N
+1212;Terol;Villarquemado;40.519458;-1.257706;Orange,Vodafone;VP POLIGONO 9 PARCELA 131, S/N
+1213;Terol;Villarquemado;40.518172;-1.263036;Movistar;CL SAN ROQUE, 7
+1214;Lleida;Torrefarrera;41.667747;0.605983;Orange,Vodafone;CL LEVANTE, s/n
+1215;Lleida;Torrefarrera;41.665056;0.605361;Movistar;CL DE LA VARIANT
+1216;Lleida;Torrefarrera;41.692267;0.530425;Movistar;ZN POLIGONO 12 PARCELA 15
+1217;Lleida;Torrefarrera;41.673222;0.606833;Movistar;CL Major, 35
+1218;Terol;Calaceite;41.016703;0.186269;Movistar,Orange,Vodafone;CL ALTA, 29
+1219;Tarragona;Riudecols;41.163625;0.975839;Movistar,Orange,Vodafone;VP POLÍGONO 12 PARCELA 45, S/N
+1220;Lleida;Castelldans;41.498553;0.761917;Movistar,Orange,Vodafone;ZN Polígono 14 Parcela 255
+1221;Lleida;Castelldans;41.5047;0.767517;Movistar;ZN Polígono 1 Parcela 320
+1222;Castelló;Sant jordi;40.507933;0.325297;Orange,Vodafone;VP POLIGONO 13, PARCELA 167, S/N. SANT JORDI/SAN JORGE, CASTELLÓN/CASTELLÓ
+1223;Castelló;Sant jordi;40.554731;0.374633;Movistar,Orange;CL MADRID URB. PANORAMICA, S/N. SANT JORDI/SAN JORGE, CASTELLÓN/CASTELLÓ
+1224;Castelló;Sant jordi;40.501;0.324864;Movistar;VP POLIGONO 11 PARCELA 86, S/N. SANT JORDI/SAN JORGE, CASTELLÓN/CASTELLÓ
+1225;Castelló;Sant jordi;40.555083;0.370989;Orange,Vodafone;VP POLIGONO 19, PARCELA 32, S/N. SANT JORDI/SAN JORGE, CASTELLÓN/CASTELLÓ
+1226;Castelló;Chilches;39.775706;-0.19085;Orange,Vodafone;VP POLIGONO 2 PARCELA 126, SN. CHILCHES/XILXES, CASTELLÓN/CASTELLÓ
+1227;Castelló;Chilches;39.767389;-0.156844;Digi,Orange,Vodafone;CL MENDEZ NUÑEZ, 20. CHILCHES/XILXES, CASTELLÓN/CASTELLÓ
+1228;Castelló;Chilches;39.796681;-0.181008;Movistar,Orange,Vodafone;CL POLIGONO 1, 56. CHILCHES/XILXES, CASTELLÓN/CASTELLÓ
+1229;Castelló;Chilches;39.781467;-0.189225;Orange,Vodafone;CL OBISPO BIENVENIDO, 8A. CHILCHES/XILXES, CASTELLÓN/CASTELLÓ
+1230;Castelló;Chilches;39.782869;-0.188458;Digi;CL ARQUITECTO ROMANI, 25. CHILCHES/XILXES, CASTELLÓN/CASTELLÓ
+1231;Castelló;Chilches;39.789861;-0.174094;Movistar;CL EL PINET, 1. CHILCHES/XILXES, CASTELLÓN/CASTELLÓ
+1232;Terol;Parras De Castellote (Las);40.777728;-0.243261;Orange,Vodafone;VP POLIGONO 2 PARCELA 600, SN
+1233;Terol;Castellote;40.800067;-0.317817;Movistar;CL LOSADO, 39(A)
+1234;Terol;Castellote;40.816922;-0.270642;Movistar;VP Polígono 15 Parcela 120 , S/N
+1235;Terol;Parras De Castellote (Las);40.777822;-0.243014;Movistar;VP Polígono 2 Parcela 198 , S/N
+1236;Terol;Castellote;40.742061;-0.402567;Movistar;VP Polígono 311 Parcela 96 , S/N
+1237;Terol;Cedrillas;40.430644;-0.849542;Orange,Vodafone;VP POLÍGONO 523, PARCELA 9506, S/N
+1238;Terol;Cedrillas;40.436761;-0.854844;Movistar;VP
+1239;Terol;Sarrión;40.144306;-0.803922;Orange,Vodafone;VP POLÍGONO REAL SAN ROQUE, S/N
+1240;Terol;Sarrión;40.144058;-0.804172;Movistar;VP PL REAL-S ROQUE, 20
+1241;Terol;Sarrión;40.146117;-0.765683;Movistar;VP PL ZANDARA ESCALERUELA Pol.31 Parc.199 ZANDARA, S/N
+1242;Terol;Foz-Calanda;40.923058;-0.263706;Movistar;VP Políg 8 Parcela 188 , S/N
+1243;Terol;Foz-Calanda;40.924622;-0.275828;Vodafone;VP PARAJE EL SASO POLIGONO 3 PARCELA 382
+1244;Lleida;Alcoletge;41.638067;0.685569;Movistar,Orange,Vodafone;ZN Polígono 10 Parcela 80
+1245;Lleida;Alcoletge;41.654761;0.690353;Orange,Vodafone;CL LA PREMSA, 2
+1246;Lleida;Alcoletge;41.644222;0.692178;Movistar,Orange,Vodafone;ZN Mirador del Segria
+1247;Lleida;Alcoletge;41.654375;0.691008;Movistar;CR Balaguer, 6
+1248;Tarragona;Pallaresos (Els);41.169578;1.275397;Movistar,Orange,Vodafone;CL JAUME D URGELL, 2
+1249;Tarragona;Pallaresos (Els);41.176356;1.270739;Movistar;CL Santes Creus, 0004
+1250;Lleida;Llavorsí;42.495397;1.20945;Orange,Vodafone;VP POL 3 PAR 19
+1251;Lleida;Llavorsí;42.497;1.208583;Movistar;CR VALL D'ARAN , 45
+1252;Tarragona;Selva Del Camp (La);41.215094;1.146672;Orange,Vodafone;AV Progres, NA
+1253;Tarragona;Selva Del Camp (La);41.206917;1.145567;Movistar;VP Poligono 31 Parcela 24, Cami de Tarragona., S/N
+1254;Tarragona;Selva Del Camp (La);41.186764;1.1597;Movistar;VP Serra, 52
+1255;Tarragona;Selva Del Camp (La);41.223036;1.149056;Movistar;AV De L'Alumini, S/N
+1256;Lleida;Albesa;41.7541;0.660403;Orange,Vodafone;ZN Polígono 3 Parcela 263
+1257;Lleida;Albesa;41.753758;0.66065;Movistar;VP Polígono 3 Parcela 270
+1258;Lleida;Bellvís;41.671953;0.812836;Movistar,Orange,Vodafone;ZN POLIGONO 5 PARCELA 1
+1259;Tarragona;Vilaverd;41.335533;1.178522;Movistar,Orange,Vodafone;VP Polígono 2 Parcela 182, NA
+1260;Lleida;Granadella (La);41.362417;0.6735;Movistar,Orange,Vodafone;ZN POLIGONO 11 PARCELA 3
+1261;Castelló;Tales;39.946839;-0.308303;Movistar,Orange,Vodafone;CL PILAR, 501. TALES, CASTELLÓN/CASTELLÓ
+1262;Castelló;Ain;40.128936;-0.429014;Movistar;VP POLÍGONO 9 PARCELA 260, S/N. ZUCAINA, CASTELLÓN/CASTELLÓ
+1263;Castelló;Ain;39.907203;-0.340358;Orange,Vodafone;VP POLÍGONO 2 PARCELA 852, S/N. AÍN, CASTELLÓN/CASTELLÓ
+1264;Castelló;Vallat;40.031356;-0.336739;Movistar,Orange,Vodafone;VP POLIGONO3_PARCELA31, S/N. VALLAT, CASTELLÓN/CASTELLÓ
+1265;Tarragona;Guiamets (Els);41.114764;0.744472;Movistar,Orange,Vodafone;VP POLÍGONO 4 PARCELA 43, S/N
+1266;Tarragona;Vespella De Gaià;41.206731;1.359294;Movistar,Orange,Vodafone;VP POLÍGONO 1 PARCELA 78, SN
+1267;Tarragona;Vespella De Gaià;41.179247;1.350453;Movistar;VP Polígono 11 Parcela 62, ELS MASETS., S/N
+1268;Tarragona;Vinebre;41.181328;0.594761;Orange,Vodafone;VP POLIGONO 11 PARCELA 76, NA
+1269;Terol;Villar Del Cobo;40.390406;-1.659497;Movistar;LOS CHORRILLOS
+1270;Terol;Villar Del Cobo;40.390464;-1.659083;Vodafone;VP
+1271;Lleida;Sort;42.404378;1.127353;Orange,Vodafone;ZN POLIGONO 2 PARCELA 9512
+1272;Lleida;Sort;42.450467;1.072789;Movistar;CR SEURI, 13
+1273;Lleida;Sort;42.413989;1.132222;Movistar;CL CL DR C.POL I ALEU, 30
+1274;Castelló;Sierra engarceran;40.268014;-0.018892;Movistar,Orange,Vodafone;VP PD COLLET, 42. SIERRA ENGARCERÁN, CASTELLÓN/CASTELLÓ
+1275;Castelló;Sierra engarceran;40.228378;-0.07;Orange,Vodafone;PG 16 - PARCELA 9003. SIERRA ENGARCERÁN, CASTELLÓN/CASTELLÓ
+1276;Castelló;Sierra engarceran;40.289931;-0.036625;Orange,Vodafone;PG 4 - PARCELA 9006. SIERRA ENGARCERÁN, CASTELLÓN/CASTELLÓ
+1277;Tarragona;Pobla De Montornès (La);41.180569;1.413531;Movistar,Orange,Vodafone;CL CLOSA NOVA, 58
+1278;Tarragona;Pobla De Montornès (La);41.196475;1.400267;Movistar,Orange,Vodafone;CL ESPINOT DE L', S/N
+1279;Tarragona;Pobla De Montornès (La);41.177461;1.385081;Movistar;VP Polígono 11 Parcela 9008, S/N
+1280;Tarragona;Bellvei;41.245633;1.566394;Orange,Vodafone;VP POLÍGONO 1 PARCELA 9008, S/N
+1281;Tarragona;Bellvei;41.234139;1.561361;Movistar;AV BELLVEI, 38
+1282;Tarragona;Arboç (L');41.267456;1.592403;Movistar,Orange,Vodafone;VP Nacional Tres-Cents Quaranta, S/N
+1283;Tarragona;Arboç (L');41.291408;1.621089;Movistar,Orange,Vodafone;VP Polígono 1 Parcela 9002, SANT VICENT, S/N
+1284;Tarragona;Arboç (L');41.267653;1.603181;Orange,Vodafone;CL ÁNGEL GUIMERA, 1
+1285;Tarragona;Arboç (L');41.264925;1.603411;Movistar;CL MIQUEL PARE FERRAN 1 , 43720, S/N
+1286;Terol;Estercuel;40.845;-0.622222;Vodafone;VP PEÑA SANTA ANA, VP
+1287;Terol;Estercuel;40.845058;-0.622464;Movistar;CL Polígono 7 Parcela 1542, S/N
+1288;Terol;Híjar;41.181075;-0.454883;Orange,Vodafone;CM POLIGONO 27 PARCELA 197, SN
+1289;Terol;Puebla De Híjar (La);41.213081;-0.442242;Orange,Vodafone;VP POLÍGONO 15, PARCELA 95, S/N
+1290;Terol;Híjar;41.181072;-0.454417;Movistar;VP Polígono 27 Parcela 198 , S/N
+1291;Terol;Puebla De Híjar (La);41.211269;-0.450036;Movistar,Vodafone;VP POLIGONO 7 - PARCELA 5. CORRICO VILLAR
+1292;Terol;Mas De Las Matas;40.835603;-0.248286;Movistar;CL ERAS ALTAS, 46
+1293;Terol;Mas De Las Matas;40.835744;-0.249942;Orange,Vodafone;CR Polígono 17 Parcela 49, S/N
+1294;Terol;Mora De Rubielos;40.255853;-0.764197;Movistar,Orange,Vodafone;
+1295;Tarragona;Secuita (La);41.190233;1.279844;Movistar,Vodafone;VP Polígono 15 Parcela 9009EL MAS DE L'HEREVET, S/N
+1296;Tarragona;Secuita (La);41.218119;1.249369;Movistar;VP Polígono 1 Parcela 27, S/N
+1297;Castelló;Llosa;39.765642;-0.208353;Movistar,Orange,Vodafone;VP POLIGONO 4 PARCELA 179, SN. LLOSA (LA), CASTELLÓN/CASTELLÓ
+1298;Terol;Calamocha;40.918239;-1.294681;Orange,Vodafone;CL DESVÍO, 50
+1299;Terol;Calamocha;40.957556;-1.276722;Movistar,Orange,Vodafone;VP POLÍGONO 401 PARCELA 1033, SN
+1300;Terol;Calamocha;40.919144;-1.273722;Orange,Vodafone;VP POLÍGONO 8, PARCELA 425, S/N
+1301;Terol;Calamocha;40.935306;-1.182117;Movistar,Orange,Vodafone;CM POLIGONO 303, PARCELA 18, SN
+1302;Terol;Calamocha;41.006778;-1.255214;Movistar,Orange,Vodafone;VP POLIGONO 217 PARCELA 48, S/N
+1303;Terol;Calamocha;40.918406;-1.296311;Digi;CL Melchor de Luzon, 8
+1304;Terol;Calamocha;40.919372;-1.273856;Movistar;VP UR Canadilla Ind. Poligono 8 - Parcela 425, S/N
+1305;Terol;Utrillas;40.816061;-0.846044;Orange,Vodafone;VP POLÍGONO 1, PARCELA 237, S/N
+1306;Terol;Utrillas;40.813228;-0.846183;Movistar;CL Escucha(Natividad), 4
+1307;Terol;Utrillas;40.803625;-0.848317;Movistar;VP Polígono 4 Parcela 131-CABEZO DE LA SERNA, S/N
+1308;Lleida;Vilanova De La Barca;41.703286;0.742525;Orange,Vodafone;ZN Polígono 5 Parcela 9
+1309;Lleida;Vilanova De La Barca;41.702778;0.742878;Movistar;ZN Polígono 5 Parcela 12
+1310;Tarragona;Prades;41.313914;0.982064;Movistar;VP Polígono 12 Parcela 15, S/N
+1311;Tarragona;Prades;41.310478;0.996692;Orange,Vodafone;VP POLIGONO 4 PARCELA 358, -
+1312;Tarragona;Freginals;40.674292;0.522958;Orange,Vodafone;VP POLIGONO 8 PARCELA 174, -
+1313;Tarragona;Freginals;40.678275;0.519789;Movistar;VP Polígono 8 Parcela 43 SERRES, S/N
+1314;Tarragona;Riudoms;41.143625;1.044986;Orange,Vodafone;AV PRIMER DOCTUBRE DEL 47, NA
+1315;Tarragona;Riudoms;41.10525;1.086425;Orange;CL POLIGONO 12 PARCELA 24, -
+1316;Tarragona;Riudoms;41.139725;1.052089;Orange,Vodafone;CL MOLINS NOUS DELS, 4
+1317;Tarragona;Riudoms;41.139133;1.050772;Digi;CL S JAUME DE, 2
+1318;Tarragona;Riudoms;41.136683;1.064272;Movistar;CL Tarragona, 00021
+1319;Castelló;Vilavella;39.858394;-0.183531;Orange,Vodafone;PZ L'ESTRELLA, 1. VILAVELLA (LA), CASTELLÓN/CASTELLÓ
+1320;Castelló;Vilavella;39.860803;-0.182353;Movistar;CL Garrofera, 10. VILAVELLA (LA), CASTELLÓN/CASTELLÓ
+1321;Tarragona;Deltebre;40.731572;0.694947;Orange,Vodafone;VP Polígono 22 Parcela 73, S/N
+1322;Tarragona;Deltebre;40.720419;0.836244;Orange,Vodafone;VP POLIGONO 35 PARCELA 61, SN
+1323;Tarragona;Deltebre;40.726483;0.718994;Digi,Orange,Vodafone;VP PL UNIDAD DE ACTUACION 2 IND FINCA 1.2, S.N.
+1324;Tarragona;Deltebre;40.722194;0.73965;Orange,Vodafone;CL Canal, 4
+1325;Tarragona;Deltebre;40.726436;0.83285;Movistar;CL Marinera, 39
+1326;Tarragona;Deltebre;40.716539;0.742336;Digi;AV Goles de l'Ebre, 286
+1327;Tarragona;Deltebre;40.719917;0.730028;Movistar;AV Esportiva, 130
+1328;Tarragona;Deltebre;40.725944;0.841011;Movistar;CL FOTJA, 1
+1329;Tarragona;Sénia (La);40.630158;0.291747;Orange,Vodafone;VP POLIGONO 54 PARCELA 2, SN
+1330;Tarragona;Sénia (La);40.635328;0.281536;Digi;PZ Catalunya, 13
+1331;Tarragona;Sénia (La);40.642831;0.288722;Digi;VP POL.73 PARC.9003 LIGALLO DEL COLL DE BOBER, S/N
+1332;Tarragona;Senia (La);40.634603;0.3138;Movistar;CR DE SANTA BÀRBARA KM 22
+1333;Tarragona;Santa Oliva;41.231244;1.542358;Orange,Vodafone;CR VENDRELL, 46
+1334;Tarragona;Santa Oliva;41.265278;1.525203;Orange,Vodafone;VP PD PISTA DE PROVES IDIADA, S/N
+1335;Tarragona;Santa Oliva;41.270514;1.517481;Movistar,Orange,Vodafone;CL DEL MONTMELL, 4
+1336;Tarragona;Santa Oliva;41.249708;1.550964;Orange,Vodafone;VP POLIGONO 8 PARCELA 41, -
+1337;Tarragona;Santa Oliva;41.264236;1.523067;Orange;VP PISTA DE PROVES IDIADA, S/N
+1338;Tarragona;Santa Oliva;41.2678;1.523503;Orange;VP PISTA DE PROVES IDIADA, S/N
+1339;Lleida;Soses;41.539753;0.483236;Movistar,Orange,Vodafone;ZN POLIGONO 7 11 INTEGRA 0015908/31 Y 69
+1340;Castelló;Viver;39.926272;-0.592567;Orange,Vodafone;CL POLIGONO 14 PARCELA 31, S/N. VIVER, CASTELLÓN/CASTELLÓ
+1341;Castelló;Viver;39.926778;-0.593389;Digi;VP POLÍGONO 14 PARCELA 31, S/N. VIVER, CASTELLÓN/CASTELLÓ
+1342;Castelló;Viver;40.059478;-0.651003;Movistar,Vodafone;VP POLIGONO 09, PARCELA 001, S/N. VILLANUEVA DE VIVER, CASTELLÓN/CASTELLÓ
+1343;Castelló;Viver;40.059636;-0.651022;Orange;VP POLIGONO 9 PARCELA 1, S/N. VILLANUEVA DE VIVER, CASTELLÓN/CASTELLÓ
+1344;Lleida;Espluga Calba (L');41.494058;1.009069;Movistar;ZN Polígono 4 Parcela 3
+1345;Lleida;Espluga Calba (L');41.501414;1.003375;Orange,Vodafone;ZN POLIGONO 1 PARCELA 264
+1346;Lleida;Ponts;41.916172;1.188844;Orange,Vodafone;ZN POLÍGONO 2 PARCELA 67
+1347;Lleida;Ponts;41.913389;1.183153;Movistar;CL Sant Julia, 15
+1348;Tarragona;Ascó;41.186008;0.567706;Orange,Vodafone;CL JOAN XIII, 26
+1349;Tarragona;Ascó;41.17915;0.567756;Movistar;VP Poligono 24 - Parcela 56, Roija., S/N
+1350;Tarragona;Ascó;41.201358;0.564722;Orange;VP CENTRAL NUCLEAR, 2
+1351;Castelló;Sant mateu;40.465164;0.186964;Movistar;CR BENICARLÓ - SANT MATEU, KM. 26.4. SANT MATEU, CASTELLÓN/CASTELLÓ
+1352;Castelló;Sant mateu;40.464944;0.187056;Orange,Vodafone;CR CV-10 KM 82. SANT MATEU, CASTELLÓN/CASTELLÓ
+1353;Tarragona;Pobla De Mafumet (La);41.1868;1.213056;Movistar,Orange,Vodafone;CL HORTES ESTACIO, 109
+1354;Tarragona;Pobla De Mafumet (La);41.172922;1.223494;Movistar,Vodafone;CR Pobla Mafumet, S/N
+1355;Tarragona;Pobla De Mafumet (La);41.177719;1.225283;Movistar;CL Afores, S/N
+1356;Tarragona;Riba-Roja D'Ebre;41.248667;0.484208;Vodafone;VP BANCAL. POLÍGONO 2, PARCELA 28, S/N
+1357;Tarragona;Riba (La);41.316028;1.175558;Movistar,Orange,Vodafone;CL FARENA, 11
+1358;Tarragona;Riba-Roja D'Ebre;41.248683;0.484606;Movistar,Orange;VP POL?GONO 2, PARCELA 28
+1359;Lleida;Cervià De Les Garrigues;41.431119;0.854067;Orange,Vodafone;MT POLÍGONO 6 PARCELA 128
+1360;Lleida;Cervià De Les Garrigues;41.431169;0.854328;Movistar;ZN Polígono 6 Parcela 128
+1361;Castelló;Borriol;40.023489;-0.091483;Movistar,Orange,Vodafone;VP CR COMARCAL, 238 4. BORRIOL, CASTELLÓN/CASTELLÓ
+1362;Castelló;Borriol;40.041469;-0.073611;Movistar,Orange,Vodafone;CL DEL HOSPITAL, 25. BORRIOL, CASTELLÓN/CASTELLÓ
+1363;Castelló;Borriol;40.062078;-0.040808;Movistar;VP POLÍGONO 2 PARCELA 284, S/N. BORRIOL, CASTELLÓN/CASTELLÓ
+1364;Castelló;Borriol;40.026567;-0.053325;Movistar;VP URBANIZACIÓN COMA FASE 2, 11. BORRIOL, CASTELLÓN/CASTELLÓ
+1365;Castelló;Borriol;40.041267;-0.070844;Digi;CL REY DON JAIME, 9. BORRIOL, CASTELLÓN/CASTELLÓ
+1366;Castelló;Borriol;40.064294;-0.040031;Orange,Vodafone;PG 2 - PARCELA 299. BORRIOL, CASTELLÓN/CASTELLÓ
+1367;Lleida;Pont De Suert (El);42.410158;0.741572;Movistar,Orange,Vodafone;CL NOGUERA DE TOR, 3
+1368;Lleida;Pont De Suert (El);42.392289;0.789128;Movistar;VP Polígono 10 Parcela , S/N
+1369;Lleida;Pont De Suert (El);42.348231;0.825997;Movistar;CM POLÍGONO 14 PARCELA 189
+1370;Lleida;Pont De Suert (El);42.375169;0.773403;Vodafone;MT Pico la Faiada,
+1371;Tarragona;Sarral;41.448628;1.24465;Movistar,Orange,Vodafone;VP POLÍGONO 5 PARCELA 139, SOLA, S/N
+1372;Lleida;Seròs;41.462594;0.4034;Movistar,Orange,Vodafone;ZN Polígono 6 Parcela 218
+1373;Tarragona;Vinyols I Els Arcs;41.113933;1.034775;Movistar,Orange,Vodafone;VP CAMPS ELS, S/N
+1374;Tarragona;Vinyols I Els Arcs;41.068444;1.063528;Orange,Vodafone;CL Cristòfor Colom, 3
+1375;Tarragona;Vinyols I Els Arcs;41.068389;1.063111;Movistar;CL Cristofor Colom, 3
+1376;Lleida;Menàrguens;41.723236;0.748483;Orange,Vodafone;ZN CAP HORTA, 625
+1377;Castelló;Atzeneta del maestrat;40.216417;-0.170539;Orange,Vodafone;PZ MAJOR, 2. ATZENETA DEL MAESTRAT, CASTELLÓN/CASTELLÓ
+1378;Tarragona;Blancafort;41.434119;1.163275;Orange,Vodafone;VP Polígono 4 Parcela 7, NA
+1379;Tarragona;Blancafort;41.436911;1.162542;Movistar;VP FORTUNY, S/N
+1380;Castelló;Pobla tornesa;40.108803;-0.007897;Orange,Vodafone;CM DEL MAS ALT, S/N. POBLA TORNESA (LA), CASTELLÓN/CASTELLÓ
+1381;Castelló;Pobla tornesa;40.108714;0.013781;Movistar;CL POLIGONO 4 PARCELA 255, S/N. POBLA TORNESA (LA), CASTELLÓN/CASTELLÓ
+1382;Castelló;Pobla tornesa;40.108408;-0.010258;Movistar;CL LG.POLIGONO INDUSTRIAL 76, S/N. POBLA TORNESA (LA), CASTELLÓN/CASTELLÓ
+1383;Terol;Puebla De Híjar (La);41.213081;-0.442242;Orange,Vodafone;VP POLÍGONO 15, PARCELA 95, S/N
+1384;Lleida;Algerri;41.817389;0.634144;Orange,Vodafone;ZN POLÍGONO 3 PARCELA 227
+1385;Tarragona;Botarell;41.136464;0.989039;Movistar,Orange,Vodafone;PZ CASTELL, 6
+1386;Tarragona;Bot;41.0126;0.380858;Movistar,Orange,Vodafone;VP POLIGONO 17 PARCELA 186, -
+1387;Tarragona;Montbrió Del Camp;41.120492;1.007289;Orange,Vodafone;CL CAMBRILS, 11
+1388;Tarragona;Montbrió Del Camp;41.118539;1.004589;Movistar;CL Nou, 38
+1389;Tarragona;Albinyana;41.244544;1.483586;Movistar,Orange,Vodafone;VP POLÍGONO 9, PARCELA 3, S/N
+1390;Tarragona;Vallclara;41.379944;0.988075;Orange,Vodafone;VP POLIGONO 2 PARCELA 75, NA
+1391;Tarragona;Mont-Ral;41.287361;1.097183;Movistar,Orange,Vodafone;VP POLÍGONO 14 PARCELA 3, S/N
+1392;Castelló;Azuebar;39.832397;-0.362678;Orange,Vodafone;VP POLIGONO 3 PARCELA 816, S/N. AZUÉBAR, CASTELLÓN/CASTELLÓ
+1393;Castelló;Culla;40.334861;-0.16305;Orange,Vodafone;VP POLÍGONO 35 PARCELA 5, S/N. CULLA, CASTELLÓN/CASTELLÓ
+1394;Castelló;Culla;40.335147;-0.162833;Movistar;VP POLÍGONO 35 PARCELA 87, S/N. CULLA, CASTELLÓN/CASTELLÓ
+1395;Castelló;Ludiente;40.090975;-0.372736;Orange,Vodafone;VP POLIGONO 11 PARCELA 347, S/N. LUDIENTE, CASTELLÓN/CASTELLÓ
+1396;Tarragona;Benifallet;40.974556;0.519453;Orange,Vodafone;VP Polígono 29 Parcela 7, S/N
+1397;Tarragona;Benifallet;40.977589;0.516694;Movistar;VP Políg 27 Parcela 146 PLA DE LA BARCA, S/N
+1398;Terol;Alfambra;40.537981;-1.032539;Movistar,Orange,Vodafone;VP AR SERNA Pol.15 Parc.345 SERNA, S/N
+1399;Terol;Perales Del Alfambra;40.6363;-1.000839;Orange,Vodafone;CL POLIGONO 15 PARCELA 95, -
+1400;Terol;Perales Del Alfambra;40.636375;-1.001253;Movistar;VP CR ALIAGA, 3
+1401;Terol;Aguilar Del Alfambra;40.584506;-0.792194;Movistar;VP Pol.13 Parc.60 , S/N
+1402;Terol;Perales Del Alfambra;40.612431;-0.979439;Movistar;VP Pol.113 Parc.82 , S/N
+1403;Terol;Aliaga;40.675728;-0.686139;Vodafone;VP POLÍGONO 9 PARCELA 113, S/N
+1404;Terol;Alpeñés;40.800533;-1.0607;Vodafone;VP POLIGONO 1, PARCELA 100, S/N
+1405;Terol;Formiche Alto;40.318731;-0.890792;Vodafone;VP POLÍGONO 12, PARCELA 25, S/N
+1406;Terol;Formiche Alto;40.289644;-0.878275;Movistar;VP Polígono 119 Parcela 71 , S/N
+1407;Terol;Formiche Alto;40.318622;-0.890297;Movistar;VP Polígono 12 Parcela 25 , S/N
+1408;Terol;Linares De Mora;40.324542;-0.54965;Movistar,Orange;VP Pol.32 Parc.45, S/N
+1409;Terol;Linares De Mora;40.327919;-0.566689;Movistar,Orange;VP Polígono 30 Parcela 36, S/N
+1410;Terol;Palomar De Arroyos;40.778839;-0.760478;Movistar,Orange,Vodafone;VP POLIGONO 9 PARCELA 51, SN
+1411;Terol;Perales Del Alfambra;40.6363;-1.000839;Orange,Vodafone;VP POLÍGONO 15, PARCELA 95, S/N
+1412;Terol;Royuela;40.376567;-1.500906;Vodafone;VP POLÍGONO 5, PARCELA 380
+1413;Terol;Villarluengo;40.648375;-0.531333;Movistar;CL Alta, 9
+1414;Terol;Villarluengo;40.667036;-0.548839;Movistar;VP Partida Las Fabricas, 31
+1415;Terol;Berge;40.861219;-0.4313;Movistar,Vodafone;VP Políg 1 Parcela 9007 , S/N
+1416;Lleida;Torres De Segre;41.526047;0.527019;Orange,Vodafone;ZN Polígono 7 Parcela 205
+1417;Lleida;Torres De Segre;41.539292;0.507778;Digi;ZN Polígono 5 Parcela 359
+1418;Lleida;Benavent De Segrià;41.696639;0.630278;Movistar,Orange,Vodafone;ZN POLÍGONO 2 PARCELA 31
+1419;Castelló;Matet;39.932683;-0.470686;Vodafone;PG 10 PARCELA 196. MATET, CASTELLÓN/CASTELLÓ
+1420;Castelló;Montan;40.039667;-0.561083;Orange;VP POLIGONO 8 PARCELA 263, S/N. MONTÁN, CASTELLÓN/CASTELLÓ
+1421;Castelló;Alcudia de veo;39.912817;-0.353933;Orange,Vodafone;VP POLÍGONO 13 PARCELA 25 PORTERA, S/N. ALCUDIA DE VEO, CASTELLÓN/CASTELLÓ
+1422;Castelló;Alcudia de veo;39.91215;-0.352322;Movistar;POLIGONO 30, PARCELA 84. ALCUDIA DE VEO, CASTELLÓN/CASTELLÓ
+1423;Castelló;Sueras;39.952019;-0.335031;Movistar,Orange,Vodafone;CL BENITANDUS, 33. SUERAS/SUERA, CASTELLÓN/CASTELLÓ
+1424;Lleida;Oliola;41.875819;1.171875;Orange,Vodafone;ZN Polígono 3 Parcela 289
+1425;Lleida;Oliola;41.884172;1.145828;Movistar,Orange,Vodafone;ZN Polígono 3 Parcela 107
+1426;Lleida;Oliola;41.867206;1.210703;Movistar;ZN Polígono 4 Parcela 157
+1427;Castelló;Cortes de arenoso;40.144008;-0.497017;Movistar,Orange,Vodafone;VP POLIGONO 7 PARCELA 9099, SN. CORTES DE ARENOSO, CASTELLÓN/CASTELLÓ
+1428;Castelló;Cortes de arenoso;40.185631;-0.537108;Movistar;VP POLIGONO 2 PARCELA 9051, S/N. CORTES DE ARENOSO, CASTELLÓN/CASTELLÓ
+1429;Castelló;Cortes de arenoso;40.185778;-0.536986;Orange,Vodafone;VP POLIGONO 2 PARCELA 9051, SN. CORTES DE ARENOSO, CASTELLÓN/CASTELLÓ
+1430;Castelló;Benicassim;40.063086;0.054258;Orange,Vodafone;VP POLIGONO 4, PARCELA 13, SN. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+1431;Castelló;Benicassim;40.031733;0.045133;Movistar,Orange,Vodafone;CL Ribalta. Edificio Heliópolis, 4. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+1432;Castelló;Benicassim;40.047556;0.062814;Digi,Orange,Vodafone;CL Gran Avenida Jaime I, 139. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1433;Castelló;Benicassim;40.040111;0.054056;Digi,Orange,Vodafone;AV FERRANDIS SALVADOR, 116. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1434;Castelló;Benicassim;40.05435;0.077853;Movistar,Orange,Vodafone;CL BISBE SERRA, 1. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+1435;Castelló;Benicassim;40.025072;0.041819;Digi,Orange,Vodafone;CL APÓSTOL SANTIAGO, 66. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+1436;Castelló;Benicassim;40.037972;0.047286;Movistar,Orange,Vodafone;CL SENIA SEVILLA, 24. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1437;Castelló;Benicassim;40.047669;0.056053;Orange,Vodafone;VP POLIGONO 7 SUP, 195. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1438;Castelló;Benicassim;40.057389;0.084094;Movistar;PS PILAR COLOMA, 3. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1439;Castelló;Benicassim;40.055836;0.077036;Movistar;CL BISBE SERRA, 16. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1440;Castelló;Benicassim;40.047664;0.055478;Movistar;VP PL POLIGONO 7 (SUP), 195. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1441;Castelló;Benicassim;40.050611;0.067367;Movistar,Orange,Vodafone;CL TORRE DE SANT VICENT, 20. BENICASIM/BENICÀSSIM, CASTELLÓN/CASTELLÓ
+1442;Castelló;Benicassim;40.054967;0.054217;Digi;VP POLÍGONO 6 PARCELA 26, S/N. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1443;Castelló;Benicassim;40.043758;0.024814;Movistar;PG 3 - PARCELA 72, S/N. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1444;Castelló;Benicassim;40.0372;0.038903;Orange,Vodafone;CL GRAN AVINGUDA JAUME I, 364. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1445;Castelló;Benicassim;40.054592;0.063231;Orange,Vodafone;CL SANTO TOMAS, 30. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1446;Castelló;Benicassim;40.047069;0.023625;Orange,Vodafone;VP POLÍGONO 3, PARCELA 81, C.MOHINO, S/N. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1447;Castelló;Benicassim;40.084597;0.027292;Orange,Vodafone;VP POLIGONO 2, PARCELA 2, S/N. BENICÀSSIM/BENICASSIM, CASTELLÓN/CASTELLÓ
+1448;Tarragona;Bisbal De Falset (La);41.270514;0.724569;Vodafone;VP POLÍGONO 8 PARCELA 39, COMELLEROT, S/N
+1449;Tarragona;Garcia;41.139842;0.651994;Orange,Vodafone;VP POLIGONO 21, PARCELA 049, S/N
+1450;Tarragona;Garcia;41.138814;0.649544;Movistar;CL ESGLESIA, 13
+1451;Tarragona;Riudecanyes;41.132486;0.963436;Orange,Vodafone;VP Polígono 8 Parcela 149, NA
+1452;Tarragona;Riudecanyes;41.132744;0.96365;Movistar;VP Polígono 8 Parcela 149, SN
+1453;Lleida;Sidamon;41.617306;0.845236;Orange,Vodafone;ZN Polígono 5 Parcela 56
+1454;Lleida;Sidamon;41.622711;0.839219;Movistar;CM DE MIRALCAMP
+1455;Lleida;Gavet De La Conca;42.106767;0.905433;Orange,Vodafone;VP
+1456;Lleida;Gavet De La Conca;42.087172;0.955825;Movistar;VP Polígono 3 Parcela 541
+1457;Lleida;Navès;41.992614;1.630381;Orange,Vodafone;ZN Polígono 8 Parcela 88
+1458;Tarragona;Piles (Les);41.499658;1.3459;Orange,Vodafone;VP POLÍGONO 7 PARCELA 18, S/N
+1459;Tarragona;Piles (Les);41.501575;1.340683;Movistar;VP Polígono 11 Parcela 6, S/N
+1460;Lleida;Castell De Mur;42.104208;0.858981;Orange,Vodafone;ZN POLÍGONO 9 PARCELA 265
+1461;Lleida;Castell De Mur;42.068833;0.882944;Movistar;CR C-13
+1462;Lleida;Prullans;42.385756;1.715978;Vodafone;ZN POLIGONO 3 PARCELA 12
+1463;Tarragona;Godall;40.6587;0.471347;Movistar,Orange,Vodafone;VP POLÍGONO 45 PARCELA 9, S/N
+1464;Tarragona;Godall;40.632047;0.461247;Movistar;VP Polígono 49 Parcela 309PEDRERES, S/N
+1465;Terol;Guadalaviar;40.397033;-1.718536;Movistar,Vodafone;VP Polígono 3 Parcela 859 , S/N
+1466;Terol;Puertomingalvo;40.260372;-0.463264;Orange,Vodafone;VP POLIGONO 24, PARCELA 112, SN
+1467;Terol;Puertomingalvo;40.260106;-0.462467;Movistar;VP POLIGONO 24 PARCELA 94, S/N
+1468;Terol;Tramacastilla;40.424844;-1.587281;Movistar,Vodafone;VP Polígono 3 Parcela 899 HOYA PORTILLO Y CALLEJA, S/N
+1469;Lleida;Ossó De Sió;41.762436;1.133458;Orange,Vodafone;VP POLÍGONO 502 PARCELA 2
+1470;Lleida;Ossó De Sió;41.750914;1.168961;Movistar;ZN Polígono 501 Parcela 91
+1471;Castelló;San rafael del rio;40.597256;0.360469;Orange,Vodafone;VP POLÍGONO 5 PARCELA 110, S/N. SAN RAFAEL DEL RÍO, CASTELLÓN/CASTELLÓ
+1472;Castelló;Canet lo roig;40.555828;0.232442;Movistar,Orange,Vodafone;VP POLÍGONO 114 PARCELA 11, 11. CANET LO ROIG, CASTELLÓN/CASTELLÓ
+1473;Castelló;Jana;40.508342;0.256739;Orange,Vodafone;VP POLIGONO 3 PARCELA 342, S/N. JANA (LA), CASTELLÓN/CASTELLÓ
+1474;Castelló;Jana;40.508508;0.256997;Movistar;VP POLIGONO 3 PARCELA 342, S/N. JANA (LA), CASTELLÓN/CASTELLÓ
+1475;Terol;Oliete;41.010358;-0.667264;Vodafone;VP POLÍGONO 14, PARCELA 323, S/N
+1476;Terol;Oliete;41.010486;-0.667108;Movistar;VP Polígono 14 - Parcela 415, Escoz., S/N
+1477;Terol;Torrevelilla;40.898922;-0.113303;Orange,Vodafone;VP POLÍGONO 10, PARCELA 167, S/N
+1478;Terol;Molinos;40.830525;-0.436606;Movistar,Vodafone;VP POLÍGONO 2 PARCELA 218, S/N
+1479;Lleida;Massoteres;41.792172;1.312181;Movistar,Orange,Vodafone;ZN Polígono 1 Parcela 25
+1480;Tarragona;Poboleda;41.238383;0.846356;Movistar,Orange,Vodafone;VP Polígono 1 Parcela 27, S/N
+1481;Terol;Samper De Calanda;41.186575;-0.3801;Vodafone;VP POLIGONO 43 PARCELA 55, SN
+1482;Terol;Samper De Calanda;41.189519;-0.389172;Orange,Vodafone;CL NUEVA, 1
+1483;Terol;Samper De Calanda;41.187303;-0.382675;Movistar;CR Estacion, 13(D)
+1484;Terol;Samper De Calanda;41.215444;-0.295375;Movistar;VP Pol.12 Parc.10011 , S/N
+1485;Terol;Samper De Calanda;41.188889;-0.391406;Orange;C/Nueva nº1,
+1486;Terol;Alloza;40.9843;-0.498803;Vodafone;VP POLÍGONO 4, PARCELA 48, , S/N
+1487;Tarragona;Montmell (El);41.345389;1.538839;Orange,Vodafone;VP Polígono 11 Parcela 7, S/N
+1488;Tarragona;Montmell (El);41.344997;1.538494;Movistar;CL CAL SOLDAT, 31
+1489;Tarragona;Montmell (El);41.290369;1.426325;Movistar;VP Polígono 16 Parcela 278, S/N
+1490;Tarragona;Montmell (El);41.315625;1.453308;Movistar;CL MAJOR, 12
+1491;Tarragona;Montmell (El);41.339794;1.441422;Movistar;CR TV-2443 KM 10
+1492;Tarragona;Montmell (El);41.352525;1.498658;Movistar;VP Polígono 4 Parcela 2 PLANA DELS PINYETERS, S/N
+1493;Tarragona;Montmell (El);41.290647;1.42645;Orange;VP POLÍGONO 16 PARCELA 24, S/N
+1494;Tarragona;Miravet;41.046556;0.617786;Orange,Vodafone;VP Polígono 1 Parcela 1, NA
+1495;Terol;Mata De Los Olmos (La);40.863414;-0.521953;Movistar,Orange,Vodafone;VP POLÍGONO 8, PARCELA 288, S/N
+1496;Tarragona;Colldejou;41.099386;0.890061;Orange,Vodafone;VP POLÍGONO 5 PARCELA 45 (CAMI DE L'ARGENTERA), S/N
+1497;Lleida;Bovera;41.329892;0.637686;Orange,Vodafone;ZN POLÍGONO 1 PARCELA 226
+1498;Lleida;Bovera;41.329722;0.637778;Movistar;ZN Polígono 1 Parcela 226
+1499;Lleida;Juncosa;41.383319;0.767778;Orange,Vodafone;ZN Polígono 1 Parcela 174
+1500;Lleida;Juncosa;41.379033;0.77005;Movistar;ZN Polígono 1 Parcela 134
+1501;Tarragona;Arbolí;41.240644;0.950564;Orange,Vodafone;VP POLÍGONO 12 PARCELA 21, S/N
+1502;Tarragona;Arbolí;41.243925;0.946647;Movistar;VP Poligono 3 Parcela 11, s/n
+1503;Tarragona;Porrera;41.185378;0.856033;Movistar,Orange,Vodafone;VP Polígono 10 Parcela 69, NA
+1504;Terol;Bello;40.919672;-1.493472;Vodafone;VP POLIGONO 20 PARCELA 184
+1505;Terol;Bello;40.919842;-1.493764;Orange,Vodafone;VP POLIGONO 20, PARCELA 184, S/N
+1506;Terol;Bello;40.923717;-1.496239;Movistar;CL Francisco Fuertes, S/N
+1507;Lleida;Organyà;42.215628;1.330931;Orange,Vodafone;CL PISCINES, 5
+1508;Lleida;Organyà;42.216569;1.330528;Movistar;ZN Polígono 2 Parcela 179
+1509;Terol;Odón;40.875397;-1.557544;Vodafone;VP POLIGONO 25, PARCELA 87, S/N
+1510;Terol;Codoñera (La);40.937267;-0.083075;Movistar;VP Pol.1 Parc.138 , S/N
+1511;Terol;Odón;40.8758;-1.557753;Movistar,Orange;VP POLÍGONO 25 PARCELA 82, S/N
+1512;Terol;Terriente;40.291614;-1.508558;Vodafone;VP POLIGONO 29, PARCELA 632, S/N
+1513;Terol;Terriente;40.2918;-1.508603;Movistar;VP Poígono 29 - Parcela 632,, S/N
+1514;Terol;Terriente;40.2723;-1.5295;Movistar;VP Pol.17 Parc.330 , S/N
+1515;Terol;Frías De Albarracín;40.3416;-1.595656;Vodafone;VP POLIGONO 2, PARCELA 63, S/N
+1516;Terol;Frías De Albarracín;40.339764;-1.613836;Movistar;VP Polígono 2 Parcela 83, S/N
+1517;Castelló;Gaibiel;39.920419;-0.492197;Orange,Vodafone;VP POLÍGONO 9 PARCELA 167 UMBRIA, S/N. GAIBIEL, CASTELLÓN/CASTELLÓ
+1518;Terol;Torrecilla Del Rebollar;40.903844;-1.103386;Orange,Vodafone;VP POLÍGONO 111, PARCELA 45, S/N
+1519;Terol;Torrecilla Del Rebollar;40.911164;-1.087611;Movistar,Orange;VP POLÍGONO 1 PARCELA 368, S/N
+1520;Terol;Torrecilla Del Rebollar;40.912833;-1.070625;Movistar;VP Pol.2 Parc.124 , S/N
+1521;Terol;Fortanete;40.473328;-0.555056;Vodafone;VP POLÍOGONO 25, PARCELA 6, S/N
+1522;Terol;Fortanete;40.50715;-0.521128;Movistar;VP POLIGONO 41, PARCELA 26, S/N
+1523;Castelló;Benafer;39.938928;-0.580331;Orange,Vodafone;VP POLIGONO 5 PARCELA 183, SN. BENAFER, CASTELLÓN/CASTELLÓ
+1524;Terol;Gea De Albarracín;40.413189;-1.347861;Orange,Vodafone;VP POLIGONO 01, PARCELA 247, S/N
+1525;Terol;Gea De Albarracín;40.413183;-1.348236;Movistar;VP Polígono 1 Parcela 247, S/N
+1526;Lleida;Vall De Boí (La);42.477928;0.868897;Movistar,Orange,Vodafone;ZN Hotel
+1527;Lleida;Vall De Boí (La);42.583833;0.855583;Vodafone;ZN Polígono 4 Parcela 174
+1528;Lleida;Vall De Boí (La);42.504072;0.865319;Movistar,Orange;ZN Poligono 6 Parcela 161
+1529;Lleida;Vall De Boí (La);42.500244;0.820358;Movistar;CM Poligono 7 Parcela 1130
+1530;Lleida;Vall De Boí (La);42.561394;0.839828;Movistar;VP Caldas de Boi, 5
+1531;Lleida;Vall De Boí (La);42.523553;0.834558;Movistar;CL Roquetas, 8
+1532;Castelló;Toga;40.039258;-0.369186;Movistar,Orange,Vodafone;VP POLÍGONO 9 PARCELA 88, S/N. TOGA, CASTELLÓN/CASTELLÓ
+1533;Terol;Ojos Negros;40.737958;-1.506722;Movistar,Vodafone;VP Polígono 1 Parcela 81, S/N
+1534;Terol;Ojos Negros;40.713856;-1.52595;Movistar;VP Políg 4 Parcela 12 , S/N
+1535;Tarragona;Morera De Montsant (La);41.266422;0.841169;Movistar,Orange,Vodafone;VP Polígono 3 Parcela 31, NA
+1536;Lleida;Clariana De Cardener;41.966417;1.566283;Movistar,Orange,Vodafone;VP POL 4 PARC 11
+1537;Lleida;Vall De Cardós;42.577194;1.2165;Orange,Vodafone;CM Polígono 3 Parcela 114
+1538;Lleida;Vall De Cardós;42.589689;1.237336;Orange,Vodafone;ZN Polígono 3 Parcela 711
+1539;Lleida;Vall De Cardós;42.562192;1.225753;Movistar;ZN Polígono 2 Parcela 581
+1540;Terol;Nogueruelas;40.228633;-0.645853;Vodafone;VP POLIGONO 20, PARCELA 14, S/N
+1541;Terol;Nogueruelas;40.228389;-0.645431;Movistar;VP Poligono 20 Parcela 14, S/N
+1542;Terol;Valjunquera;40.956011;-0.017433;Vodafone;VP POLIGONO 13, PARCELA 108, S/N
+1543;Terol;Valjunquera;40.955269;0.020936;Movistar;VP Polígono 10 - Parcela 58, , S/N
+1544;Terol;Argente;40.692861;-1.147653;Movistar,Vodafone;VP Polígono 25 Parcela 102, S/N
+1545;Terol;Argente;40.688433;-1.163161;Movistar;CL PLAZA LA, 7
+1546;Terol;Celadas;40.472447;-1.14335;Vodafone;VP POLIGONO 11, PARCELA 37, S/N
+1547;Terol;Olba;40.121631;-0.675839;Vodafone;VP POLIGONO 16, PARCELA 19, S/N
+1548;Terol;Pancrudo;40.762639;-1.031411;Orange,Vodafone;VP POLIGONO 06, PARCELA 047, S/N
+1549;Terol;Pancrudo;40.763192;-1.031975;Movistar;VP Polígono 6 Parcela 37, S/N
+1550;Tarragona;Almoster;41.191575;1.114383;Orange,Vodafone;VP POLIGONO 05, PARCELA 104, S/N
+1551;Tarragona;Almoster;41.203683;1.089567;Orange,Vodafone;VP POLIGONO 2 PARCELA 34, S/N
+1552;Terol;Castelnou;41.230325;-0.363389;Movistar,Orange,Vodafone;VP POLÍGONO 8, PARCELA 3001, S/N
+1553;Castelló;Chodos;40.247708;-0.298017;Orange,Vodafone;VP POLÍGONO 11 PARCELA 139, LA VEGA, S/N. CHODOS/XODOS, CASTELLÓN/CASTELLÓ
+1554;Castelló;Chodos;40.247717;-0.290531;Movistar;VP POLIGONO 11 PARCELA 139, S/N. XODOS/CHODOS, CASTELLÓN/CASTELLÓ
+1555;Terol;Beceite;40.838072;0.179028;Orange,Vodafone;VP DS DISEMINADOS , SN
+1556;Terol;Beceite;40.837792;0.178594;Movistar;VP DS DISEMINADOS Pol.1 Parc.249 , S/N
+1557;Terol;Castel De Cabra;40.799861;-0.692722;Vodafone;VP POLIGONO 11 PARCELA 13, SN
+1558;Terol;Castel De Cabra;40.798806;-0.6935;Movistar;VP Polígono 11 Parcela 129, S/N
+1559;Castelló;Castellfort;40.499394;-0.185767;Movistar,Orange,Vodafone;VP Polígono 23 Parcela 67, SN. CASTELLFORT, CASTELLÓN/CASTELLÓ
+1560;Lleida;Pinell De Solsonès;41.950178;1.313211;Movistar,Orange,Vodafone;VP pol 3 par 246
+1561;Lleida;Tornabous;41.700817;1.051047;Orange,Vodafone;ZN campo de futbol
+1562;Lleida;Tornabous;41.724128;1.055133;Vodafone;ZN Polígono 7 Parcela 28
+1563;Lleida;Tornabous;41.697819;1.0635;Movistar;ZN Polígono 2 Parcela 32
+1564;Lleida;Torrebesses;41.428319;0.5953;Orange,Vodafone;VP Polígono 6 Parcela 14
+1565;Lleida;Torrebesses;41.428522;0.595472;Movistar;ZN Polígono 6 Parcela 14
+1566;Tarragona;Passanant I Belltall;41.527078;1.201669;Orange,Vodafone;VP Polígono 5 Parcela 232, S/N
+1567;Tarragona;Masllorenç;41.268158;1.416833;Movistar,Orange,Vodafone;VP POLÍGONO 10 PARCELA 12 (LA SERRA), S/N
+1568;Lleida;Alins;42.538222;1.317711;Orange,Vodafone;ZN POLIGONO 2 PARCELA 408
+1569;Lleida;Alins;42.538261;1.317939;Movistar;MT POLÍGONO 2 PARCELA 408
+1570;Lleida;Alins;42.589806;1.325361;Movistar;CM B AREO, s/n
+1571;Castelló;Cervera del maestre;40.454081;0.275433;Movistar,Orange,Vodafone;CL IGLESIA, 4. CERVERA DEL MAESTRE, CASTELLÓN/CASTELLÓ
+1572;Lleida;Fulleda;41.465083;1.023417;Orange,Vodafone;VP Polígono 1 Parcela 157
+1573;Terol;Visiedo;40.691603;-1.096564;Vodafone;VP POLIGONO 31, PARCELA 14, S/N
+1574;Terol;Torralba De Los Sisones;40.887972;-1.440131;Movistar,Orange,Vodafone;VP POLÍGONO 14 PARCELA 213, S/N
+1575;Castelló;Castillo de villamalefa;40.131058;-0.380769;Movistar,Orange,Vodafone;VP POLIGONO 9 PARCELA 695, SN. CASTILLO DE VILLAMALEFA, CASTELLÓN/CASTELLÓ
+1576;Castelló;Olocau del rey;40.640992;-0.329975;Movistar,Vodafone;VP POLÍGONO 13 PARCELA 7, S/N. OLOCAU DEL REY, CASTELLÓN/CASTELLÓ
+1577;Castelló;Caudiel;39.952617;-0.564917;Orange,Vodafone;VP POLÍGONO 11 PARCELA 75, S/N. CAUDIEL, CASTELLÓN/CASTELLÓ
+1578;Castelló;Caudiel;39.943872;-0.569219;Movistar;VP POLÍGONO 10 PARCELA 591, S/N. CAUDIEL, CASTELLÓN/CASTELLÓ
+1579;Lleida;Granyanella;41.648761;1.222922;Orange,Vodafone;CL SAN MATEU, s/n
+1580;Lleida;Granyanella;41.658533;1.202819;Orange,Vodafone;VP POLÍGONO 2 PARCELA 163
+1581;Lleida;Granyanella;41.668133;1.228789;Vodafone;CL MAJOR, 1
+1582;Lleida;Granyanella;41.667389;1.2263;Movistar,Orange,Vodafone;ZN POLÍGONO 2 PARCELA 18
+1583;Terol;Villastar;40.275556;-1.146083;Movistar,Orange,Vodafone;VP POLIGONO 7, PARCELA 4, SN
+1584;Terol;Martín Del Río;40.845047;-0.896978;Orange,Vodafone;CL SOL, 500
+1585;Terol;San Martín Del Río;41.063558;-1.387008;Movistar,Orange,Vodafone;VP POLÍGONO 1 PARCELA 233, S/N
+1586;Terol;Martín Del Río;40.832561;-0.880383;Movistar;VP Polígono 13 Parcela 46, S/N
+1587;Lleida;Montferrer I Castellbò;42.361672;1.415444;Orange,Vodafone;VP POLIGONO 2 PARCELA 120
+1588;Lleida;Montferrer I Castellbò;42.34205;1.424711;Movistar;ZN Polígono 5 Parcela 56
+1589;Lleida;Montferrer I Castellbò;42.361278;1.415469;Movistar;ZN Polígono 2 Parcela 120
+1590;Lleida;Josa I Tuixén;42.232528;1.569806;Orange,Vodafone;ZN POLÍGONO 7 PARCELA 398
+1591;Terol;Vinaceite;41.266381;-0.586353;Movistar,Orange,Vodafone;VP POLÍGONO 607, PARCELA 10158, S/N
+1592;Tarragona;Pratdip;41.033714;0.905231;Orange,Vodafone;VP POLIGONO 8, PARCELA 26, S/N
+1593;Tarragona;Pratdip;41.030167;0.890628;Movistar;CL Magnolia, S/N
+1594;Tarragona;Pratdip;41.039444;0.863414;Movistar;VP Polígono 10 Parcela 99, S/N
+1595;Tarragona;Argentera (L');41.138619;0.908508;Orange,Vodafone;AV AMICS ARGENTERA, NA
+1596;Lleida;Oliana;42.061806;1.315017;Movistar,Orange,Vodafone;ZN Polígono 3 Parcela 119
+1597;Lleida;Oliana;42.052064;1.314528;Vodafone;VP PIC DE LES MOLES, VP
+1598;Tarragona;Pobla De Massaluca (La);41.17705;0.353722;Movistar,Orange,Vodafone;CL BASSA, 83(B)
+1599;Lleida;Maldà;41.553708;1.043489;Orange,Vodafone;ZN POLÍGONO 3 PARCELA 28
+1600;Lleida;Maldà;41.555;1.023069;Movistar;ZN Polígono 502 Parcela 11
+1601;Castelló;Almazora;39.962728;-0.092464;Orange;CM PLA DE MUSEROS. ALMAZORA/ALMASSORA, CASTELLÓN/CASTELLÓ
+1602;Tarragona;Duesaigües;41.145156;0.927042;Orange,Vodafone;VP VP POLÍGONO 5 PARCELA 26 S/N, S/N
+1603;Castelló;Calig;40.456628;0.348028;Orange,Vodafone;PG 9 - PARCELA 177. CÀLIG, CASTELLÓN/CASTELLÓ
+1604;Castelló;Calig;40.461694;0.344917;Movistar;VP POLIGONO 11 PARCELA 155, S/N. CÀLIG, CASTELLÓN/CASTELLÓ
+1605;Lleida;Omellons (Els);41.503147;0.962333;Movistar,Orange,Vodafone;ZN Polígono 1 Parcela 48
+1606;Lleida;Massalcoreig;41.459956;0.365686;Orange,Vodafone;ZN Polígono 1 Parcela 8
+1607;Terol;Huesa Del Común;41.013983;-0.922453;Movistar,Orange,Vodafone;VP POLIGONO 1 PARCELA 112, SN
+1608;Tarragona;Puigpelat;41.283011;1.292694;Movistar,Orange,Vodafone;VP POLÍGONO 2, PARCELA 51
+1609;Lleida;Oluges (Les);41.697728;1.324419;Movistar,Orange,Vodafone;ZN POLIGONO 1 PARCELA 276
+1610;Terol;Bañón;40.834333;-1.192458;Orange,Vodafone;VP POLÍGONO 9, PARCELA 202, S/N
+1611;Terol;Bañón;40.835272;-1.173567;Movistar;P.K. 129 ANTIGUA N211
+1612;Terol;Blancas;40.809969;-1.481631;Movistar,Orange,Vodafone;VP POLIGONO 21 PARCELA 182, -
+1613;Castelló;Torralba del pinar;39.988267;-0.433478;Movistar,Orange,Vodafone;CM POLIGONO 4 PARCELA 190, SN. TORRALBA DEL PINAR, CASTELLÓN/CASTELLÓ
+1614;Terol;Ráfales;40.837989;-0.017331;Vodafone;VP POLIGONO 14 PARCELA 258, S/N
+1615;Terol;Ráfales;40.837989;0.017331;Movistar,Orange;VP POLIGONO 14 PARCELA 258, SN
+1616;Terol;Fuentespalda;40.799764;0.077239;Movistar,Vodafone;VP Polígono 9 Parcela 209, S/N
+1617;Terol;Iglesuela Del Cid (La);40.478692;-0.315025;Movistar;VP POLIGONO 11 PARCELA 88, S/N
+1618;Tarragona;Alforja;41.207733;0.964611;Orange,Vodafone;VP POLIGONO 12 PARCELA 862, NA
+1619;Tarragona;Alforja;41.219464;0.999533;Movistar;VP Reus, S/N
+1620;Tarragona;Alforja;41.214669;0.975264;Orange,Vodafone;CL POLIG INDUSTRIAL LES SORTS, 0
+1621;Tarragona;Rasquera;41.000778;0.598972;Orange,Vodafone;CL CARDO, S/N
+1622;Tarragona;Rasquera;41.010228;0.601214;Movistar,Orange,Vodafone;VP POLIGONO 22 PARCELA 49, NA
+1623;Terol;Gargallo;40.8365;-0.584289;Orange,Vodafone;VP POLÍGONO 2, PARCELA 873, S/N
+1624;Terol;Gargallo;40.845119;-0.556675;Movistar;VP Polígono 1 Parcela 341 , S/N
+1625;Tarragona;Bonastre;41.210856;1.447017;Orange,Vodafone;VP POLIGONO 8 PARCELA 54, NA
+1626;Tarragona;Bonastre;41.210033;1.437383;Movistar;CL Polígono 9 Parcela 8, S/N
+1627;Lleida;Nalec;41.558833;1.118653;Orange,Vodafone;ZN POLÍGONO 2 PARCELA 157
+1628;Lleida;Nalec;41.559094;1.118917;Movistar;ZN Poligono 2 Parcela 67
+1629;Castelló;Serratella;40.300336;0.030767;Movistar;VP POLÍGONO 5 PARCELA 86, S/N. SERRATELLA, LA, CASTELLÓN/CASTELLÓ
+1630;Castelló;Serratella;40.312956;0.036333;Movistar;VP POLÍGONO 2 PARCELA 205, S/N. SERRATELLA, LA, CASTELLÓN/CASTELLÓ
+1631;Castelló;Xert;40.538233;0.168081;Movistar;VP POLÍGONO 6 PARCELA 42, S/N. XERT, CASTELLÓN/CASTELLÓ
+1632;Castelló;Xert;40.519044;0.156858;Movistar;VP DS DISEMINADOS, 71. XERT, CASTELLÓN/CASTELLÓ
+1633;Castelló;Ares del maestrat;40.467867;-0.12955;Movistar;VP Polígono 32 Parcela 51, 1. ARES DEL MAESTRAT, CASTELLÓN/CASTELLÓ
+1634;Castelló;Ares del maestrat;40.458322;-0.137922;Movistar;VP POLÍGONO 32 PARCELA 101, S/N. ARES DEL MAESTRAT, CASTELLÓN/CASTELLÓ
+1635;Castelló;Ares del maestrat;40.467736;-0.128886;Orange,Vodafone;VP POLIGONO 32 PARCELA 51, SN. ARES DEL MAESTRAT, CASTELLÓN/CASTELLÓ
+1636;Castelló;Cati;40.502217;0.006639;Movistar;PG 21 - PARCELA 11. CATÍ, CASTELLÓN/CASTELLÓ
+1637;Castelló;Cati;40.477639;0.023806;Movistar;CL SANTA ANNA, S/N. CATÍ, CASTELLÓN/CASTELLÓ
+1638;Castelló;Villahermosa del rio;40.18515;-0.429839;Movistar;VP POLÍGONO 27 PARCELA 347, S/N. VILLAHERMOSA DEL RÍO, CASTELLÓN/CASTELLÓ
+1639;Castelló;Llucena;40.138667;-0.292819;Movistar;VP POLÍGONO 24 PARCELA 548, S/N. LLUCENA/LUCENA DEL CID, CASTELLÓN/CASTELLÓ
+1640;Castelló;Llucena;40.140236;-0.286494;Movistar;VP POLÍGONO 24 PARCELA 363, S/N. LLUCENA/LUCENA DEL CID, CASTELLÓN/CASTELLÓ
+1641;Castelló;Llucena;40.140425;-0.286578;Orange,Vodafone;VP POLIGONO 24 PARCELA 363, S/N. LLUCENA/LUCENA DEL CID, CASTELLÓN/CASTELLÓ
+1642;Castelló;Betxi;39.927889;-0.201047;Movistar;CL Trinidad, 66. BETXÍ, CASTELLÓN/CASTELLÓ
+1643;Castelló;Betxi;39.923186;-0.203386;Movistar;AV DE LA REINA DELS APÒSTOLS, 52-62. BETXÍ, CASTELLÓN/CASTELLÓ
+1644;Castelló;Betxi;39.927292;-0.1962;Orange,Vodafone;AV PRIMER DE MAIG, 25. BETXÍ, CASTELLÓN/CASTELLÓ
+1645;Castelló;Alfondeguilla;39.825431;-0.274686;Movistar,Orange;VP POLIGONO 4 PARCELA 9101, S/N. ALFONDEGUILLA, CASTELLÓN/CASTELLÓ
+1646;Castelló;Benassal;40.371456;-0.142194;Movistar;VP POLÍGONO 28 PARCELA 176, S/N. BENASSAL, CASTELLÓN/CASTELLÓ
+1647;Castelló;Benassal;40.371786;-0.141778;Orange;VP POLIGONO 28 PARCELA 176, S/N. BENASSAL, CASTELLÓN/CASTELLÓ
+1648;Castelló;Benassal;40.359986;-0.139075;Orange;PG 10 - PARCELA 221. BENASSAL, CASTELLÓN/CASTELLÓ
+1649;Castelló;Useres;40.159989;-0.168347;Movistar,Orange,Vodafone;VP POLIGONO 9 PARCELA 369, S/N. USERES, LES/USERAS, CASTELLÓN/CASTELLÓ
+1650;Castelló;Barracas;39.997003;-0.690842;Movistar;VP POLÍGONO 10 PARCELA 150, S/N. BARRACAS, CASTELLÓN/CASTELLÓ
+1651;Castelló;Barracas;40.01395;-0.697847;Orange,Vodafone;VP POLIGONO 13 PARCELA 4, S/N. BARRACAS, CASTELLÓN/CASTELLÓ
+1652;Castelló;Castellon de la plana;39.988319;-0.052292;Movistar;CL PINTOR OLIET, 18. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1653;Castelló;Castellon de la plana;39.996539;-0.073492;Movistar;CL UNIVERSITAT JAUME I, 2. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1654;Castelló;Castellon de la plana;39.978792;-0.092019;Vodafone;PG 79 - PARCELA 47. CASTELLÓN DE LA PLANA/CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+1655;Castelló;Castellon de la plana;39.990403;-0.048358;Orange;CL PINTOR LÓPEZ, 8. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1656;Castelló;Castellon de la plana;39.972075;-0.058675;Vodafone;CL HERBES, 2. CASTELLÓN DE LA PLANA/CASTELLÓ DE LA PLANA, CASTELLÓN/CASTELLÓ
+1657;Castelló;Castellon de la plana;39.966069;-0.031967;Digi;VP POLÍGONO 157 PARCELA 13, S/N. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1658;Castelló;Castellon de la plana;39.983908;-0.044683;Vodafone;CL REPUBLICA ARGENTINA, 19. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1659;Castelló;Castellon de la plana;39.95455;0.0028;Digi,Vodafone;PG INDUSTRIAL EL SERRALLO, 3. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1660;Castelló;Castellon de la plana;39.984972;-0.038611;Movistar;CL Enmedio, 20. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1661;Castelló;Castellon de la plana;39.997225;-0.036558;Digi;CL SANTA MARÍA ROSA MOLÁS, 25. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1662;Castelló;Castellon de la plana;39.980208;-0.043208;Orange;AV VALENCIA, 2. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1663;Castelló;Castellon de la plana;39.987708;-0.047872;Orange;PS MORELLA, 1. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1664;Castelló;Castellon de la plana;40.013678;-0.033792;Movistar;PG 133 - PARCELA 143. CASTELLÓ DE LA PLANA/CASTELLÓN DE LA PLANA, CASTELLÓN/CASTELLÓ
+1665;Castelló;Vilar de canes;40.360997;-0.063153;Movistar;VP POLÍGONO 1 PARCELA 449, S/N. VILAR DE CANES, CASTELLÓN/CASTELLÓ
+1666;Castelló;Benlloc;40.206556;0.032031;Movistar;VP POLÍGONO 22 PARCELA 54, S/N. BENLLOC, CASTELLÓN/CASTELLÓ
+1667;Castelló;Benlloc;40.206706;0.069044;Movistar;ZN AEROPUERTO DE CASTELLÓN. BENLLOC, CASTELLÓN/CASTELLÓ
+1668;Castelló;Benlloc;40.214656;0.030567;Orange,Vodafone;VP POLIGONO 21 PARCELA 142, S/N. BENLLOC, CASTELLÓN/CASTELLÓ
+1669;Castelló;Puebla de arenoso;40.101589;-0.591281;Movistar;VP POLIGONO 8 PARCELA 200, S/N. PUEBLA DE ARENOSO, CASTELLÓN/CASTELLÓ
+1670;Castelló;Puebla de arenoso;40.096583;-0.586686;Orange;VP POLIGONO 8 PARCELA 9091, S/N. PUEBLA DE ARENOSO, CASTELLÓN/CASTELLÓ
+1671;Castelló;Vistabella del maestrat;40.290358;-0.288364;Movistar;VP POLÍGONO 28 PARCELA 9016, S/N. VISTABELLA DEL MAESTRAT, CASTELLÓN/CASTELLÓ
+1672;Castelló;Vistabella del maestrat;40.293536;-0.295986;Orange,Vodafone;VP POLIGONO 38 PARCELA 308, SN. VISTABELLA DEL MAESTRAT, CASTELLÓN/CASTELLÓ
+1673;Castelló;Ayodar;40.000278;-0.366083;Movistar;VP POLÍGONO 24 PARCELA 278, S/N. AYÓDAR, CASTELLÓN/CASTELLÓ
+1674;Castelló;Villamalur;39.966069;-0.395158;Movistar;VP Iglesia, S/N. VILLAMALUR, CASTELLÓN/CASTELLÓ
+1675;Castelló;Herbers;40.707833;-0.010306;Movistar;VP POLIGONO 5 PARCELA 50, S/N. HERBERS, CASTELLÓN/CASTELLÓ
+1676;Castelló;Pavias;39.976431;-0.480536;Movistar;VP POLÍGONO 2 PARCELA 186, S/N. PAVÍAS, CASTELLÓN/CASTELLÓ
+1677;Castelló;Almedijar;39.873681;-0.407625;Movistar;VP POLIGONO 3 PARCELA 340, S/N. ALMEDÍJAR, CASTELLÓN/CASTELLÓ
+1678;Castelló;Salzadella;40.417083;0.170919;Movistar,Orange,Vodafone;VP POLIGONO 5 PARCELA 328, SN. SALZADELLA (LA), CASTELLÓN/CASTELLÓ
+1679;Castelló;Costur;40.120256;-0.17595;Movistar;VP POLIGONO 1 PARCELA 35, S/N. COSTUR, CASTELLÓN/CASTELLÓ
+1680;Castelló;Zorita del maestrazgo;40.729069;-0.166553;Movistar;CL Alta, 38. ZORITA DEL MAESTRAZGO, CASTELLÓN/CASTELLÓ
+1681;Castelló;Pobla de benifassa;40.651369;0.159025;Movistar;VP Polígono 37 - Parcela 58, Ombries., S/N. POBLA DE BENIFASSÀ (LA), CASTELLÓN/CASTELLÓ
+1682;Castelló;Pobla de benifassa;40.689425;0.158794;Vodafone;VP POLÍGONO 15 PARCELA 28, S/N. POBLA DE BENIFASSÀ (LA), CASTELLÓN/CASTELLÓ
+1683;Castelló;Todolella;40.646811;-0.255936;Movistar;PG 6 - PARCELA 35. TODOLELLA, CASTELLÓN/CASTELLÓ
+1684;Castelló;Sacanet;39.849361;-0.71795;Movistar;VP POLÍGONO 10 PARCELA 50, S/N. SACAÑET, CASTELLÓN/CASTELLÓ
+1685;Castelló;Sacanet;39.849536;-0.743706;Orange;CM POLÍGONO 8 PARCELA 9002, SN. SACAÑET, CASTELLÓN/CASTELLÓ
+1686;Castelló;Jerica;39.915939;-0.561064;Movistar;VP POLÍGONO 3 PARCELA 541, S/N. JÉRICA, CASTELLÓN/CASTELLÓ
+1687;Castelló;Jerica;39.914961;-0.570822;Orange,Vodafone;CL TRES ERAS, 5. JÉRICA, CASTELLÓN/CASTELLÓ
+1688;Terol;Portellada (La);40.884592;0.071972;Vodafone;VP POLÍGONO 2 PARCELA 545, S/N
+1689;Terol;Portellada (La);40.882164;0.072061;Movistar;VP Polígono 2 Parcela 477PLA, S/N
+1690;Castelló;Castell de cabres;40.661422;0.042439;Orange,Vodafone;VP POLÍGONO 10 PARCELA 135 (SORTS), S/N. CASTELL DE CABRES, CASTELLÓN/CASTELLÓ
+1691;Terol;Castelserás;40.976178;-0.14125;Orange,Vodafone;VP POLÍGONO 509, PARCELA 1661, S/N
+1692;Terol;Castelserás;40.9409;-0.116044;Movistar;VP Polígono 4 Parcela 290 , S/N
+1693;Terol;Castelserás;40.976094;-0.140903;Movistar;VP Polígono 509 Parcela 1661 , S/N
+1694;Terol;Peñarroya De Tastavins;40.754903;0.027906;Movistar,Orange,Vodafone;VP POLÍGONO 12, PARCELA 232, S/N
+1695;Lleida;Torregrossa;41.579611;0.826194;Orange,Vodafone;CL ROSER, 109
+1696;Lleida;Torregrossa;41.580053;0.831794;Movistar;PZ Canalejas, 1
+1697;Terol;Calanda;40.943764;-0.240122;Orange,Vodafone;VP POLIGONO 20, PARCELA 227, S/N
+1698;Terol;Calanda;40.942222;-0.2275;Vodafone;VP DEPOSITO AGUA, -
+1699;Terol;Samper De Calanda;41.189519;-0.389172;Orange,Vodafone;CL NUEVA, 1
+1700;Terol;Calanda;40.942797;-0.246619;Movistar;VP Polígono 18 Parcela 207EL REBUSQUILLO, S/N
+1701;Terol;Calanda;40.942411;-0.227797;Movistar;CL Partida de la Herradura, S/N
+1702;Lleida;Castellserà;41.75205;0.995722;Orange,Vodafone;ZN POLIGONO 15 PARCELA 107
+1703;Lleida;Castellserà;41.741422;0.989936;Movistar;ZN Polígono 9 Parcela 19
+1704;Tarragona;Salomó;41.234461;1.368928;Orange,Vodafone;VP POLIGONO 09 PARCELA 12, SN
+1705;Tarragona;Salomó;41.221667;1.379033;Movistar;CL Polígono 5 Parcela 27, S/N
+1706;Terol;Calomarde;40.375556;-1.575278;Vodafone;VP CEÑAJO DEL RAYO, VP
+1707;Tarragona;Vilalba Dels Arcs;41.123717;0.408769;Orange,Vodafone;VP POLÍGONO 20, PARCELA 47, S/N
+1708;Tarragona;Vilalba Dels Arcs;41.124314;0.408772;Movistar;CL Afores, S/N
+1709;Terol;Allepuz;40.493678;-0.728531;Orange,Vodafone;VP POLÍGONO 4, PARCELA 4, S/N
+1710;Terol;Allepuz;40.493714;-0.728092;Movistar;VP Polígono 4 Parcela 4ALDEA, S/N
+1711;Lleida;Juneda;41.563025;0.788639;Movistar,Orange,Vodafone;ZN Polígono 4 Parcela 33
+1712;Lleida;Juneda;41.548539;0.836639;Orange,Vodafone;ZN Polígono 9 Parcela 300
+1713;Lleida;Juneda;41.541817;0.767989;Movistar;ZN Polígono 6 Parcela 28
+1714;Lleida;Juneda;41.5496;0.825589;Movistar;PZ ESGLESIA , 1
+1715;Terol;Rubielos De Mora;40.186953;-0.656722;Orange,Vodafone;VP POLÍGONO 11, PARCELA 55, S/N
+1716;Terol;Rubielos De Mora;40.187503;-0.657169;Movistar,Orange;VP POLIGONO 11 PARCELA 55, S/N
+1717;Terol;Rubielos De Mora;40.186878;-0.657889;Orange;Masía la Umbría,
+1718;Lleida;Guixers;42.151361;1.567194;Orange;CR poligono 1 parcela 103
+1719;Lleida;Linyola;41.709811;0.902886;Orange,Vodafone;CL Major, 37
+1720;Lleida;Linyola;41.710694;0.903917;Movistar;CL CASTELL, 10
+1721;Lleida;Alfés;41.519822;0.618153;Movistar,Orange,Vodafone;ZN POLIGONO 1 PARCELA 399
+1722;Tarragona;Canonja, La;41.125761;1.179994;Digi,Orange,Vodafone;CR CEMENTIRI, 1
+1723;Tarragona;Canonja, La;41.113764;1.173981;Movistar;CR Valencia, 246
+1724;Terol;Loscos;41.081425;-1.041708;Vodafone;CR MONFORTE, 19
+1725;Terol;Loscos;41.083958;-1.046897;Movistar;CR LOSCOS (MEZQUITA) Polígono 1 Parcela 33 , S/N
+1726;Tarragona;Conesa;41.518011;1.293536;Movistar,Orange,Vodafone;VP POLIGONO 3 PARCELA 38, SN
+1727;Lleida;Rialp;42.470808;1.103769;Movistar,Orange,Vodafone;VP POLIGONO 5 PARCELA 89
+1728;Lleida;Rialp;42.459708;1.193906;Movistar;CR Polígono 1 Parcela 457
+1729;Lleida;Rialp;42.426375;1.215156;Movistar;MT Polígono 1 Parcela 791
+1730;Lleida;Rialp;42.456439;1.146417;Movistar;ZN Polígono 4 Parcela 397
+1731;Terol;Monteagudo Del Castillo;40.453808;-0.814508;Orange,Vodafone;VP POLIGONO 6, PARCELA 196, S/N
+1732;Terol;Monteagudo Del Castillo;40.453964;-0.814533;Movistar;VP Polígono 6 Parcela 196QUIÑONES, S/N
+1733;Terol;Pobo (El);40.508833;-0.872675;Orange,Vodafone;VP POLIGONO 504 PARCELA 15, S/N
+1734;Terol;Pobo (El);40.470428;-0.919792;Movistar;MONTE CASTELFRIO
+1735;Terol;Pobo (El);40.508722;-0.872447;Movistar;VP Polígono 504 Parcela 15 LA CELDERA, S/N
+1736;Tarragona;Aiguamúrcia;41.337664;1.356325;Movistar,Orange,Vodafone;VP POLIGONO 2 PARCELA 39, SN
+1737;Tarragona;Aiguamúrcia;41.366947;1.404944;Movistar;CL Barcelona, 50(A)
+1738;Terol;Cuervo (El);40.149089;-1.325353;Orange,Vodafone;VP POLIGONO 9 PARCELA 451, -
+1739;Lleida;Anglesola;41.653542;1.085958;Movistar,Orange,Vodafone;ZN Polígono 11 Parcela 25
+1740;Lleida;Palau D'Anglesola (El);41.649669;0.883411;Movistar;CL MOLLERUSSA, 16
+1741;Lleida;Granyena De Les Garrigues;41.434047;0.6537;Movistar,Orange,Vodafone;ZN POLIGONO 4, PARCELA 112
+1742;Lleida;Sant Guim De Freixenet;41.649678;1.421872;Movistar,Orange,Vodafone;CR LA PANADELLA, S.N.
+1743;Terol;Ferreruela De Huerva;41.060694;-1.235331;Movistar,Orange,Vodafone;VP POLÍGONO 501, PARCELA 55, S/N
+1744;Terol;Villahermosa Del Campo;41.110047;-1.249242;Orange,Vodafone;VP POLÍGONO 1, PARCELA 119, S/N
+1745;Terol;Villahermosa Del Campo;41.108125;-1.250233;Movistar;VP POLIGONO 1 PARCELA 119
+1746;Terol;Cucalón;41.086861;-1.208592;Movistar,Orange,Vodafone;VP POLÍGONO 4 PARCELA 161, S/N
+1747;Lleida;Preixens;41.800936;1.017008;Orange,Vodafone;VP POLÍGONO 4 PARCELA 210
+1748;Lleida;Preixens;41.789889;1.046667;Movistar;ZN Polígono 7 Parcela 33
+1749;Lleida;Vallfogona De Balaguer;41.751097;0.821642;Movistar,Orange,Vodafone;ZN POLIGONO 12 PARCELA 11
+1750;Tarragona;Masdenverge;40.711739;0.546342;Movistar,Orange,Vodafone;VP POLIGONO 4 PARCELA 169, NA
+1751;Terol;Libros;40.16;-1.235361;Orange,Vodafone;VP POLIGONO 16, PARCELA 19, S/N
+1752;Terol;Libros;40.159883;-1.234958;Movistar;VP DS. Polígono 16 - Parcela 19, Puntual del Cinglo., S/N
+1753;Lleida;Corbins;41.694103;0.692622;Digi;ZN Polígono 2 Parcela 34
+1754;Lleida;Corbins;41.694489;0.691175;Orange,Vodafone;VP POLIGONO 1 PARCELA 47
+1755;Lleida;Vilanova De Bellpuig;41.616539;0.967592;Movistar,Orange,Vodafone;ZN Polígono 1 Parcela 88
+1756;Lleida;Torrefeta I Florejacs;41.783139;1.264864;Orange,Vodafone;ZN POLIGONO 7 PARCELA 68
+1757;Lleida;Torrefeta I Florejacs;41.733067;1.26245;Movistar;VP DEPOSITO DE AGUAS
+1758;Lleida;Torrefeta I Florejacs;41.832389;1.274967;Movistar;CL MAJOR, S/N
+1759;Lleida;Torrefeta I Florejacs;41.745903;1.306917;Movistar;CL Polígono 13 Parcela 9031
+1760;Lleida;Torrefeta I Florejacs;41.817236;1.250842;Movistar;CL CAPELLANS, S/N
+1761;Terol;Torrijas;40.024444;-0.959339;Orange,Vodafone;VP POLIGONO 4 PARCELA 195, S/N
+1762;Terol;Torrijas;40.024203;-0.959347;Movistar;VP POLIGONO 4 PARCELA 204, S/N
+1763;Terol;Lidón;40.719789;-1.112139;Movistar,Orange,Vodafone;VP POLÍGONO 8 PARCELA 46, S/N
+1764;Terol;Hinojosa De Jarque;40.691386;-0.786;Movistar,Orange,Vodafone;VP POLÍGONO 3 PARCELA 116, S/N
+1765;Terol;Vivel Del Río Martín;40.869814;-0.9384;Movistar,Orange,Vodafone;VP POLÍGONO 5 PARCELA 819, S/N
+1766;Terol;Pozuel Del Campo;40.770417;-1.514406;Movistar,Orange,Vodafone;VP POLIGONO 508 PARCELA 65, S/N
+1767;Terol;Torre De Arcas;40.748856;-0.102189;Orange,Vodafone;VP POLIGONO 5, PARCELA 21, S/N
+1768;Terol;Torre De Arcas;40.749631;-0.066033;Movistar;VP Polígono 2 Parcela 1, S/N
+1769;Lleida;Guimerà;41.558375;1.186153;Movistar,Orange,Vodafone;ZN Polígono 5 Parcela 274
+1770;Terol;Seno;40.812747;-0.340322;Movistar,Orange,Vodafone;VP POLIGONO 2 PARCELA 440, SN
+1771;Terol;Bordón;40.681936;-0.325731;Orange,Vodafone;VP POLIGONO 6 PARCELA 102, SN
+1772;Tarragona;Barberà De La Conca;41.411758;1.232189;Movistar,Orange,Vodafone;VP POLÍGONO 23 PARCELA 170, S/N
+1773;Lleida;Espot;42.567644;1.091433;Orange,Vodafone;ZN POLIGONO 1 PARCELA 138
+1774;Lleida;Camarasa;41.857939;0.863739;Vodafone;ZN Polígono 3 Parcela 34
+1775;Lleida;Camarasa;41.858231;0.863717;Movistar;MT Polígono 3 Parcela 34
+1776;Lleida;Camarasa;41.867972;0.835344;Movistar;ZN Polígono 2 Parcela 2
+1777;Lleida;Camarasa;42.014722;0.823694;Movistar;ZN Polígono 7 Parcela 205
+1778;Tarragona;Savallà Del Comtat;41.543858;1.298136;Movistar;VP Polígono 7 Parcela 146 EL CASTELL, S/N
+1779;Lleida;Pont De Bar (El);42.363056;1.630847;Movistar;CL Poligono 2 Parcela 295
+1780;Lleida;Ivars De Noguera;41.830667;0.579861;Movistar;VP Polígono 2 Parcela 93
+1781;Lleida;Pobla De Segur (La);42.24865;0.966625;Digi;CL Sac, 8
+1782;Lleida;Pobla De Segur (La);42.274667;1.030083;Movistar;CR N-260
+1783;Lleida;Alt Àneu;42.652972;0.984772;Movistar;MT Polígono 5 Parcela 214
+1784;Lleida;Alt Àneu;42.648103;1.007036;Movistar;CR REFUGI ARES. PUERTO BONAIGUA
+1785;Lleida;Vilaller;42.477294;0.719106;Movistar;CL LLEIDA, 18
+1786;Lleida;Vilanova De Meià;41.948342;1.051006;Movistar;ZN Polígono 4 Parcela 132
+1787;Lleida;Vilanova De Meià;41.994278;0.992961;Movistar;VP Polígono 6 Parcela 282
+1788;Lleida;Bausen;42.833961;0.722603;Movistar,Orange;ZN POLIGONO 2 PARCELA 24
+1789;Lleida;Alàs I Cerc;42.342544;1.545792;Movistar;VP Polígono 5 Parcela 1020
+1790;Lleida;Peramola;42.047525;1.288261;Movistar;ZN Polígono 6 Parcela 264
+1791;Lleida;Fondarella;41.635067;0.873597;Movistar;CL PRAT RIBA, 5
+1792;Lleida;Baix Pallars;42.299503;1.034356;Movistar;CR POBLA DE SEGUR-GERRI DE LA SAL,
+1793;Lleida;Llardecans;41.372628;0.543864;Movistar;ZN POLÍGONO 7 PARCELA 195
+1794;Lleida;Vansa I Fórnols (La);42.214642;1.526511;Movistar,Orange,Vodafone;MT POLÍGONO 8 PARCELA 382
+1795;Lleida;Vallbona De Les Monges;41.525917;1.090722;Movistar;VP Polígono 3 Parcela 231
+1796;Lleida;Vallbona De Les Monges;41.525931;1.090944;Orange;PG POLIGONO 3 PARCELA 231
+1797;Lleida;Sant Llorenç De Morunys;42.138431;1.587697;Movistar;CL NUMERO, 45
+1798;Lleida;Arbeca;41.542417;0.921167;Movistar;CL nou, s/n
+1799;Lleida;Arbeca;41.535269;0.920839;Movistar,Orange,Vodafone;ZN Polígono 507 Parcela 94
+1800;Lleida;Sanaüja;41.875256;1.314672;Movistar;ZN Poligono 2 Parcela 136
+1801;Lleida;Fuliola (La);41.712639;1.017889;Movistar;VP Portal, 9
+1802;Lleida;Fuliola (La);41.711394;1.0167;Orange,Vodafone;CM IVARS, 2
+1803;Lleida;Bellver De Cerdanya;42.370825;1.773833;Movistar,Orange,Vodafone;CL CASTELL, 8
+1804;Lleida;Lles De Cerdanya;42.361722;1.69345;Movistar;ZN Polígono 1 Parcela 94
+1805;Lleida;Lles De Cerdanya;42.409367;1.656922;Movistar;CR Polígono 19 Parcela 6
+1806;Lleida;Sudanell;41.549203;0.579889;Movistar;ZN Polígono 8 Parcela 55
+1807;Lleida;Cabanabona;41.849158;1.217417;Movistar;ZN Polígono 2 Parcela 284
+1808;Lleida;Vinaixa;41.424686;0.978583;Movistar;ZN Polígono 3 Parcela 58
+1809;Lleida;Montgai;41.795675;0.960647;Movistar,Orange,Vodafone;ZN POLIGONO 2 PARCELA 100
+1810;Lleida;Os De Balaguer;41.872197;0.733736;Movistar,Orange;VP TORRE DE TRADIA ,
+1811;Lleida;Poal (El);41.674283;0.855956;Movistar;CM ESTACIO
+1812;Lleida;Bossòst;42.784656;0.690981;Movistar;CL ARNAU, 25
+1813;Lleida;Verdú;41.610575;1.143111;Movistar;CL Major, 1
+1814;Lleida;Vilanova De Segrià;41.714403;0.604658;Movistar;ZN Polígono 7 Parcela 23
+1815;Lleida;Sentiu De Sió (La);41.812736;0.874886;Movistar;ZN Polígono 1 Parcela 37
+1816;Lleida;Alcanó;41.479361;0.622972;Movistar;CL Afores, SN
+1817;Lleida;Preixana;41.6049;1.044725;Movistar;ZN Polígono 501 Parcela 26
+1818;Lleida;Soleras (El);41.418419;0.680583;Movistar;VP TERRENO MUNICIPAL LADO GRANJA
+1819;Lleida;Soleràs (El);41.418686;0.682222;Movistar;ZN Poligono 1 Parcela 41
+1820;Lleida;Biosca;41.843125;1.355833;Movistar;ZN Polígono 4 Parcela 167
+1821;Lleida;Castellar De La Ribera;42.022847;1.415675;Movistar;CL Polígono 4 Parcela 28
+1822;Lleida;Castellar De La Ribera;42.001275;1.416167;Movistar;ZN Polígono 6 Parcela 55
+1823;Lleida;Molsosa (La);41.785694;1.54375;Movistar;ZN Polígono 1 Parcela 222
+1824;Lleida;Portella (La);41.742906;0.640328;Movistar;ZN Polígono 2 Parcela 43
+1825;Lleida;Sant Guim De La Plana;41.764172;1.326328;Movistar;ZN Polígono 2 Parcela 86
+1826;Lleida;Sant Guim De La Plana;41.776644;1.350147;Movistar;ZN Polígono 1 Parcela 57
+1827;Lleida;Sant Martí De Riucorb;41.532706;1.067144;Movistar;ZN Polígono 12 Parcela 52
+1828;Lleida;Sant Martí De Riucorb;41.554278;1.096833;Movistar;ZN Polígono 9 Parcela 84
+1829;Lleida;Sant Martí De Riucorb;41.554242;1.097233;Orange;PG POLIGONO 9 PARCELA 84
+1830;Lleida;Àger;42.000472;0.767806;Movistar;ZN Polígono 5 Parcela 329
+1831;Lleida;Aspa;41.492883;0.665878;Movistar;VP POLIGONO 4 PARCELA 199
+1832;Lleida;Barbens;41.674861;1.023944;Movistar;ZN Polígono 1 Parcela 254
+1833;Lleida;Montoliu De Segarra;41.590408;1.269467;Movistar;ZN Depósito agua municipal
+1834;Lleida;Montoliu De Segarra;41.575861;1.239944;Movistar;CL GRACIA-AMET, s/n
+1835;Lleida;Montoliu De Segarra;41.590181;1.292194;Movistar;ZN Polígono 1 Parcela 265
+1836;Lleida;Granyena De Segarra;41.624103;1.245189;Movistar;CL Castell, s/n
+1837;Lleida;Pobla De Cérvoles (La);41.364706;0.920169;Movistar;VP Polígono 10 Parcela 114
+1838;Lleida;Abella De La Conca;42.144028;1.078267;Movistar;ZN Polígono 2 Parcela 37
+1839;Lleida;Avellanes I Santa Linya (Les);41.910797;0.757761;Movistar;ZN Polígono 3 Parcela 263
+1840;Lleida;Fígols I Alinyà;42.204233;1.342094;Movistar;ZN Polígono 4 Parcela 129
+1841;Lleida;Vilamòs;42.748972;0.725667;Movistar;ZN Polígono 1 Parcela 874
+1842;Lleida;Olius;41.980397;1.554317;Movistar;CL DEL TIMO, 15
+1843;Lleida;Cava;42.330119;1.581708;Movistar;MT Polígono 5 Parcela 25
+1844;Lleida;Vila-Sana;41.665753;0.924889;Movistar;ZN Polígono 14 Parcela 22
+1845;Lleida;Conca De Dalt;42.250739;0.992508;Movistar,Orange,Vodafone;MT Polígono 6 Parcela 4, -
+1846;Tarragona;Vilaplana;41.248861;1.056139;Vodafone;PS MUSSARA LA, 23
+1847;Tarragona;Pradell De La Teixeta;41.166261;0.905492;Orange,Vodafone;PG 5 PARCELA 28,
+1848;Tarragona;Pradell De La Teixeta;41.166736;0.905642;Movistar;VP POLÍGONO 5 PARCELA 28 SERRES, S/N
+1849;Lleida;Pinós;41.840592;1.545011;Orange,Vodafone;ZN POL 12 PAR 41
+1850;Castelló;Tirig;40.429339;0.056417;Orange,Vodafone;VP POLIGONO 4 PARCELA 52, SN. TÍRIG, CASTELLÓN/CASTELLÓ
+1851;Tarragona;Horta De Sant Joan;40.957383;0.315014;Movistar;CL Sant Miquel, 31
+1852;Tarragona;Horta De Sant Joan;40.951408;0.30575;Orange,Vodafone;VP POLÍGONO 18 PARCELA 121, FONT DEL GAIRE, S/N
+1853;Tarragona;Riera De Gaià (La);41.154267;1.367136;Movistar;VP Polígono 5 Parcela 74EL MAS DE BENET, S/N
+1854;Tarragona;Riera De Gaià (La);41.171558;1.360989;Orange,Vodafone;VP POLIGONO 1 PARCELA 39, -
+1855;Tarragona;Ràpita, La;40.622478;0.589125;Digi,Orange;AV DR FERRAN, 51
+1856;Tarragona;Ràpita, La;40.625844;0.585639;Digi;CL JAUME BALMES 9103 Polígono 14 Parcela 28 DEVESA, S/N
+1857;Tarragona;Sant Carles De La Ràpita;40.615914;0.589011;Digi,Orange,Vodafone;PZ LLUIS COMPANYS, 29
+1858;Tarragona;Ràpita, La;40.619594;0.594906;Digi;CL Sant Francesc, 19
+1859;Tarragona;Mas De Barberans;40.729872;0.377767;Movistar;VP Polígono 31 Parcela 5, S/N
+1860;Tarragona;Falset;41.143642;0.838394;Movistar;VP POLÍGONO 9 PARCELA 19 FONTANALS, S/N
+1861;Tarragona;Benissanet;41.056481;0.634708;Movistar;PZ Catalunya, 5
+1862;Tarragona;Cabacés;41.247558;0.738439;Movistar;VP Polígono 8 Parcela 11, S/N
+1863;Tarragona;Cabacés;41.239678;0.721528;Orange,Vodafone;VP POLIGONO 11 PARCELA 167, NA
+1864;Tarragona;Batea;41.089586;0.315931;Movistar;VP AFORES, S/N
+1865;Tarragona;Batea;41.089569;0.315708;Orange,Vodafone;VP POLIGONO 43 PARCELA 251, -
+1866;Tarragona;Pontils;41.437931;1.405575;Movistar;CL Font, 73
+1867;Tarragona;Senan;41.470469;1.087558;Movistar;VP Poligono 3 Parcela 71 CASTELL, S/N
+1868;Tarragona;Vilallonga Del Camp;41.215319;1.206928;Movistar;VP PL Unidad Actuacion Indus, 1
+1869;Tarragona;Pinell De Brai (El);41.020256;0.504756;Movistar,Orange,Vodafone;VP POLIGONO 14 PARCELA 340, SN
+1870;Tarragona;Xerta;40.938911;0.4828;Movistar;VP POLÍGONO 2, PARCELA 27 (L'ARRAM), S/N
+1871;Tarragona;Cornudella De Montsant;41.263761;0.905903;Movistar;VP CJ ERES 13(T), S/N
+1872;Tarragona;Ulldemolins;41.321439;0.876356;Movistar;CL de la Saltadora, 26
+1873;Tarragona;Ginestar;41.039408;0.63325;Movistar;VP FILOMENA PAMIES, 2
+1874;Tarragona;Rocafort De Queralt;41.473772;1.280122;Movistar;VP PD LES ROQUES Polígono 1 Parcela 80LES FORQUES, S/N
+1875;Tarragona;Rocafort De Queralt;41.480417;1.283639;Movistar;VP Poligono 2 Parcela 32, S/N
+1876;Tarragona;Solivella;41.450608;1.173311;Movistar;VP
+1877;Tarragona;Aleixar (L');41.190933;1.053006;Movistar;VP POLIGONO 14 PARCELA 25, S/N
+1878;Tarragona;Vallfogona De Riucorb;41.5649;1.24595;Movistar;VP CALLE CALLE AFORES, S/N, PARCELA 27 POL.1, S/N
+1879;Tarragona;Nulles;41.250911;1.297783;Movistar;CR VALLS, 1
+1880;Tarragona;Querol;41.423186;1.396764;Movistar;CL ANDORRA, 8
+1881;Tarragona;Querol;41.406647;1.421881;Orange;VP POLIGONO 9 PARCELA 9, S/N
+1882;Tarragona;Molar (El);41.163239;0.70615;Movistar;CL Marques de Tamarit, 1
+1883;Tarragona;Albiol (L');41.238947;1.153717;Movistar;CL DRAGO-MASIAS, 18
+1884;Tarragona;Albiol (L');41.250992;1.089228;Movistar;CL FONT DE BAIGET 6 Polígono 3 Parcela 111MAS SEDO, S/N
+1885;Tarragona;Galera (La);40.678764;0.467342;Movistar;VP Polígono 26 Parcela 39CARRETERA, S/N
+1886;Tarragona;Masroig (El);41.125903;0.74205;Movistar;VP Polígono 4 Parcela 42, S/N
+1887;Terol;Allueva;40.991489;-1.030467;Movistar;VP Polígono 4 Parcela 321 LA TEJERIA, S/N
+1888;Terol;Albalate Del Arzobispo;41.109128;-0.487614;Movistar;CL GALAN BERGUA POLÍGONO 15 PARCELA 1 MELIDA, S/N
+1889;Terol;Albalate Del Arzobispo;41.123019;-0.513361;Movistar;CL MURO, 43
+1890;Terol;Singra;40.646497;-1.323369;Movistar;VP Polígono 506 Parcela 3038 CABEZOS, S/N
+1891;Terol;Peralejos;40.478906;-1.031025;Movistar;VP Polígono 9 Parcela 66 , S/N
+1892;Terol;Cascante Del Río;40.195161;-1.108025;Movistar;VP Polígono 4 Parcela 195, S/N
+1893;Terol;Villafranca Del Campo;40.690856;-1.344789;Movistar;VP Polígono 530 Parcela 23, S/N
+1894;Terol;Villafranca Del Campo;40.690667;-1.344894;Orange;VP Poligono 530 Parcela 48, s/n
+1895;Terol;Olmos (Los);40.881619;-0.485356;Movistar;VP Polígono 3 Parcela 184 , S/N
+1896;Terol;Azaila;41.2863;-0.492325;Movistar;VP Polígono 12 Parcela 132EL TOMA TIERRAS, S/N
+1897;Terol;Tornos;40.963572;-1.434625;Movistar;VP Pol.501 Parc.5060 SAN CRISTOBAL, S/N
+1898;Terol;Castejón De Tornos;40.999914;-1.424064;Movistar;VP Polígono 5 Parcela 216 CABEZUELO, S/N
+1899;Terol;Barrachina;40.897203;-1.134853;Movistar;VP Polígono 1 Parcela 392, S/N
+1900;Terol;Cerollera (La);40.839639;-0.039756;Movistar;VP Políg 3 Parcela 19 CASETAS, S/N
+1901;Terol;Jarque De La Val;40.703128;-0.801031;Movistar;VP CL IGLESIA 33, S/N
+1902;Terol;Tronchón;40.610239;-0.392044;Movistar;VP POLÍGONO 92 PARCELA 44, S/N
+1903;Terol;Pitarque;40.646597;-0.605697;Movistar;VP Polígono 23 Parcela 251 , S/N
+1904;Terol;Galve;40.653394;-0.854053;Movistar;VP Pol.7 Parc.171 CUESTA, S/N
+1905;Terol;Peracense;40.625189;-1.473842;Movistar;VP Políg 5 Parcela 63 , S/N
+1906;Terol;Cañizar Del Olivar;40.771461;-0.639603;Movistar;CL Masia la Mezquitilla, S/N
+1907;Terol;Cañizar Del Olivar;40.798872;-0.638794;Movistar;VP DS Diseminados, S/N
+1908;Terol;Saldón;40.324694;-1.430806;Movistar;CL Polígono 506 Parcela 5285, S/N
+1909;Terol;Jabaloyas;40.224269;-1.421686;Movistar;VP Poligono 7 - Parcela 621, , S/N
+1910;Terol;Jabaloyas;40.235825;-1.411633;Movistar;VP Polígono 7 Parcela 1 , S/N
+1911;Terol;Bezas;40.330525;-1.327428;Movistar;VP Pol.10 Parc.169 , S/N
+1912;Terol;Alacón;41.018931;-0.700786;Movistar;VP Polígono 9 Parcela 353, S/N
+1913;Terol;Moscardón;40.328978;-1.535814;Movistar;VP Polígono 19 Parcela 279, S/N
+1914;Terol;Fuentes Claras;40.866569;-1.332064;Movistar;CL San Roque, S/N
+1915;Terol;Cortes De Aragón;40.979261;-0.845797;Movistar;VP Pol.1 Parc.81 , S/N
+1916;Terol;Abejuela;39.908425;-0.900125;Movistar;VP POLÍGONO 50 PARCELA 14, S/N
+1917;Terol;Alba;40.62295;-1.3429;Movistar;VP Polígono 5 Parcela 98. la BADERA., S/N
+1918;Terol;Albarracín;40.335208;-1.365133;Movistar;VP Polígono 70 Parcela 262, Hortezuelo, S/N
+1919;Terol;Torres De Albarracín;40.427592;-1.5243;Movistar;VP Polígono 5 - Parcela 17, Monte Publico., S/N
+1920;Terol;Alcaine;40.951611;-0.714417;Movistar;VP Políg 2 Parcela 244 , S/N
+1921;Terol;Alobras;40.178269;-1.391958;Movistar;VP POLÍGONO 10 PARCELA 103 EL LLANO, S/N
+1922;Terol;Arens De Lledó;40.993331;0.267606;Movistar;VP Polígono 4 Parcela 90 , S/N
+1923;Terol;Bueña;40.709422;-1.265136;Movistar;VP Polígono 1 Parcela 274, S/N
+1924;Terol;Cabra De Mora;40.317975;-0.810389;Movistar,Orange;VP Pol.13 Parc.61 , S/N
+1925;Terol;Camañas;40.648478;-1.131258;Movistar;VP Pol.3 Parc.3 HOCINO, S/N
+1926;Terol;Camañas;40.644342;-1.136817;Movistar;VP Polígono 3 Parcela 76, S/N
+1927;Terol;Camarillas;40.609219;-0.757108;Movistar,Orange;VP POLÍGONO 516 PARCELA 5101, S/N
+1928;Terol;Cañada Vellida;40.708861;-0.913633;Movistar;VP Polígono 6 Parcela 63, S/N
+1929;Terol;Castellar (El);40.363072;-0.819628;Movistar,Orange;VP POLÍGONO 8 PARCELA 34, S/N
+1930;Terol;Corbalán;40.402228;-0.981881;Movistar;VP POLIGONO 17, PARCELA 79, S/N
+1931;Terol;Crivillén;40.884017;-0.573619;Movistar;VP Polígono 5 Parcela 552, S/N
+1932;Terol;Cubla;40.212617;-1.078033;Movistar;VP Poligono 3 - Parcela 61, , S/N
+1933;Terol;Cuevas De Almudén;40.717647;-0.825842;Movistar;VP Políg 534 Parcela 20 , S/N
+1934;Terol;Torre Los Negros;40.849983;-1.104744;Movistar;VP Polígono 3 Parcela 363 LA CUESTA, S/N
+1935;Terol;Fuentes Calientes;40.702125;-0.974828;Movistar;VP Pol.5 Parc.126 , S/N
+1936;Terol;Fuentes De Rubielos;40.175253;-0.621186;Movistar;VP Polígono 33 Parcela 46 , S/N
+1937;Terol;Griegos;40.428122;-1.726644;Movistar;VP Polígono 4 Parcela 306MUP 021 MUELA Y CALAR, S/N
+1938;Terol;Gúdar;40.439283;-0.717508;Movistar;VP Pol.19 Parc.3 , S/N
+1939;Terol;Jatiel;41.219111;-0.382642;Movistar;VP Polígono 508 Parcela 6, S/N
+1940;Terol;Lagueruela;41.040186;-1.189786;Movistar;VP Políg 4 Parcela 147 , S/N
+1941;Terol;Obón;40.9144;-0.734192;Movistar;VP Polígono 17 - Parcela 190, , S/N
+1942;Terol;Cosa;40.832981;-1.139036;Movistar;VP Políg 10 Parcela 83 LAS ERAS, S/N
+1943;Terol;Rillo;40.720497;-0.994489;Movistar;VP Polígono 8 - Parcela 160 Dep de Agua, Virgen Rosa., S/N
+1944;Terol;Rubielos De La Cérida;40.780914;-1.209939;Movistar;VP Políg 2 Parcela 83 , S/N
+1945;Terol;Segura De Los Baños;40.943033;-0.952136;Movistar;VP Polígono 3 Parcela 1241 , S/N
+1946;Terol;Tramacastiel;40.182664;-1.249353;Movistar;VP Polígono 12 Parcela 18 , S/N
+1947;Terol;Valbona;40.227942;-0.818161;Movistar,Orange;VP POLIGONO 27 PARCELA 10, S/N
+1948;Terol;Vallecillo (El);40.226003;-1.560056;Movistar;VP Pol.3 Parc.991 SABINAR, S/N
+1949;Terol;Villanueva Del Rebollar De La Sierra;40.892608;-1.008406;Movistar;VP Poligono 8 - Parcela 65, , S/N
+1950;Terol;Ejulve;40.758036;-0.61275;Movistar;VP Polígono 12 Parcela 424, S/N
+1951;Terol;Ejulve;40.775706;-0.550831;Movistar;VP Polígono 2 - Parcela 287, , S/N
+1952;Terol;Jorcas;40.5441;-0.751228;Movistar;VP Pol.11 Parc.53 PARADAS, S/N
+1953;Terol;Cuevas Labradas;40.449694;-1.051086;Movistar;VP Polígono 8 Parcela 40, S/N
+1954;Terol;Cañada De Verich (La);40.866411;-0.0983;Movistar;VP Pol.1 Parc.163 , S/N
+1955;Terol;Torre Del Compte;40.934708;0.114361;Movistar;VP Polígono 9 Parcela 50LAS SERRETAS, S/N
+1956;Terol;Aguatón;40.666425;-1.226925;Movistar;VP Polígono 10 Parcela 15 , S/N
+1957;Terol;Toril Y Masegoso;40.245606;-1.496533;Movistar;VP Pol.10 Parc.496 , S/N
+1958;Terol;Pozondón;40.562414;-1.471814;Movistar;CL DE LA FUENTE 19(A) Pol. 13 Parc. 113 PR SERNA, S/N
+1959;Terol;Urrea De Gaén;41.161408;-0.471319;Movistar;VP Polígono 111 Parcela 192ERAS DEL PEDREGAL, 111
+1960;Terol;Torrelacárcel;40.614081;-1.295517;Movistar;VP Pol.12 Parc.3114 , S/N
+1961;Terol;Josa;40.952528;-0.768397;Movistar;VP Pol.2 Parc.1046 , S/N
+1962;Terol;Fórnoles;40.889956;-0.004986;Movistar;VP Polígono 3 Parcela 63, S/N
+1963;Terol;San Agustín;40.055361;-0.690869;Movistar;VP Políg 23 Parcela 15 , S/N
+1964;Terol;Torremocha De Jiloca;40.5897;-1.29345;Movistar;VP DS DISEMINADOS, S/N
+1965;Terol;Bea;41.033272;-1.150181;Movistar;VP Poligono 5 - Parcela 63, , S/N
+1966;Terol;Fuenferrada;40.869667;-1.015303;Movistar;VP Pol.1 Parc.170 , S/N
+1967;Terol;Cretas;40.929256;0.210508;Movistar;CL ERAS DEL CASTILLO, 5
+1968;Castelló;Benlloch;40.214656;0.030567;Vodafone;CM DE LA HERMITA, S/N. BENLLOCH, CASTELLÓN/CASTELLÓ
+1969;Lleida;Odèn;42.133547;1.378214;Orange,Vodafone;VP POLÍGONO 9 PARCELA 250
+1970;Castelló;Fanzara;40.002636;-0.319011;Vodafone;PG 6. PARCELA 214., S/N. FANZARA, CASTELLÓN/CASTELLÓ
+1971;Terol;Maicas;40.966981;-0.887983;Orange;VP Poligono 1 Parcela 1397, s/n
+1972;Tarragona;Caseres;41.037356;0.240328;Orange;VP POLÍGONO 11 PARCELA 46, S/N

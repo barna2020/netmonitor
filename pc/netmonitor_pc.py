@@ -1,0 +1,519 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+EbreLand Cel·les - app del PC
+Rep les dades del mòbil per Wi-Fi, les guarda a la base de dades principal
+i les mostra en una pàgina web local amb mapa per revisar torres i cel·les.
+
+Ús:  python netmonitor_pc.py            (dades a la carpeta pare d'aquesta, p. ex. D:\\0 netmonitor)
+     python netmonitor_pc.py --dades RUTA --port 8765
+Només fa servir la biblioteca estàndard de Python.
+"""
+import argparse
+import csv
+import io
+import json
+import math
+import os
+import socket
+import sqlite3
+import sys
+import tempfile
+import threading
+import time
+import webbrowser
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from urllib.parse import urlparse, parse_qs
+
+VERSIO = "0.1"
+AQUI = os.path.dirname(os.path.abspath(__file__))
+WEB = os.path.join(AQUI, "web")
+INICIALS = os.path.join(AQUI, "dades_inicials")
+ID_TORRE_PC = 100000  # les torres creades al PC o al mòbil reben ids a partir d'aquí
+
+ESQUEMA = """
+CREATE TABLE IF NOT EXISTS torres (id INTEGER PRIMARY KEY, prov TEXT, municipi TEXT, lat REAL, lon REAL,
+  operadors TEXT, adreca TEXT, nom TEXT, font TEXT, estat TEXT, notes TEXT, nom_enviat TEXT, estat_enviat TEXT);
+CREATE TABLE IF NOT EXISTS mapa_torres (dispositiu TEXT, id_local INTEGER, id_pc INTEGER, PRIMARY KEY(dispositiu, id_local));
+CREATE TABLE IF NOT EXISTS enllacos (node TEXT PRIMARY KEY, torre INTEGER, estat TEXT, temps INTEGER);
+CREATE TABLE IF NOT EXISTS rebuigs (node TEXT, torre INTEGER, PRIMARY KEY(node, torre));
+CREATE TABLE IF NOT EXISTS celles (id INTEGER PRIMARY KEY, tecnologia TEXT, lloc TEXT, provincia TEXT, amplada TEXT,
+  notes TEXT, origen TEXT, primer_vist INTEGER, darrer_vist INTEGER, cops INTEGER DEFAULT 0, millor_senyal INTEGER,
+  lat REAL, lon REAL, pci INTEGER, tac INTEGER, arfcn INTEGER, banda TEXT);
+CREATE TABLE IF NOT EXISTS sessions (id INTEGER PRIMARY KEY AUTOINCREMENT, dispositiu TEXT, id_local INTEGER,
+  inici INTEGER, final INTEGER, lectures INTEGER, UNIQUE(dispositiu, id_local));
+CREATE TABLE IF NOT EXISTS lectures (id INTEGER PRIMARY KEY AUTOINCREMENT, dispositiu TEXT, id_local INTEGER,
+  sessio INTEGER, temps INTEGER, lat REAL, lon REAL, precisio REAL, altitud REAL, velocitat REAL, registrada INTEGER,
+  tec TEXT, mcc TEXT, mnc TEXT, cell_id INTEGER, enb INTEGER, sector INTEGER, pci INTEGER, tac INTEGER, arfcn INTEGER,
+  banda TEXT, rsrp INTEGER, rsrq INTEGER, sinr INTEGER, ta INTEGER, dbm INTEGER, lloc TEXT, xarxa TEXT, node TEXT,
+  torre INTEGER, torre_estat TEXT, UNIQUE(dispositiu, id_local));
+CREATE INDEX IF NOT EXISTS idx_lect_node ON lectures(node);
+CREATE INDEX IF NOT EXISTS idx_lect_sessio ON lectures(sessio);
+CREATE TABLE IF NOT EXISTS sincronitzacions (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, dispositiu TEXT,
+  lectures_noves INTEGER, celles_noves INTEGER, torres_noves INTEGER);
+"""
+
+COLS_LECT = ["temps", "lat", "lon", "precisio", "altitud", "velocitat", "registrada", "tec", "mcc", "mnc", "cell_id",
+             "enb", "sector", "pci", "tac", "arfcn", "banda", "rsrp", "rsrq", "sinr", "ta", "dbm", "lloc", "xarxa",
+             "node", "torre", "torre_estat"]
+
+bloqueig = threading.Lock()
+
+
+class Base:
+    def __init__(self, ruta):
+        self.ruta = ruta
+        nova = not os.path.exists(ruta)
+        with self.con() as c:
+            c.executescript(ESQUEMA)
+            if nova or c.execute("SELECT COUNT(*) FROM torres").fetchone()[0] == 0:
+                self.importa_inicials(c)
+
+    def con(self):
+        c = sqlite3.connect(self.ruta, timeout=30)
+        c.row_factory = sqlite3.Row
+        return c
+
+    # ---------- dades inicials (les mateixes que porta l'app del mòbil) ----------
+    def importa_inicials(self, c):
+        ft = os.path.join(INICIALS, "torres.csv")
+        if os.path.exists(ft):
+            with open(ft, encoding="utf-8") as f:
+                for r in csv.DictReader(f, delimiter=";"):
+                    c.execute("INSERT OR IGNORE INTO torres (id, prov, municipi, lat, lon, operadors, adreca, font) "
+                              "VALUES (?,?,?,?,?,?,?, 'antenasmoviles.es')",
+                              (int(r["id"]), r["prov"], r["municipi"], float(r["lat"]), float(r["lon"]),
+                               r["operadors"], r["adreca"]))
+        fc = os.path.join(INICIALS, "celles.csv")
+        if os.path.exists(fc):
+            with open(fc, encoding="utf-8") as f:
+                for r in csv.DictReader(f, delimiter=";"):
+                    c.execute("INSERT OR IGNORE INTO celles (id, tecnologia, lloc, provincia, amplada, notes, origen) "
+                              "VALUES (?,?,?,?,?,?, 'excel')",
+                              (int(r["id"]), r["tecnologia"], r["lloc"], r["provincia"], r["amplada"], r["notes"]))
+
+    # ---------- rebre les dades del mòbil ----------
+    def fusiona(self, fitxer_mobil, disp):
+        with bloqueig, self.con() as c:
+            m = sqlite3.connect(fitxer_mobil)
+            m.row_factory = sqlite3.Row
+            taules = {r[0] for r in m.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            cols_m = {r[1] for r in m.execute("PRAGMA table_info(lectures)")}
+            res = {"lectures_noves": 0, "celles_noves": 0, "torres_noves": 0, "sessions_noves": 0}
+
+            # Torres del mòbil
+            mapa = {}  # id del mòbil -> id del PC
+            if "torres" in taules:
+                cols_t = {r[1] for r in m.execute("PRAGMA table_info(torres)")}
+                for t in m.execute("SELECT * FROM torres"):
+                    t = dict(t)
+                    estat_m = t.get("estat") if "estat" in cols_t else None
+                    pc = c.execute("SELECT * FROM torres WHERE id=?", (t["id"],)).fetchone()
+                    mp = c.execute("SELECT id_pc FROM mapa_torres WHERE dispositiu=? AND id_local=?", (disp, t["id"])).fetchone()
+                    if mp:
+                        mapa[t["id"]] = mp[0]
+                        continue
+                    if pc is not None and abs(pc["lat"] - t["lat"]) < 1e-5 and abs(pc["lon"] - t["lon"]) < 1e-5:
+                        mapa[t["id"]] = t["id"]
+                        # canvis fets al mòbil des de la darrera sincronització
+                        if (t.get("nom") or None) != (pc["nom_enviat"] or None) and t.get("nom"):
+                            c.execute("UPDATE torres SET nom=? WHERE id=?", (t["nom"], t["id"]))
+                        if (estat_m or None) != (pc["estat_enviat"] or None):
+                            c.execute("UPDATE torres SET estat=? WHERE id=?", (estat_m, t["id"]))
+                        continue
+                    # torre nova creada al mòbil
+                    nou = max(ID_TORRE_PC, c.execute("SELECT COALESCE(MAX(id),0) FROM torres").fetchone()[0]) + 1
+                    c.execute("INSERT INTO torres (id, prov, municipi, lat, lon, operadors, adreca, nom, font, estat) "
+                              "VALUES (?,?,?,?,?,?,?,?,?,?)",
+                              (nou, t.get("prov"), t.get("municipi"), t["lat"], t["lon"], t.get("operadors"),
+                               t.get("adreca"), t.get("nom"), "mòbil", estat_m))
+                    c.execute("INSERT INTO mapa_torres VALUES (?,?,?)", (disp, t["id"], nou))
+                    mapa[t["id"]] = nou
+                    res["torres_noves"] += 1
+
+            # Rebuigs
+            if "rebuigs" in taules:
+                for r in m.execute("SELECT node, torre FROM rebuigs"):
+                    tid = mapa.get(r["torre"], r["torre"])
+                    c.execute("INSERT OR IGNORE INTO rebuigs VALUES (?,?)", (r["node"], tid))
+                    c.execute("DELETE FROM enllacos WHERE node=? AND torre=?", (r["node"], tid))
+
+            # Enllaços: guanya el més recent
+            if "enllacos" in taules:
+                for e in m.execute("SELECT node, torre, estat, temps FROM enllacos"):
+                    tid = mapa.get(e["torre"], e["torre"])
+                    if c.execute("SELECT 1 FROM rebuigs WHERE node=? AND torre=?", (e["node"], tid)).fetchone():
+                        continue
+                    pc = c.execute("SELECT temps FROM enllacos WHERE node=?", (e["node"],)).fetchone()
+                    if pc is None or (e["temps"] or 0) > (pc["temps"] or 0):
+                        c.execute("INSERT OR REPLACE INTO enllacos VALUES (?,?,?,?)", (e["node"], tid, e["estat"], e["temps"]))
+
+            # Cel·les
+            for ce in m.execute("SELECT * FROM celles"):
+                ce = dict(ce)
+                pc = c.execute("SELECT millor_senyal FROM celles WHERE id=?", (ce["id"],)).fetchone()
+                if pc is None:
+                    c.execute("INSERT INTO celles (id, tecnologia, lloc, provincia, amplada, notes, origen, primer_vist, "
+                              "darrer_vist, cops, millor_senyal, lat, lon, pci, tac, arfcn, banda) "
+                              "VALUES (:id,:tecnologia,:lloc,:provincia,:amplada,:notes,:origen,:primer_vist,:darrer_vist,"
+                              ":cops,:millor_senyal,:lat,:lon,:pci,:tac,:arfcn,:banda)", ce)
+                    res["celles_noves"] += 1
+                else:
+                    c.execute("UPDATE celles SET primer_vist=MIN(COALESCE(primer_vist,:primer_vist),COALESCE(:primer_vist,primer_vist)), "
+                              "darrer_vist=MAX(COALESCE(darrer_vist,0),COALESCE(:darrer_vist,0)), cops=MAX(COALESCE(cops,0),COALESCE(:cops,0)), "
+                              "pci=COALESCE(:pci,pci), tac=COALESCE(:tac,tac), arfcn=COALESCE(:arfcn,arfcn), banda=COALESCE(:banda,banda) "
+                              "WHERE id=:id", ce)
+                    if ce.get("millor_senyal") is not None and (pc[0] is None or ce["millor_senyal"] > pc[0]):
+                        c.execute("UPDATE celles SET millor_senyal=?, lat=?, lon=? WHERE id=?",
+                                  (ce["millor_senyal"], ce["lat"], ce["lon"], ce["id"]))
+
+            # Sessions
+            ses = {}
+            for s in m.execute("SELECT * FROM sessions"):
+                c.execute("INSERT OR IGNORE INTO sessions (dispositiu, id_local, inici, final, lectures) VALUES (?,?,?,?,?)",
+                          (disp, s["id"], s["inici"], s["final"], s["lectures"]))
+                c.execute("UPDATE sessions SET final=?, lectures=? WHERE dispositiu=? AND id_local=?",
+                          (s["final"], s["lectures"], disp, s["id"]))
+                ses[s["id"]] = c.execute("SELECT id FROM sessions WHERE dispositiu=? AND id_local=?", (disp, s["id"])).fetchone()[0]
+
+            # Lectures noves
+            darrer = c.execute("SELECT COALESCE(MAX(id_local),0) FROM lectures WHERE dispositiu=?", (disp,)).fetchone()[0]
+            disponibles = [k for k in COLS_LECT if k in cols_m]
+            sel = "SELECT id, sessio, " + ", ".join(disponibles) + " FROM lectures WHERE id>? ORDER BY id"
+            ins = ("INSERT OR IGNORE INTO lectures (dispositiu, id_local, sessio, " + ", ".join(disponibles) + ") VALUES (?,?,?"
+                   + ",?" * len(disponibles) + ")")
+            for l in m.execute(sel, (darrer,)):
+                vals = [l[k] for k in disponibles]
+                if "torre" in disponibles:
+                    i = disponibles.index("torre")
+                    if vals[i] is not None:
+                        vals[i] = mapa.get(vals[i], vals[i])
+                c.execute(ins, [disp, l["id"], ses.get(l["sessio"])] + vals)
+                res["lectures_noves"] += 1
+            m.close()
+            c.execute("INSERT INTO sincronitzacions (temps, dispositiu, lectures_noves, celles_noves, torres_noves) VALUES (?,?,?,?,?)",
+                      (int(time.time() * 1000), disp, res["lectures_noves"], res["celles_noves"], res["torres_noves"]))
+            return res
+
+    def per_al_mobil(self):
+        with bloqueig, self.con() as c:
+            torres = [dict(r) for r in c.execute("SELECT id, prov, municipi, lat, lon, operadors, adreca, nom, font, estat FROM torres")]
+            c.execute("UPDATE torres SET nom_enviat=nom, estat_enviat=estat")
+            enll = [dict(r) for r in c.execute("SELECT node, torre, estat, temps FROM enllacos")]
+            reb = [dict(r) for r in c.execute("SELECT node, torre FROM rebuigs")]
+            return {"torres": torres, "enllacos": enll, "rebuigs": reb}
+
+
+# ---------- càlculs ----------
+def distancia(lat1, lon1, lat2, lon2):
+    r = 6371000.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def operador(mnc):
+    return {"05": "Movistar", "07": "Movistar", "01": "Vodafone", "06": "Vodafone", "03": "Orange", "09": "Orange",
+            "22": "Digi"}.get(mnc or "")
+
+
+def posicio_estimada(punts):
+    """Centre ponderat pel senyal dels punts més forts (com més senyal, més a prop de la torre)."""
+    p = [x for x in punts if x["lat"] is not None and x["s"] is not None]
+    if not p:
+        return None
+    p.sort(key=lambda x: -x["s"])
+    p = p[:max(5, len(p) // 5)]
+    w = [10 ** ((x["s"] + 140) / 20.0) for x in p]
+    sw = sum(w)
+    return {"lat": sum(x["lat"] * wi for x, wi in zip(p, w)) / sw,
+            "lon": sum(x["lon"] * wi for x, wi in zip(p, w)) / sw,
+            "punts": len(p)}
+
+
+class App:
+    def __init__(self, base):
+        self.b = base
+
+    def info(self):
+        with self.b.con() as c:
+            q = lambda s: c.execute(s).fetchone()[0]
+            return {"versio": VERSIO, "dades": os.path.dirname(self.b.ruta), "ips": ips_locals(), "port": PORT,
+                    "torres": q("SELECT COUNT(*) FROM torres"), "celles": q("SELECT COUNT(*) FROM celles"),
+                    "lectures": q("SELECT COUNT(*) FROM lectures WHERE registrada=1"),
+                    "sessions": q("SELECT COUNT(*) FROM sessions"), "enllacos": q("SELECT COUNT(*) FROM enllacos"),
+                    "darrera_sync": [dict(r) for r in c.execute("SELECT * FROM sincronitzacions ORDER BY id DESC LIMIT 1")]}
+
+    def torres(self):
+        with self.b.con() as c:
+            nodes = {}
+            for r in c.execute("SELECT node, torre, estat FROM enllacos"):
+                nodes.setdefault(r["torre"], []).append({"node": r["node"], "estat": r["estat"]})
+            out = []
+            for r in c.execute("SELECT id, prov, municipi, lat, lon, operadors, adreca, nom, font, estat, notes FROM torres"):
+                d = dict(r)
+                d["nodes"] = nodes.get(r["id"], [])
+                out.append(d)
+            return out
+
+    def desa_torre(self, d):
+        with bloqueig, self.b.con() as c:
+            if d.get("id"):
+                ant = c.execute("SELECT * FROM torres WHERE id=?", (d["id"],)).fetchone()
+                if not ant:
+                    raise ValueError("Torre inexistent")
+                c.execute("UPDATE torres SET nom=?, lat=?, lon=?, estat=?, notes=?, operadors=? WHERE id=?",
+                          (d.get("nom", ant["nom"]) or None, float(d.get("lat", ant["lat"])), float(d.get("lon", ant["lon"])),
+                           d.get("estat", ant["estat"]) or None, d.get("notes", ant["notes"]),
+                           d.get("operadors", ant["operadors"]), d["id"]))
+                return {"id": d["id"]}
+            nou = max(ID_TORRE_PC, c.execute("SELECT COALESCE(MAX(id),0) FROM torres").fetchone()[0]) + 1
+            c.execute("INSERT INTO torres (id, prov, municipi, lat, lon, operadors, adreca, nom, font, estat, notes) "
+                      "VALUES (?,?,?,?,?,?,?,?, 'pc', NULL, ?)",
+                      (nou, d.get("prov", ""), d.get("municipi", ""), float(d["lat"]), float(d["lon"]),
+                       d.get("operadors", "Movistar"), d.get("adreca", ""), d.get("nom"), d.get("notes")))
+            return {"id": nou}
+
+    def esborra_torre(self, tid):
+        with bloqueig, self.b.con() as c:
+            c.execute("DELETE FROM enllacos WHERE torre=?", (tid,))
+            c.execute("DELETE FROM torres WHERE id=?", (tid,))
+        return {"ok": True}
+
+    def enllac(self, d):
+        with bloqueig, self.b.con() as c:
+            c.execute("DELETE FROM rebuigs WHERE node=? AND torre=?", (d["node"], d["torre"]))
+            c.execute("INSERT OR REPLACE INTO enllacos VALUES (?,?,?,?)",
+                      (d["node"], int(d["torre"]), d.get("estat", "suposada"), int(time.time() * 1000)))
+        return {"ok": True}
+
+    def treu_enllac(self, d):
+        with bloqueig, self.b.con() as c:
+            r = c.execute("SELECT torre FROM enllacos WHERE node=?", (d["node"],)).fetchone()
+            c.execute("DELETE FROM enllacos WHERE node=?", (d["node"],))
+            if d.get("rebutja") and r:
+                c.execute("INSERT OR IGNORE INTO rebuigs VALUES (?,?)", (d["node"], r[0]))
+        return {"ok": True}
+
+    def nodes(self):
+        with self.b.con() as c:
+            enll = {r["node"]: dict(r) for r in c.execute("SELECT * FROM enllacos")}
+            torres = {r["id"]: dict(r) for r in c.execute("SELECT id, nom, municipi, adreca FROM torres")}
+            out = []
+            q = ("SELECT node, MIN(tec) tec, MIN(mnc) mnc, COUNT(*) n, MIN(temps) primer, MAX(temps) darrer, "
+                 "MAX(COALESCE(rsrp,dbm)) millor, GROUP_CONCAT(DISTINCT xarxa) xarxes, GROUP_CONCAT(DISTINCT banda) bandes, "
+                 "MIN(enb) lloc_num FROM lectures WHERE registrada=1 AND node IS NOT NULL AND node<>'' GROUP BY node ORDER BY darrer DESC")
+            for r in c.execute(q):
+                d = dict(r)
+                d["operador"] = operador(d["mnc"])
+                nom_excel = None
+                if d["node"].startswith("E:"):
+                    enb = int(d["node"][2:])
+                    x = c.execute("SELECT lloc FROM celles WHERE id BETWEEN ? AND ? AND lloc<>'' AND origen='excel' LIMIT 1",
+                                  (enb << 8, (enb << 8) + 255)).fetchone()
+                    nom_excel = x[0] if x else None
+                d["nom_excel"] = nom_excel
+                e = enll.get(d["node"])
+                if e:
+                    t = torres.get(e["torre"]) or {}
+                    d["torre"] = e["torre"]
+                    d["torre_estat"] = e["estat"]
+                    d["torre_nom"] = t.get("nom") or ((t.get("municipi") or "") + " · " + (t.get("adreca") or ""))
+                out.append(d)
+            return out
+
+    def punts(self, node=None, sessio=None, limit=20000):
+        w, a = ["registrada=1", "lat IS NOT NULL"], []
+        if node:
+            w.append("node=?"); a.append(node)
+        if sessio:
+            w.append("sessio=?"); a.append(int(sessio))
+        with self.b.con() as c:
+            return [dict(r) for r in c.execute(
+                "SELECT id, temps, lat, lon, precisio, xarxa, tec, banda, node, cell_id, pci, arfcn, rsrp, rsrq, sinr, ta, dbm, "
+                "lloc, torre, torre_estat, sessio FROM lectures WHERE " + " AND ".join(w) + " ORDER BY id DESC LIMIT ?",
+                a + [int(limit)])]
+
+    def analitza_node(self, node):
+        pts = self.punts(node=node, limit=50000)
+        est = posicio_estimada([{"lat": p["lat"], "lon": p["lon"], "s": p["rsrp"] if p["rsrp"] is not None else p["dbm"]} for p in pts])
+        with self.b.con() as c:
+            rebuts = {r[0] for r in c.execute("SELECT torre FROM rebuigs WHERE node=?", (node,))}
+            mnc = c.execute("SELECT mnc FROM lectures WHERE node=? AND mnc IS NOT NULL LIMIT 1", (node,)).fetchone()
+            op = operador(mnc[0]) if mnc else None
+            sug = []
+            if est:
+                for t in c.execute("SELECT id, nom, municipi, adreca, lat, lon, operadors, estat FROM torres"):
+                    if op and op not in (t["operadors"] or ""):
+                        continue
+                    dd = distancia(est["lat"], est["lon"], t["lat"], t["lon"])
+                    if dd < 15000:
+                        s = dict(t); s["dist"] = round(dd); s["rebutjada"] = t["id"] in rebuts
+                        sug.append(s)
+                sug.sort(key=lambda s: s["dist"])
+            # TA mínim observat: distància màxima possible a la torre
+            tas = [p["ta"] for p in pts if p["ta"] is not None and p["ta"] >= 0 and p["tec"] == "LTE"]
+        return {"node": node, "estimada": est, "suggeriments": sug[:8], "punts": len(pts),
+                "ta_min_m": round(min(tas) * 78.12) if tas else None, "operador": op}
+
+    def sessions(self):
+        with self.b.con() as c:
+            return [dict(r) for r in c.execute(
+                "SELECT s.id, s.dispositiu, s.inici, s.final, (SELECT COUNT(*) FROM lectures l WHERE l.sessio=s.id AND l.registrada=1) n, "
+                "(SELECT COUNT(DISTINCT node) FROM lectures l WHERE l.sessio=s.id AND l.registrada=1) nodes "
+                "FROM sessions s ORDER BY s.inici DESC")]
+
+    def csv(self, taula):
+        consultes = {
+            "lectures": "SELECT l.*, t.nom AS torre_nom, t.lat AS torre_lat, t.lon AS torre_lon FROM lectures l LEFT JOIN torres t ON t.id=l.torre ORDER BY l.id",
+            "torres": "SELECT id, nom, prov, municipi, adreca, lat, lon, operadors, estat, font, notes, "
+                      "(SELECT GROUP_CONCAT(node || ' (' || estat || ')', ', ') FROM enllacos e WHERE e.torre=torres.id) AS llocs FROM torres ORDER BY id",
+            "celles": "SELECT id, id/256 AS enb, id%256 AS cella, * FROM celles ORDER BY id",
+            "enllacos": "SELECT e.*, t.nom, t.municipi, t.adreca, t.lat, t.lon FROM enllacos e LEFT JOIN torres t ON t.id=e.torre ORDER BY node",
+        }
+        if taula not in consultes:
+            raise ValueError("Taula desconeguda")
+        out = io.StringIO()
+        w = csv.writer(out, delimiter=";")
+        with self.b.con() as c:
+            cur = c.execute(consultes[taula])
+            w.writerow([d[0] for d in cur.description])
+            for r in cur:
+                w.writerow([str(x).replace(".", ",") if isinstance(x, float) else ("" if x is None else x) for x in r])
+        return "\ufeff" + out.getvalue()
+
+
+def ips_locals():
+    ips = set()
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ips.add(s.getsockname()[0])
+        s.close()
+    except Exception:
+        pass
+    try:
+        for i in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            if not i[4][0].startswith("127."):
+                ips.add(i[4][0])
+    except Exception:
+        pass
+    return sorted(ips)
+
+
+TIPUS = {".html": "text/html; charset=utf-8", ".js": "application/javascript", ".css": "text/css", ".png": "image/png",
+         ".svg": "image/svg+xml"}
+
+
+def fes_handler(app):
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def envia(self, codi, cos, tipus="application/json; charset=utf-8", extra=None):
+            if isinstance(cos, (dict, list)):
+                cos = json.dumps(cos, ensure_ascii=False)
+            if isinstance(cos, str):
+                cos = cos.encode("utf-8")
+            self.send_response(codi)
+            self.send_header("Content-Type", tipus)
+            self.send_header("Content-Length", str(len(cos)))
+            self.send_header("Cache-Control", "no-store")
+            for k, v in (extra or {}).items():
+                self.send_header(k, v)
+            self.end_headers()
+            self.wfile.write(cos)
+
+        def cos_json(self):
+            n = int(self.headers.get("Content-Length", 0))
+            return json.loads(self.rfile.read(n).decode("utf-8") or "{}")
+
+        def do_GET(self):
+            u = urlparse(self.path)
+            q = {k: v[0] for k, v in parse_qs(u.query).items()}
+            try:
+                if u.path == "/api/info": return self.envia(200, app.info())
+                if u.path == "/api/torres": return self.envia(200, app.torres())
+                if u.path == "/api/nodes": return self.envia(200, app.nodes())
+                if u.path == "/api/punts": return self.envia(200, app.punts(q.get("node"), q.get("sessio"), q.get("limit", 20000)))
+                if u.path == "/api/node": return self.envia(200, app.analitza_node(q["node"]))
+                if u.path == "/api/sessions": return self.envia(200, app.sessions())
+                if u.path == "/api/descarrega": return self.envia(200, app.b.per_al_mobil())
+                if u.path.startswith("/exporta/") and u.path.endswith(".csv"):
+                    t = u.path[len("/exporta/"):-4]
+                    return self.envia(200, app.csv(t), "text/csv; charset=utf-8",
+                                      {"Content-Disposition": "attachment; filename=%s.csv" % t})
+                # fitxers de la pàgina
+                rel = "index.html" if u.path in ("/", "") else u.path.lstrip("/")
+                ruta = os.path.normpath(os.path.join(WEB, rel))
+                if not ruta.startswith(WEB) or not os.path.isfile(ruta):
+                    return self.envia(404, {"error": "no trobat"})
+                with open(ruta, "rb") as f:
+                    return self.envia(200, f.read(), TIPUS.get(os.path.splitext(ruta)[1], "application/octet-stream"))
+            except Exception as e:
+                return self.envia(500, {"error": str(e)})
+
+        def do_POST(self):
+            u = urlparse(self.path)
+            try:
+                if u.path == "/api/pujada":
+                    n = int(self.headers.get("Content-Length", 0))
+                    disp = self.headers.get("X-Dispositiu", "mobil")
+                    fd, tmp = tempfile.mkstemp(suffix=".db")
+                    with os.fdopen(fd, "wb") as f:
+                        rest = n
+                        while rest > 0:
+                            b = self.rfile.read(min(65536, rest))
+                            if not b:
+                                break
+                            f.write(b)
+                            rest -= len(b)
+                    try:
+                        r = app.b.fusiona(tmp, disp)
+                    finally:
+                        os.remove(tmp)
+                    print(time.strftime("%H:%M:%S"), "Sincronització de", disp, r, flush=True)
+                    return self.envia(200, r)
+                d = self.cos_json()
+                if u.path == "/api/torre": return self.envia(200, app.desa_torre(d))
+                if u.path == "/api/torre/esborra": return self.envia(200, app.esborra_torre(int(d["id"])))
+                if u.path == "/api/enllac": return self.envia(200, app.enllac(d))
+                if u.path == "/api/enllac/treu": return self.envia(200, app.treu_enllac(d))
+                return self.envia(404, {"error": "no trobat"})
+            except Exception as e:
+                return self.envia(500, {"error": str(e)})
+    return H
+
+
+PORT = 8765
+
+
+def main():
+    global PORT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dades", default=os.path.dirname(AQUI), help="carpeta on es guarda netmonitor.db")
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--sense-navegador", action="store_true")
+    a = ap.parse_args()
+    PORT = a.port
+    os.makedirs(a.dades, exist_ok=True)
+    base = Base(os.path.join(a.dades, "netmonitor.db"))
+    app = App(base)
+    srv = ThreadingHTTPServer(("0.0.0.0", PORT), fes_handler(app))
+    print("EbreLand Cel·les PC", VERSIO)
+    print("Base de dades:", base.ruta)
+    print("Obre al navegador:  http://localhost:%d" % PORT)
+    for ip in ips_locals():
+        print("Adreça per al mòbil:  %s:%d" % (ip, PORT))
+    print("(Tanca aquesta finestra per aturar l'app)")
+    if not a.sense_navegador:
+        threading.Timer(1.0, lambda: webbrowser.open("http://localhost:%d" % PORT)).start()
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    main()

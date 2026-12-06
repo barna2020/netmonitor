@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EbreLand Cel·les · PC</title>
+<link rel="stylesheet" href="/leaflet.css">
+<script src="/leaflet.js"></script>
+<style>
+  :root { --navy:#13243D; --mint:#73E2B9; --green:#0A6B5A; --bg:#F3F6FA; --grey:#55657C; --line:#DFE6F0; --red:#B03A2E; --amber:#B06A00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; color:var(--navy); background:var(--bg); height:100vh; display:flex; flex-direction:column; }
+  header { background:var(--navy); color:#fff; padding:10px 16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:19px; }
+  header .info { color:var(--mint); font-size:13px; }
+  header .exp { margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; }
+  header a { color:#fff; font-size:13px; text-decoration:none; border:1px solid #2B4466; border-radius:8px; padding:5px 9px; }
+  header a:hover { background:#1F3A5C; }
+  main { flex:1; display:flex; min-height:0; }
+  aside { width:400px; max-width:45vw; background:#fff; border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  .tabs { display:flex; border-bottom:1px solid var(--line); }
+  .tabs button { flex:1; padding:11px; border:0; background:#fff; font-weight:600; color:var(--grey); cursor:pointer; font-size:14px; }
+  .tabs button.on { color:var(--green); box-shadow: inset 0 -3px 0 var(--green); }
+  .filtre { padding:8px 10px; border-bottom:1px solid var(--line); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .filtre input[type=search] { flex:1; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font-size:14px; min-width:120px; }
+  .llista { overflow:auto; flex:1; }
+  .item { padding:9px 12px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .item:hover { background:#F7FAFD; }
+  .item.sel { background:#E8F6F0; }
+  .item b { font-size:14px; }
+  .item small { color:var(--grey); display:block; font-size:12px; margin-top:2px; }
+  .xip { display:inline-block; font-size:11px; font-weight:700; border-radius:10px; padding:1px 7px; margin-left:4px; color:#fff; }
+  .x-conf { background:var(--green); } .x-sup { background:var(--amber); } .x-no { background:#9AA6B8; } .x-off { background:var(--red); }
+  #mapa { flex:1; }
+  #panell { position:absolute; right:12px; top:12px; z-index:1000; width:360px; max-height:calc(100% - 24px); overflow:auto;
+    background:#fff; border-radius:14px; box-shadow:0 8px 28px rgba(19,36,61,.22); padding:14px 16px; display:none; font-size:14px; }
+  #panell h3 { margin:0 0 6px; font-size:17px; }
+  #panell .tanca { position:absolute; right:10px; top:8px; border:0; background:none; font-size:20px; cursor:pointer; color:var(--grey); }
+  label { display:block; font-size:12px; color:var(--grey); margin-top:8px; }
+  input[type=text], textarea, select { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  .btn { border:1px solid #C9D3E1; background:#fff; color:var(--green); border-radius:9px; padding:7px 11px; font-weight:600; cursor:pointer; font-size:13px; margin:6px 4px 0 0; }
+  .btn.p { background:var(--green); color:#fff; border-color:var(--green); }
+  .btn.r { color:var(--red); }
+  .fila { display:flex; justify-content:space-between; gap:8px; padding:4px 0; border-bottom:1px solid var(--line); }
+  .fila span:first-child { color:var(--grey); }
+  .mapwrap { position:relative; flex:1; display:flex; }
+  .ajuda { font-size:12px; color:var(--grey); padding:8px 12px; }
+  .llegenda { position:absolute; left:12px; bottom:22px; z-index:900; background:#fff; border-radius:10px; padding:8px 10px; font-size:12px; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  .llegenda i { display:inline-block; width:11px; height:11px; border-radius:6px; margin:0 4px 0 10px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>EbreLand Cel·les · PC</h1>
+  <div class="info" id="info">Carregant…</div>
+  <div class="exp">
+    <a href="/exporta/lectures.csv">Lectures CSV</a>
+    <a href="/exporta/torres.csv">Torres CSV</a>
+    <a href="/exporta/enllacos.csv">Enllaços CSV</a>
+    <a href="/exporta/celles.csv">Cel·les CSV</a>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="tabs">
+      <button data-t="llocs" class="on">Llocs (eNB/gNB)</button>
+      <button data-t="torres">Torres</button>
+      <button data-t="sortides">Sortides</button>
+    </div>
+    <div class="filtre">
+      <input type="search" id="cerca" placeholder="Cerca…">
+      <label style="margin:0;font-size:13px;color:var(--navy)"><input type="checkbox" id="nomesMov" checked> Només Movistar</label>
+      <button class="btn" id="novaTorre" style="margin:0">+ Torre nova</button>
+    </div>
+    <div class="llista" id="llista"></div>
+  </aside>
+  <div class="mapwrap">
+    <div id="mapa"></div>
+    <div id="panell"></div>
+    <div class="llegenda">Torres:<i style="background:#13243D;border:2px solid #73E2B9"></i>Movistar<i style="background:#9AA6B8"></i>altres<i style="background:#D64545"></i>apagada<i style="background:#7B3FE4"></i>creada per tu</div>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const api = async (u, cos) => {
+  const r = await fetch(u, cos ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(cos)} : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const km = m => m == null ? '–' : (m >= 1000 ? (m/1000).toFixed(2).replace('.', ',') + ' km' : Math.round(m) + ' m');
+const hora = t => t ? new Date(t).toLocaleString('ca-ES') : '–';
+const PALETA = ['#2F80ED','#E0573A','#2BB58A','#9B51E0','#F2994A','#00A3BF','#D6336C','#6C8E00','#8D6E63','#1D3557','#C9A227','#5E60CE'];
+const colorNode = n => { let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) | 0; return PALETA[Math.abs(h) % PALETA.length]; };
+const colorSenyal = s => s == null ? '#888' : s >= -85 ? '#1E9E6A' : s >= -95 ? '#7BC043' : s >= -105 ? '#E0A100' : s >= -115 ? '#E0573A' : '#B03A2E';
+
+let TORRES = [], NODES = [], SESSIONS = [], tab = 'llocs', sel = null, afegint = false;
+const mapa = L.map('mapa', {preferCanvas: true}).setView([40.818, 0.505], 12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(mapa);
+const capaTorres = L.layerGroup().addTo(mapa), capaPunts = L.layerGroup().addTo(mapa), capaExtra = L.layerGroup().addTo(mapa);
+
+async function carregaInfo() {
+  const i = await api('/api/info');
+  $('#info').textContent = `${i.lectures} lectures · ${i.sessions} sortides · ${i.torres} torres · ${i.enllacos} enllaços · Adreça per al mòbil: ${i.ips.map(x => x + ':' + i.port).join('  /  ') || '?'}`;
+}
+
+// ---------------- torres ----------------
+function pintaTorres() {
+  capaTorres.clearLayers();
+  const nm = $('#nomesMov').checked;
+  for (const t of TORRES) {
+    const mov = (t.operadors || '').includes('Movistar');
+    if (nm && !mov) continue;
+    const meva = t.font === 'pc' || t.font === 'mòbil' || t.font === 'usuari';
+    const m = L.circleMarker([t.lat, t.lon], {
+      radius: mov ? 7 : 5, weight: 2.5,
+      color: t.estat === 'apagada' ? '#fff' : meva ? '#7B3FE4' : mov ? '#73E2B9' : '#fff',
+      fillColor: t.estat === 'apagada' ? '#D64545' : mov ? '#13243D' : '#9AA6B8', fillOpacity: 1
+    });
+    m.bindTooltip(titolTorre(t) + (t.nodes.length ? ' · ' + t.nodes.map(n => n.node).join(', ') : ''));
+    m.on('click', () => obreTorre(t.id));
+    m.addTo(capaTorres);
+  }
+}
+const titolTorre = t => t.nom || ((t.municipi || '') + ' · ' + (t.adreca || ''));
+
+function obreTorre(id) {
+  const t = TORRES.find(x => x.id === id); if (!t) return;
+  capaExtra.clearLayers();
+  const p = $('#panell');
+  p.style.display = 'block';
+  p.innerHTML = `<button class="tanca" onclick="tancaPanell()">×</button>
+    <h3>${esc(titolTorre(t))}</h3>
+    <div class="fila"><span>Municipi</span><span>${esc(t.municipi)}</span></div>
+    <div class="fila"><span>Adreça</span><span>${esc(t.adreca)}</span></div>
+    <div class="fila"><span>Operadors</span><span>${esc(t.operadors)}</span></div>
+    <div class="fila"><span>Origen</span><span>${esc(t.font)}</span></div>
+    <label>Nom (el que tu coneixes)</label><input type="text" id="tNom" value="${esc(t.nom || '')}">
+    <label>Estat</label><select id="tEstat"><option value="">Activa</option><option value="apagada" ${t.estat === 'apagada' ? 'selected' : ''}>Apagada / no existeix</option></select>
+    <label>Operadors</label><input type="text" id="tOps" value="${esc(t.operadors || '')}">
+    <label>Notes</label><textarea id="tNotes" rows="2">${esc(t.notes || '')}</textarea>
+    <label>Posició</label><div style="font-size:13px" id="tPos">${t.lat.toFixed(6)}, ${t.lon.toFixed(6)}</div>
+    <button class="btn p" onclick="desaTorre(${t.id})">Desa</button>
+    <button class="btn" onclick="mouTorre(${t.id})">Mou-la al mapa</button>
+    <button class="btn r" onclick="esborraTorre(${t.id})">Esborra</button>
+    <h3 style="margin-top:14px;font-size:15px">Llocs enllaçats</h3>
+    ${t.nodes.length ? t.nodes.map(n => `<div class="fila"><span><a href="#" onclick="obreNode('${n.node}');return false">${n.node}</a>
+      <span class="xip ${n.estat === 'confirmada' ? 'x-conf' : 'x-sup'}">${n.estat}</span></span>
+      <span>${n.estat !== 'confirmada' ? `<button class="btn" onclick="enllaca('${n.node}',${t.id},'confirmada')">Confirma</button>` : ''}
+      <button class="btn r" onclick="treuEnllac('${n.node}',true)">No és</button></span></div>`).join('') : '<div class="ajuda">Cap encara.</div>'}`;
+}
+window.tancaPanell = () => { $('#panell').style.display = 'none'; capaExtra.clearLayers(); };
+
+window.desaTorre = async id => {
+  const pos = $('#tPos').textContent.split(',').map(Number);
+  await api('/api/torre', {id, nom: $('#tNom').value.trim(), estat: $('#tEstat').value, notes: $('#tNotes').value,
+    operadors: $('#tOps').value, lat: pos[0], lon: pos[1]});
+  await recarrega(); obreTorre(id);
+};
+window.mouTorre = id => {
+  const t = TORRES.find(x => x.id === id);
+  capaExtra.clearLayers();
+  const mk = L.marker([t.lat, t.lon], {draggable: true}).addTo(capaExtra).bindTooltip('Arrossega i després prem Desa', {permanent: true});
+  mk.on('dragend', () => { const ll = mk.getLatLng(); $('#tPos').textContent = ll.lat.toFixed(6) + ', ' + ll.lng.toFixed(6); });
+};
+window.esborraTorre = async id => {
+  if (!confirm('Segur que vols esborrar aquesta torre? Si només està apagada, millor marca-la com a apagada.')) return;
+  await api('/api/torre/esborra', {id}); tancaPanell(); await recarrega();
+};
+$('#novaTorre').onclick = () => { afegint = true; mapa.getContainer().style.cursor = 'crosshair'; alert('Fes clic al mapa on és la torre.'); };
+mapa.on('click', async e => {
+  if (!afegint) return;
+  afegint = false; mapa.getContainer().style.cursor = '';
+  const nom = prompt('Nom de la torre nova:'); if (!nom) return;
+  const r = await api('/api/torre', {lat: e.latlng.lat, lon: e.latlng.lng, nom, operadors: 'Movistar'});
+  await recarrega(); obreTorre(r.id);
+});
+
+// ---------------- llocs (eNB/gNB) ----------------
+window.obreNode = async node => {
+  sel = node; pintaLlista();
+  const [a, pts] = await Promise.all([api('/api/node?node=' + encodeURIComponent(node)), api('/api/punts?node=' + encodeURIComponent(node))]);
+  capaPunts.clearLayers(); capaExtra.clearLayers();
+  const b = [];
+  for (const x of pts) {
+    const s = x.rsrp ?? x.dbm;
+    L.circleMarker([x.lat, x.lon], {radius: 5, weight: 1, color: '#fff', fillColor: colorSenyal(s), fillOpacity: .95})
+      .bindPopup(popupPunt(x)).addTo(capaPunts);
+    b.push([x.lat, x.lon]);
+  }
+  const n = NODES.find(x => x.node === node) || {node};
+  let torreLink = '';
+  if (n.torre) {
+    const t = TORRES.find(x => x.id === n.torre);
+    if (t) {
+      b.push([t.lat, t.lon]);
+      if (a.estimada) L.polyline([[a.estimada.lat, a.estimada.lon], [t.lat, t.lon]], {color: '#0A6B5A', dashArray: '8 6', weight: 3}).addTo(capaExtra);
+    }
+    torreLink = `<div class="fila"><span>Torre</span><span><a href="#" onclick="obreTorre(${n.torre});return false">${esc(n.torre_nom)}</a>
+      <span class="xip ${n.torre_estat === 'confirmada' ? 'x-conf' : 'x-sup'}">${n.torre_estat}</span></span></div>
+      ${n.torre_estat !== 'confirmada' ? `<button class="btn p" onclick="enllaca('${node}',${n.torre},'confirmada')">Confirma la torre</button>` : ''}
+      <button class="btn r" onclick="treuEnllac('${node}',true)">No és aquesta torre</button>`;
+  }
+  if (a.estimada) {
+    L.marker([a.estimada.lat, a.estimada.lon], {icon: L.divIcon({className: '', html: '<div style="font-size:26px;line-height:26px;color:#7B3FE4;text-shadow:0 0 3px #fff">★</div>', iconSize: [26, 26], iconAnchor: [13, 13]})})
+      .bindTooltip('Posició estimada a partir de ' + a.estimada.punts + ' lectures fortes').addTo(capaExtra);
+    b.push([a.estimada.lat, a.estimada.lon]);
+  }
+  if (a.ta_min_m && a.estimada) { /* informatiu */ }
+  if (b.length) mapa.fitBounds(b, {padding: [40, 40], maxZoom: 16});
+  const p = $('#panell'); p.style.display = 'block';
+  p.innerHTML = `<button class="tanca" onclick="tancaPanell()">×</button>
+    <h3>${node}</h3>
+    <div class="fila"><span>Nom a l'Excel</span><span>${esc(n.nom_excel || '–')}</span></div>
+    <div class="fila"><span>Operador</span><span>${esc(a.operador || '–')}</span></div>
+    <div class="fila"><span>Lectures</span><span>${a.punts}</span></div>
+    <div class="fila"><span>Tecnologia</span><span>${esc(n.xarxes || '–')}</span></div>
+    <div class="fila"><span>Bandes</span><span>${esc(n.bandes || '–')}</span></div>
+    <div class="fila"><span>Millor senyal</span><span>${n.millor ?? '–'} dBm</span></div>
+    <div class="fila"><span>TA mínim (4G)</span><span>${a.ta_min_m != null ? 'torre a uns ' + km(a.ta_min_m) + ' o menys del punt més proper' : '–'}</span></div>
+    <div class="fila"><span>Vist</span><span>${hora(n.primer)} → ${hora(n.darrer)}</span></div>
+    ${torreLink}
+    <h3 style="margin-top:14px;font-size:15px">Torres candidates <small style="font-weight:400;color:var(--grey)">(prop de la ★)</small></h3>
+    ${a.suggeriments.length ? a.suggeriments.map(s => `<div class="fila"><span>${esc(s.nom || (s.municipi + ' · ' + s.adreca))}<br><small>${km(s.dist)} de la ★ ${s.rebutjada ? '· <b style="color:#B03A2E">rebutjada</b>' : ''}</small></span>
+      <span><button class="btn" onclick="obreTorre(${s.id})">Veure</button><button class="btn p" onclick="enllaca('${node}',${s.id},'suposada')">Enllaça</button></span></div>`).join('')
+      : '<div class="ajuda">Sense prou dades per estimar-la.</div>'}
+    <div class="ajuda">Punts de colors = senyal rebut en cada lloc (verd fort, vermell feble). La ★ és on calculo que és la torre.</div>`;
+};
+const popupPunt = x => `<b>${esc(x.xarxa || x.tec)} ${esc(x.banda || '')}</b><br>${hora(x.temps)}<br>Lloc: ${esc(x.node)}<br>Cell ID: ${x.cell_id ?? '–'} · PCI ${x.pci ?? '–'}<br>
+  Senyal: ${x.rsrp ?? x.dbm ?? '–'} dBm · SINR ${x.sinr ?? '–'}<br>TA: ${x.ta ?? '–'}${x.lloc ? '<br>' + esc(x.lloc) : ''}`;
+
+window.enllaca = async (node, torre, estat) => { await api('/api/enllac', {node, torre, estat}); await recarrega(); obreNode(node); };
+window.treuEnllac = async (node, rebutja) => { await api('/api/enllac/treu', {node, rebutja}); await recarrega(); obreNode(node); };
+
+// ---------------- sortides ----------------
+async function obreSortida(id) {
+  sel = 's' + id; pintaLlista();
+  const pts = await api('/api/punts?sessio=' + id + '&limit=50000');
+  capaPunts.clearLayers(); capaExtra.clearLayers(); $('#panell').style.display = 'none';
+  const b = [];
+  for (const x of pts.reverse()) {
+    L.circleMarker([x.lat, x.lon], {radius: 5, weight: 1, color: '#fff', fillColor: colorNode(x.node), fillOpacity: .95})
+      .bindPopup(popupPunt(x) + `<br><a href="#" onclick="obreNode('${x.node}');return false">Veure aquest lloc</a>`).addTo(capaPunts);
+    b.push([x.lat, x.lon]);
+  }
+  if (b.length) mapa.fitBounds(b, {padding: [30, 30]});
+}
+
+// ---------------- llista lateral ----------------
+function pintaLlista() {
+  const q = $('#cerca').value.toLowerCase().trim();
+  const l = $('#llista'); let h = '';
+  if (tab === 'llocs') {
+    const f = NODES.filter(n => !q || (n.node + ' ' + (n.nom_excel || '') + ' ' + (n.torre_nom || '')).toLowerCase().includes(q));
+    if (!f.length) h = '<div class="ajuda">Encara no hi ha lectures. Sincronitza des del mòbil (botó "Sincronitza amb el PC").</div>';
+    for (const n of f) {
+      const xip = n.torre ? `<span class="xip ${n.torre_estat === 'confirmada' ? 'x-conf' : 'x-sup'}">${n.torre_estat}</span>` : '<span class="xip x-no">sense torre</span>';
+      h += `<div class="item ${sel === n.node ? 'sel' : ''}" onclick="obreNode('${n.node}')"><b>${n.node}</b>${xip}
+        <small>${esc(n.torre_nom || n.nom_excel || 'Desconegut')}</small>
+        <small>${esc(n.xarxes || '')} · ${n.n} lectures · millor ${n.millor ?? '–'} dBm</small></div>`;
+    }
+  } else if (tab === 'torres') {
+    const nm = $('#nomesMov').checked;
+    const f = TORRES.filter(t => (!nm || (t.operadors || '').includes('Movistar')) &&
+      (!q || (titolTorre(t) + ' ' + t.municipi + ' ' + t.nodes.map(x => x.node).join(' ')).toLowerCase().includes(q)));
+    f.sort((a, b) => (b.nodes.length - a.nodes.length) || titolTorre(a).localeCompare(titolTorre(b)));
+    for (const t of f.slice(0, 400)) {
+      h += `<div class="item" onclick="mapa.setView([${t.lat},${t.lon}],16);obreTorre(${t.id})"><b>${esc(titolTorre(t))}</b>
+        ${t.estat === 'apagada' ? '<span class="xip x-off">apagada</span>' : ''}
+        <small>${esc(t.municipi)} · ${esc(t.operadors)}</small>
+        ${t.nodes.length ? `<small>${t.nodes.map(x => x.node).join(', ')}</small>` : ''}</div>`;
+    }
+    if (f.length > 400) h += `<div class="ajuda">… i ${f.length - 400} més. Fes servir la cerca.</div>`;
+  } else {
+    if (!SESSIONS.length) h = '<div class="ajuda">Encara no hi ha sortides.</div>';
+    for (const s of SESSIONS) {
+      const dur = s.final ? Math.round((s.final - s.inici) / 60000) + ' min' : '';
+      h += `<div class="item ${sel === 's' + s.id ? 'sel' : ''}" onclick="obreSortida(${s.id})"><b>${hora(s.inici)}</b>
+        <small>${s.n} lectures · ${s.nodes} llocs diferents ${dur ? '· ' + dur : ''}</small></div>`;
+    }
+  }
+  l.innerHTML = h;
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  tab = b.dataset.t; pintaLlista();
+});
+$('#cerca').oninput = pintaLlista;
+$('#nomesMov').onchange = () => { pintaTorres(); pintaLlista(); };
+
+async function recarrega() {
+  [TORRES, NODES, SESSIONS] = await Promise.all([api('/api/torres'), api('/api/nodes'), api('/api/sessions')]);
+  pintaTorres(); pintaLlista(); carregaInfo();
+}
+recarrega().catch(e => alert('Error: ' + e.message));
+</script>
+</body>
+</html>
