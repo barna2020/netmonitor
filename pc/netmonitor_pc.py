@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-EbreLand Cel·les - app del PC
+Netmonitor - app del PC (abans EbreLand Cel·les)
 Rep les dades del mòbil per Wi-Fi, les guarda a la base de dades principal
 i les mostra en una pàgina web local amb mapa per revisar torres i cel·les.
 
@@ -25,7 +25,7 @@ import webbrowser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
-VERSIO = "0.3"
+VERSIO = "0.4"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(AQUI, "web")
 INICIALS = os.path.join(AQUI, "dades_inicials")
@@ -54,7 +54,19 @@ CREATE TABLE IF NOT EXISTS migracions (nom TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS dispositius (dispositiu TEXT PRIMARY KEY, darrer_id INTEGER);
 CREATE TABLE IF NOT EXISTS sincronitzacions (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, dispositiu TEXT,
   lectures_noves INTEGER, celles_noves INTEGER, torres_noves INTEGER);
+CREATE TABLE IF NOT EXISTS config (clau TEXT PRIMARY KEY, valor TEXT);
+CREATE TABLE IF NOT EXISTS mobil_ordres (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, dispositiu TEXT, ordre TEXT,
+  lliurada INTEGER, resultat TEXT);
 """
+
+CONFIG_DEFECTE = {"capa": "OpenStreetMap", "lat": 40.818, "lon": 0.505, "zoom": 12, "mida": 1.3, "tema": "clar",
+                  "copia_dies": 1, "copies_guardades": 10, "arxiva_dies": 0, "nom_mobil": "Redmi"}
+
+# Movistar 4G: xifra de les unitats del número de cel·la -> banda
+BANDA_4G = {0: "1800 (B3)", 1: "800 (B20)", 2: "2600 (B7)", 3: "900 (B8)", 4: "2100 (B1)", 5: "700 (B28)"}
+MHZ_4G = {0: 1800, 1: 800, 2: 2600, 3: 900, 4: 2100, 5: 700}
+# Movistar 5G SA: milers de la part baixa del NCI -> banda
+BANDA_5G = {0: ("3500 (n78)", 3500), 1: ("700 (n28)", 700), 2: ("2100 (n1)", 2100)}
 
 COLS_LECT = ["temps", "lat", "lon", "precisio", "altitud", "velocitat", "registrada", "tec", "mcc", "mnc", "cell_id",
              "enb", "sector", "pci", "tac", "arfcn", "banda", "rsrp", "rsrq", "sinr", "ta", "dbm", "lloc", "xarxa",
@@ -528,13 +540,13 @@ class App:
                         except OSError:
                             pass
             with open(os.path.join(d, nom + ".csv"), "w", encoding="utf-8", newline="") as f:
-                f.write("# EbreLand Cel·les - ruta;%s;%s;%s\n" % (s["nom"] or "", s["inici"] or "", s["final"] or ""))
+                f.write("# Netmonitor - ruta;%s;%s;%s\n" % (s["nom"] or "", s["inici"] or "", s["final"] or ""))
                 w = csv.writer(f, delimiter=";")
                 w.writerow(cols)
                 for r in files:
                     w.writerow(["" if x is None else x for x in r])
             with open(os.path.join(d, nom + ".gpx"), "w", encoding="utf-8") as f:
-                f.write('<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="EbreLand Celles" xmlns="http://www.topografix.com/GPX/1/1">\n')
+                f.write('<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Netmonitor" xmlns="http://www.topografix.com/GPX/1/1">\n')
                 f.write("<trk><name>%s</name><trkseg>\n" % esc_xml(s["nom"] or nom))
                 for r in files:
                     r = dict(zip(cols, r))
@@ -566,13 +578,13 @@ class App:
     def importa_ruta(self, text, nom_fitxer):
         linies = text.lstrip("\ufeff").splitlines()
         capca = {}
-        if linies and linies[0].startswith("# EbreLand"):
+        if linies and (linies[0].startswith("# EbreLand") or linies[0].startswith("# Netmonitor")):
             p = linies[0].split(";")
             capca = {"nom": p[1] if len(p) > 1 else "", "inici": p[2] if len(p) > 2 else "", "final": p[3] if len(p) > 3 else ""}
             linies = linies[1:]
         rd = list(csv.DictReader(linies, delimiter=";"))
         if not rd or "temps" not in rd[0]:
-            raise ValueError("Aquest fitxer no és una ruta d'EbreLand Cel·les")
+            raise ValueError("Aquest fitxer no és una ruta de Netmonitor")
         disp = "importat:" + os.path.basename(nom_fitxer)
         num = lambda v: None if v in ("", None) else (float(v) if any(ch in v for ch in ".eE") else int(v))
         with bloqueig, self.b.con() as c:
@@ -634,9 +646,209 @@ class App:
                     out.append({"node": node, "cell_id": cid, "tec": tec, "banda": banda, "sector": sector,
                                 "pci": v.get("pci"), "arfcn": v.get("arfcn"), "n": v.get("n", 0), "millor": v.get("millor"),
                                 "darrer": v.get("darrer"), "origen": e.get("origen") or ("detectada" if v else ""),
-                                "nom_excel": e.get("lloc")})
+                                "nom_excel": e.get("lloc"), "tec_excel": e.get("tecnologia")})
             out.sort(key=lambda x: (x["tec"], x["sector"], str(x["banda"])))
             return out
+
+    # ---------- configuració ----------
+    def config(self):
+        out = dict(CONFIG_DEFECTE)
+        with self.b.con() as c:
+            for r in c.execute("SELECT clau, valor FROM config"):
+                try:
+                    out[r["clau"]] = json.loads(r["valor"])
+                except Exception:
+                    out[r["clau"]] = r["valor"]
+        return out
+
+    def desa_config(self, d):
+        with bloqueig, self.b.con() as c:
+            for k, v in d.items():
+                if k in CONFIG_DEFECTE:
+                    c.execute("INSERT OR REPLACE INTO config VALUES (?,?)", (k, json.dumps(v)))
+        return self.config()
+
+    def copia_seguretat(self, forca=False):
+        """Còpia de netmonitor.db a la carpeta 'copies' (com a molt una per dia, o quan es demana)."""
+        cfg = self.config()
+        dies = float(cfg.get("copia_dies") or 0)
+        if dies <= 0 and not forca:
+            return None
+        d = os.path.join(os.path.dirname(self.b.ruta), "copies")
+        os.makedirs(d, exist_ok=True)
+        fets = sorted(f for f in os.listdir(d) if f.startswith("netmonitor_") and f.endswith(".db"))
+        if fets and not forca:
+            darrera = os.path.getmtime(os.path.join(d, fets[-1]))
+            if time.time() - darrera < dies * 86400 - 600:
+                return None
+        nom = "netmonitor_%s.db" % time.strftime("%Y-%m-%d_%H%M")
+        with self.b.con() as c:
+            c.execute("VACUUM INTO ?", (os.path.join(d, nom),))
+        fets = sorted(f for f in os.listdir(d) if f.startswith("netmonitor_") and f.endswith(".db"))
+        guarda = max(1, int(cfg.get("copies_guardades") or 10))
+        for vell in fets[:-guarda]:
+            try:
+                os.remove(os.path.join(d, vell))
+            except OSError:
+                pass
+        return nom
+
+    # ---------- pendents ----------
+    def pendents(self):
+        """Estacions captades sense torre i llocs de l'Excel sense torre (amb torres candidates pel nom)."""
+        with self.b.con() as c:
+            enll = {r["node"]: r["torre"] for r in c.execute("SELECT node, torre FROM enllacos")}
+            torres = [dict(r) for r in c.execute("SELECT id, nom, municipi, adreca, lat, lon, operadors, estat FROM torres "
+                                                 "WHERE estat IS NULL OR estat<>'desmantellada'")]
+            llocs = {}
+            for r in c.execute("SELECT id, tecnologia, lloc, provincia FROM celles WHERE origen='excel' AND id>1000000 AND lloc<>''"):
+                d = llocs.setdefault(r["lloc"], {"lloc": r["lloc"], "enb": set(), "celles": 0, "tec": set(), "prov": r["provincia"]})
+                d["enb"].add(r["id"] >> 8); d["celles"] += 1; d["tec"].add(r["tecnologia"])
+            vistos = {r[0] for r in c.execute("SELECT DISTINCT node FROM lectures WHERE registrada=1 AND node LIKE 'E:%'")}
+        sense = []
+        for n in self.nodes():
+            if not n.get("torre"):
+                sense.append({"node": n["node"], "nom_excel": n.get("nom_excel"), "n": n["n"], "millor": n["millor"],
+                              "xarxes": n["xarxes"], "darrer": n["darrer"]})
+        excel = []
+        for l, d in sorted(llocs.items()):
+            nodes = ["E:%d" % e for e in sorted(d["enb"])]
+            fet = [enll[n] for n in nodes if n in enll]
+            if fet:
+                continue
+            excel.append({"lloc": l, "nodes": nodes, "celles": d["celles"], "tec": sorted(d["tec"]), "prov": d["prov"],
+                          "vist": any(n in vistos for n in nodes), "candidates": candidates_nom(l, torres)})
+        return {"sense_torre": sense, "excel": excel}
+
+    def enllaca_lloc(self, d):
+        """Enllaça totes les estacions d'un lloc de l'Excel a una torre (confirmades: l'Excel és fiable)."""
+        with self.b.con() as c:
+            enbs = sorted({r[0] >> 8 for r in c.execute("SELECT id FROM celles WHERE origen='excel' AND lloc=? AND id>1000000", (d["lloc"],))})
+        for e in enbs:
+            self.enllac({"node": "E:%d" % e, "torre": int(d["torre"]), "estat": "confirmada"})
+        return {"nodes": len(enbs)}
+
+    # ---------- quadre de freqüències de la torre ----------
+    def frequencies(self, tid):
+        """Agrupat per banda i estació: cada ID amb la seva tecnologia. 'vista' diu si s'ha captat."""
+        grups = {}
+        for x in self.canals_torre(tid):
+            cid, node = x["cell_id"], x["node"]
+            if node.startswith("E:"):
+                u = (cid & 255) % 10
+                banda, mhz = BANDA_4G.get(u, x["banda"] or "?"), MHZ_4G.get(u, 9999)
+                tex = (x.get("tec_excel") or "")
+                tec = "4G" + (" · àncora 5G" if tex.upper().startswith("5G") else "")
+                rep = "eNB " + node[2:]
+            else:
+                b = BANDA_5G.get((cid & 16383) // 1000)
+                banda, mhz = (b if b else (x["banda"] or "?", 9999))
+                tec, rep = "5G SA", "gNB " + node[2:]
+            g = grups.setdefault((mhz, banda, rep), {"banda": banda, "mhz": mhz, "repetidor": rep, "ids": []})
+            g["ids"].append({"id": cid, "tec": tec, "vista": bool(x["n"]), "n": x["n"]})
+        out = sorted(grups.values(), key=lambda g: (g["mhz"], g["repetidor"]))
+        for g in out:
+            g["ids"].sort(key=lambda i: i["id"])
+        return out
+
+    # ---------- resum ----------
+    def resum(self):
+        with self.b.con() as c:
+            q = lambda s, *a: c.execute(s, a).fetchone()[0]
+            ops = {o: q("SELECT COUNT(*) FROM torres WHERE operadors LIKE ? AND (estat IS NULL OR estat<>'desmantellada')", "%" + o + "%") for o in OPERADORS}
+            excel_ids = {r[0] for r in c.execute("SELECT id FROM celles WHERE origen='excel'")}
+            vistes = {r[0] for r in c.execute("SELECT DISTINCT cell_id FROM lectures WHERE registrada=1 AND cell_id IS NOT NULL AND mnc IN ('07','05')")}
+            xarxes = [dict(r) for r in c.execute("SELECT COALESCE(NULLIF(xarxa,''), tec) x, COUNT(*) n FROM lectures WHERE registrada=1 GROUP BY 1 ORDER BY 2 DESC")]
+            sync = [dict(r) for r in c.execute("SELECT * FROM sincronitzacions ORDER BY id DESC LIMIT 5")]
+            nodes = q("SELECT COUNT(DISTINCT node) FROM lectures WHERE registrada=1 AND node<>''")
+            enll = {r["estat"]: r["n"] for r in c.execute("SELECT estat, COUNT(*) n FROM enllacos GROUP BY estat")}
+            return {"torres_operador": ops, "torres": q("SELECT COUNT(*) FROM torres"),
+                    "torres_meves": q("SELECT COUNT(*) FROM torres WHERE font IN ('pc','mòbil','usuari')"),
+                    "celles_excel": len(excel_ids), "celles_excel_vistes": len(excel_ids & vistes),
+                    "celles_noves": len(vistes - excel_ids), "celles_vistes": len(vistes), "estacions": nodes,
+                    "enllacos": enll, "xarxes": xarxes, "sincronitzacions": sync,
+                    "lectures": q("SELECT COUNT(*) FROM lectures WHERE registrada=1"),
+                    "sessions": q("SELECT COUNT(*) FROM sessions")}
+
+    # ---------- sortides amb estadístiques ----------
+    def sessions_detall(self):
+        out = []
+        with self.b.con() as c:
+            for s in self.sessions():
+                if s["arxivada"]:
+                    out.append(s); continue
+                pts = c.execute("SELECT temps, lat, lon, COALESCE(NULLIF(xarxa,''), tec) x FROM lectures WHERE sessio=? AND registrada=1 "
+                                "AND lat IS NOT NULL ORDER BY temps", (s["id"],)).fetchall()
+                dist, temps_x, prev = 0.0, {}, None
+                for p in pts:
+                    if prev is not None:
+                        dd = distancia(prev["lat"], prev["lon"], p["lat"], p["lon"])
+                        dt = (p["temps"] - prev["temps"]) / 1000.0
+                        if dd < 3000:
+                            dist += dd
+                        if 0 < dt < 300:
+                            temps_x[prev["x"] or "?"] = temps_x.get(prev["x"] or "?", 0) + dt
+                    prev = p
+                pas = max(1, len(pts) // 80)
+                s["km"] = round(dist / 1000, 1)
+                s["temps_xarxa"] = temps_x
+                s["traca"] = [[round(p["lat"], 5), round(p["lon"], 5)] for p in pts[::pas]]
+                out.append(s)
+        return out
+
+    def cobertura(self, s, w, n, e, limit=30000):
+        with self.b.con() as c:
+            files = c.execute("SELECT lat, lon, COALESCE(NULLIF(xarxa,''), tec) x, COALESCE(rsrp, dbm) s FROM lectures "
+                              "WHERE registrada=1 AND lat BETWEEN ? AND ? AND lon BETWEEN ? AND ? ORDER BY id DESC LIMIT ?",
+                              (float(s), float(n), float(w), float(e), int(limit))).fetchall()
+            return [[round(r["lat"], 5), round(r["lon"], 5), r["x"], r["s"]] for r in files]
+
+    def torre_de_punt(self, lid):
+        """Per a un punt d'una ruta: la torre on era connectat (de la lectura o de l'enllaç del seu lloc)."""
+        with self.b.con() as c:
+            l = c.execute("SELECT node, torre FROM lectures WHERE id=?", (int(lid),)).fetchone()
+            if not l:
+                return {}
+            tid = l["torre"]
+            if not tid and l["node"]:
+                e = c.execute("SELECT torre FROM enllacos WHERE node=?", (l["node"],)).fetchone()
+                tid = e[0] if e else None
+            if not tid:
+                return {}
+            t = c.execute("SELECT id, nom, municipi, adreca, lat, lon FROM torres WHERE id=?", (tid,)).fetchone()
+            return dict(t) if t else {}
+
+    # ---------- mòbil en directe ----------
+    def mobil_estat(self, d, disp):
+        d["rebut"] = int(time.time() * 1000)
+        d["dispositiu"] = disp
+        ESTAT_MOBIL[disp] = d
+        with bloqueig, self.b.con() as c:
+            ordres = [dict(r) for r in c.execute("SELECT id, ordre FROM mobil_ordres WHERE (dispositiu=? OR dispositiu IS NULL) "
+                                                  "AND lliurada IS NULL ORDER BY id", (disp,))]
+            for o in ordres:
+                c.execute("UPDATE mobil_ordres SET lliurada=? WHERE id=?", (int(time.time() * 1000), o["id"]))
+            for r in d.get("resultats") or []:
+                c.execute("UPDATE mobil_ordres SET resultat=? WHERE id=?", (str(r.get("resultat", "")), int(r.get("id", 0))))
+        return {"ordres": [{"id": o["id"], **json.loads(o["ordre"])} for o in ordres]}
+
+    def mobil_consulta(self):
+        with self.b.con() as c:
+            ordres = [dict(r) for r in c.execute("SELECT * FROM mobil_ordres ORDER BY id DESC LIMIT 15")]
+        ara = time.time() * 1000
+        mobils = []
+        for disp, e in ESTAT_MOBIL.items():
+            e = dict(e); e["fa_s"] = round((ara - e["rebut"]) / 1000)
+            mobils.append(e)
+        return {"mobils": mobils, "ordres": ordres}
+
+    def mobil_ordre(self, d):
+        if d.get("ordre") not in ("config", "sincronitza", "esborra_ruta", "grava", "atura"):
+            raise ValueError("Ordre desconeguda")
+        with bloqueig, self.b.con() as c:
+            c.execute("INSERT INTO mobil_ordres (temps, dispositiu, ordre) VALUES (?,?,?)",
+                      (int(time.time() * 1000), d.get("dispositiu"), json.dumps(d, ensure_ascii=False)))
+        return {"ok": True}
 
     def csv(self, taula):
         consultes = {
@@ -656,6 +868,36 @@ class App:
             for r in cur:
                 w.writerow([str(x).replace(".", ",") if isinstance(x, float) else ("" if x is None else x) for x in r])
         return "\ufeff" + out.getvalue()
+
+
+ESTAT_MOBIL = {}  # darrer estat rebut de cada mòbil (només a la memòria)
+PARAULES_BUIDES = {"torre", "bts", "repetidor", "movistar", "de", "del", "la", "el", "l", "d", "dalt", "zona", "i", "en",
+                   "les", "els", "central", "telefonica"}
+
+
+def paraules(t):
+    import unicodedata, re
+    t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
+    return set(re.sub(r"[^a-z0-9]+", " ", t).split()) - PARAULES_BUIDES
+
+
+def candidates_nom(lloc, torres, maxim=6):
+    """Torres que poden ser el lloc de l'Excel: primer pel nom, després pel municipi."""
+    lw = paraules(lloc)
+    if not lw:
+        return []
+    exactes, munis = [], []
+    for t in torres:
+        if "movistar" not in (t.get("operadors") or "").lower() and not t.get("nom"):
+            continue
+        tw, mw = paraules(t.get("nom")), paraules(t.get("municipi"))
+        if tw and tw <= lw | mw and lw <= tw | mw:
+            exactes.append(t)
+        elif mw and mw <= lw:
+            munis.append(t)
+    sel = exactes or munis
+    return [{"id": t["id"], "nom": t.get("nom") or ((t.get("municipi") or "") + " · " + (t.get("adreca") or "")),
+             "municipi": t.get("municipi"), "lat": t["lat"], "lon": t["lon"], "pel_nom": bool(exactes)} for t in sel[:maxim]]
 
 
 def esc_xml(t):
@@ -720,6 +962,14 @@ def fes_handler(app):
                 if u.path == "/api/sessions": return self.envia(200, app.sessions())
                 if u.path == "/api/descarrega": return self.envia(200, app.b.per_al_mobil())
                 if u.path == "/api/logos": return self.envia(200, app.logos())
+                if u.path == "/api/config": return self.envia(200, app.config())
+                if u.path == "/api/pendents": return self.envia(200, app.pendents())
+                if u.path == "/api/frequencies": return self.envia(200, app.frequencies(q["id"]))
+                if u.path == "/api/resum": return self.envia(200, app.resum())
+                if u.path == "/api/sortides": return self.envia(200, app.sessions_detall())
+                if u.path == "/api/cobertura": return self.envia(200, app.cobertura(q["s"], q["w"], q["n"], q["e"]))
+                if u.path == "/api/torre_punt": return self.envia(200, app.torre_de_punt(q["id"]))
+                if u.path == "/api/mobil": return self.envia(200, app.mobil_consulta())
                 if u.path.startswith("/exporta/") and u.path.endswith(".csv"):
                     t = u.path[len("/exporta/"):-4]
                     return self.envia(200, app.csv(t), "text/csv; charset=utf-8",
@@ -783,6 +1033,11 @@ def fes_handler(app):
                         ids = [r[0] for r in c.execute("SELECT id FROM sessions WHERE arxivada=0 OR arxivada IS NULL")]
                     return self.envia(200, {"fitxers": [app.desa_fitxer_ruta(i) for i in ids]})
                 if u.path == "/api/enllac/treu": return self.envia(200, app.treu_enllac(d))
+                if u.path == "/api/enllac/lloc": return self.envia(200, app.enllaca_lloc(d))
+                if u.path == "/api/config": return self.envia(200, app.desa_config(d))
+                if u.path == "/api/copia": return self.envia(200, {"fitxer": app.copia_seguretat(True)})
+                if u.path == "/api/mobil/estat": return self.envia(200, app.mobil_estat(d, self.headers.get("X-Dispositiu", "mobil")))
+                if u.path == "/api/mobil/ordre": return self.envia(200, app.mobil_ordre(d))
                 return self.envia(404, {"error": "no trobat"})
             except Exception as e:
                 return self.envia(500, {"error": str(e)})
@@ -810,8 +1065,25 @@ def main():
             app.desa_fitxer_ruta(sid)
         except Exception as e:
             print("No s'ha pogut desar la ruta", sid, e)
+    try:
+        f = app.copia_seguretat()
+        if f:
+            print("Còpia de seguretat:", f)
+    except Exception as e:
+        print("No s'ha pogut fer la còpia de seguretat:", e)
+    try:
+        dies = float(app.config().get("arxiva_dies") or 0)
+        if dies > 0:
+            limit = (time.time() - dies * 86400) * 1000
+            with base.con() as c:
+                velles = [r[0] for r in c.execute("SELECT id FROM sessions WHERE (arxivada=0 OR arxivada IS NULL) AND final < ?", (limit,))]
+            for sid in velles:
+                app.arxiva_sessio(sid)
+                print("Sortida arxivada automàticament:", sid)
+    except Exception as e:
+        print("No s'han pogut arxivar sortides velles:", e)
     srv = ThreadingHTTPServer(("0.0.0.0", PORT), fes_handler(app))
-    print("EbreLand Cel·les PC", VERSIO)
+    print("Netmonitor PC", VERSIO)
     print("Base de dades:", base.ruta)
     print("Obre al navegador:  http://localhost:%d" % PORT)
     for ip in ips_locals():
