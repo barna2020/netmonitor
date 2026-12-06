@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
     static final int BG = 0xFF0F1419, CARD = 0xFF1A2028, CARD2 = 0xFF121820, TXT = 0xFFE8EDF2, MUT = 0xFF9AA7B4,
             LINE = 0xFF2C3640, TEAL = 0xFF2DD4BF, TEAL_BG = 0xFF0E3B37, RED = 0xFFE5484D, GREEN = 0xFF30A46C,
             AMBER = 0xFFF5A524, AMBER_BG = 0xFF3A2A0A, BANNER = 0xFF24303C, GRIS_BTN = 0xFF3A4652;
-    static final String VERSIO = "0.7.1";
+    static final String VERSIO = "0.8";
     private static final Executor EXEC = Executors.newSingleThreadExecutor();
 
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -226,7 +226,9 @@ public class MainActivity extends Activity {
             // Només un TA llegit després d'uns segons de trànsit (no el que el mòbil tenia guardat)
             if (mesurant && traficOk && System.currentTimeMillis() - iniciTrafic > 3000
                     && s.tec.equals("LTE") && s.ta != CellObs.NA && s.ta >= 0) {
-                acabaMesura("Torre a uns " + km(s.distanciaTa()) + " (TA " + s.ta + ")\nCel·la " + s.id + " · eNB " + s.enb);
+                if (pos != null) Db.get(this).desaMesuraTa(pos, s);
+                acabaMesura("Torre a uns " + km(s.distanciaTa()) + " (TA " + s.ta + ")\nCel·la " + s.id + " · eNB " + s.enb
+                        + (pos != null ? "\nCercle afegit al Mapa" : ""));
             }
             filaTorre.setVisibility(id.torre != null ? View.VISIBLE : View.GONE);
             bConfirma.setVisibility("suposada".equals(id.estatTorre) ? View.VISIBLE : View.GONE);

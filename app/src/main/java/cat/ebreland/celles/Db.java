@@ -25,7 +25,7 @@ public class Db extends SQLiteOpenHelper {
     private final Context ctx;
 
     private Db(Context c) {
-        super(c, "celles.db", null, 5);
+        super(c, "celles.db", null, 6);
         ctx = c;
     }
 
@@ -41,7 +41,7 @@ public class Db extends SQLiteOpenHelper {
                 + "banda TEXT, rsrp INTEGER, rsrq INTEGER, sinr INTEGER, ta INTEGER, dbm INTEGER, lloc TEXT)");
         db.execSQL("CREATE INDEX idx_lect_sessio ON lectures(sessio)");
         importaExcel(db);
-        onUpgrade(db, 1, 5);
+        onUpgrade(db, 1, 6);
     }
 
     @Override
@@ -70,6 +70,10 @@ public class Db extends SQLiteOpenHelper {
         }
         if (o < 5) {
             db.execSQL("CREATE TABLE IF NOT EXISTS esborrades (id INTEGER PRIMARY KEY)");
+        }
+        if (o < 6) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS mesures_ta (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, lat REAL, lon REAL, "
+                    + "precisio REAL, node TEXT, cell_id INTEGER, ta INTEGER, dist INTEGER)");
         }
     }
 
@@ -598,4 +602,30 @@ public class Db extends SQLiteOpenHelper {
         l.sort((a, b) -> a[1].equals(b[1]) ? 0 : a[1].equals("5G") ? -1 : 1);
         return l;
     }
+
+    // ---------------- mesures de TA (cercles al mapa) ----------------
+    public static class MesuraTa { public long id, temps, cellId; public double lat, lon; public String node; public int ta, dist; }
+
+    public void desaMesuraTa(Location p, CellObs s) {
+        ContentValues v = new ContentValues();
+        v.put("temps", System.currentTimeMillis());
+        v.put("lat", p.getLatitude()); v.put("lon", p.getLongitude()); v.put("precisio", p.getAccuracy());
+        v.put("node", s.node()); v.put("cell_id", s.id); v.put("ta", s.ta); v.put("dist", s.distanciaTa());
+        getWritableDatabase().insert("mesures_ta", null, v);
+    }
+
+    public List<MesuraTa> mesuresTa() {
+        List<MesuraTa> out = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT id, temps, lat, lon, node, cell_id, ta, dist FROM mesures_ta ORDER BY id DESC LIMIT 200", null)) {
+            while (c.moveToNext()) {
+                MesuraTa m = new MesuraTa();
+                m.id = c.getLong(0); m.temps = c.getLong(1); m.lat = c.getDouble(2); m.lon = c.getDouble(3);
+                m.node = c.getString(4); m.cellId = c.getLong(5); m.ta = c.getInt(6); m.dist = c.getInt(7);
+                out.add(m);
+            }
+        }
+        return out;
+    }
+
+    public void esborraMesuresTa() { getWritableDatabase().delete("mesures_ta", null, null); }
 }

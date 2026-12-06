@@ -55,6 +55,8 @@ CREATE TABLE IF NOT EXISTS dispositius (dispositiu TEXT PRIMARY KEY, darrer_id I
 CREATE TABLE IF NOT EXISTS sincronitzacions (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, dispositiu TEXT,
   lectures_noves INTEGER, celles_noves INTEGER, torres_noves INTEGER);
 CREATE TABLE IF NOT EXISTS config (clau TEXT PRIMARY KEY, valor TEXT);
+CREATE TABLE IF NOT EXISTS mesures_ta (id INTEGER PRIMARY KEY AUTOINCREMENT, dispositiu TEXT, id_local INTEGER, temps INTEGER,
+  lat REAL, lon REAL, precisio REAL, node TEXT, cell_id INTEGER, ta INTEGER, dist INTEGER, UNIQUE(dispositiu, id_local));
 CREATE TABLE IF NOT EXISTS mobil_ordres (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, dispositiu TEXT, ordre TEXT,
   lliurada INTEGER, resultat TEXT);
 """
@@ -233,6 +235,13 @@ class Base:
                     if ce.get("millor_senyal") is not None and (pc[0] is None or ce["millor_senyal"] > pc[0]):
                         c.execute("UPDATE celles SET millor_senyal=?, lat=?, lon=? WHERE id=?",
                                   (ce["millor_senyal"], ce["lat"], ce["lon"], ce["id"]))
+
+            # Mesures de TA (cercles de distància)
+            if "mesures_ta" in taules:
+                for r in m.execute("SELECT * FROM mesures_ta"):
+                    c.execute("INSERT OR IGNORE INTO mesures_ta (dispositiu, id_local, temps, lat, lon, precisio, node, cell_id, ta, dist) "
+                              "VALUES (?,?,?,?,?,?,?,?,?,?)", (disp, r["id"], r["temps"], r["lat"], r["lon"], r["precisio"],
+                                                               r["node"], r["cell_id"], r["ta"], r["dist"]))
 
             # Sessions
             ses = {}
@@ -493,7 +502,9 @@ class App:
                         x = c.execute("SELECT lloc FROM celles WHERE id BETWEEN ? AND ? AND lloc<>'' LIMIT 1", (enb << 8, (enb << 8) + 255)).fetchone()
                         nom = x[0] if x else None
                     propers.append({"node": n, "vegades": k, "nom": nom})
-        return {"node": node, "estimada": est, "suggeriments": sug[:8], "punts": len(pts), "propers": propers,
+        with self.b.con() as c:
+            mesures = [dict(r) for r in c.execute("SELECT temps, lat, lon, cell_id, ta, dist FROM mesures_ta WHERE node=? ORDER BY temps DESC", (node,))]
+        return {"node": node, "estimada": est, "suggeriments": sug[:8], "punts": len(pts), "propers": propers, "mesures": mesures,
                 "ta_min_m": round(min(tas) * 78.12) if tas else None, "operador": op}
 
     def sessions(self):

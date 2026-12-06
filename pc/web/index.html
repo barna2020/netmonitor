@@ -410,6 +410,14 @@ window.obreNode = async node => {
       <div class="fila-btn">${n.torre_estat !== 'confirmada' ? `<button class="btn p" onclick="enllaca('${node}',${n.torre},'confirmada')">Confirma</button>` : ''}
       <button class="btn r" onclick="treuEnllac('${node}',true)">No és aquesta</button></div></div>`;
   } else torre = `<div class="card"><b>Sense torre</b><div class="fila-btn"><button class="btn p" onclick="triaAlMapa('${node}')">Tria-la al mapa</button></div></div>`;
+  for (const m of (a.mesures || [])) {
+    const r1 = m.ta * 78.12, r2 = (m.ta + 1) * 78.12;
+    L.circle([m.lat, m.lon], {radius: (r1 + r2) / 2, weight: Math.max(2, 0), color: '#7B3FE4', opacity: .35, fill: false}).addTo(capaExtra);
+    L.circle([m.lat, m.lon], {radius: r1, weight: 2, color: '#7B3FE4', fill: false, dashArray: '5 5'}).addTo(capaExtra);
+    L.circle([m.lat, m.lon], {radius: r2, weight: 2, color: '#7B3FE4', fill: false, dashArray: '5 5'}).bindTooltip(`TA ${m.ta}: torre a ${Math.round(r1)}–${Math.round(r2)} m · ${hora(m.temps)}`).addTo(capaExtra);
+    L.circleMarker([m.lat, m.lon], {radius: 4, color: '#7B3FE4', fillOpacity: 1}).addTo(capaExtra);
+    b.push([m.lat, m.lon]);
+  }
   if (a.estimada) {
     L.marker([a.estimada.lat, a.estimada.lon], {icon: L.divIcon({className: '', html: '<div style="font-size:26px;line-height:26px;color:#7B3FE4;text-shadow:0 0 3px #fff">★</div>', iconSize: [26, 26], iconAnchor: [13, 13]})})
       .bindTooltip('Posició estimada a partir de ' + a.estimada.punts + ' lectures fortes').addTo(capaExtra);
@@ -422,6 +430,8 @@ window.obreNode = async node => {
       <div class="dada"><span>Lectures</span><b>${a.punts}</b></div><div class="dada"><span>Millor senyal</span><b>${n.millor ?? '–'} dBm</b></div>
       <div class="dada"><span>Tecnologia</span><b>${esc(n.xarxes || '–')}</b></div><div class="dada"><span>Bandes</span><b style="font-size:13px">${esc(n.bandes || '–')}</b></div></div>
     <div class="mut" style="margin-top:6px">Vist ${hora(n.primer)} → ${hora(n.darrer)}${a.ta_min_m != null ? ' · TA mínim: torre a ' + km(a.ta_min_m) + ' o menys' : ''}</div>
+    ${(a.mesures || []).length ? `<div class="sec">Mesures de distància (TA)</div><div class="ajuda" style="margin-bottom:6px">Al mapa, en lila: la torre és dins de cada anell. Amb 2 o 3 mesures des de llocs diferents, és on es creuen.</div>
+      ${a.mesures.map(m => `<div class="mut">${hora(m.temps)} · TA ${m.ta} → ${Math.round(m.ta * 78.12)}–${Math.round((m.ta + 1) * 78.12)} m · cel·la ${m.cell_id}</div>`).join('')}` : ''}
     ${a.propers && a.propers.length ? `<div class="sec">Altres estacions al mateix indret</div>
       ${a.propers.map(x => `<div class="card click" onclick="obreNode('${x.node}')"><b>${x.node}</b> <span class="mut">${esc(x.nom || '')} · ${x.vegades} lect.</span></div>`).join('')}` : ''}
     <div class="sec">Torres candidates (prop de la ★)</div>

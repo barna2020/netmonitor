@@ -65,6 +65,7 @@ public class MapaView extends FrameLayout {
         map.getController().setCenter(new GeoPoint(40.818, 0.505));
         map.getOverlays().add(new CapaTorres());
         map.getOverlays().add(new CapaRecorregut());
+        map.getOverlays().add(new CapaMesures());
         jo = new MyLocationNewOverlay(new GpsMyLocationProvider(c), map);
         map.getOverlays().add(jo);
         addView(map, new LayoutParams(-1, -1));
@@ -86,6 +87,55 @@ public class MapaView extends FrameLayout {
         Button bCol = boto(colorPerTecnologia ? "Color: tecnologia" : "Color: per lloc");
         bCol.setOnClickListener(v -> { colorPerTecnologia = !colorPerTecnologia; bCol.setText(colorPerTecnologia ? "Color: tecnologia" : "Color: per lloc"); map.invalidate(); });
         botons.addView(bCol);
+        Button bTa = boto(veureMesures ? "Cercles TA: sí" : "Cercles TA: no");
+        bTa.setOnClickListener(v -> { veureMesures = !veureMesures; bTa.setText(veureMesures ? "Cercles TA: sí" : "Cercles TA: no"); map.invalidate(); });
+        bTa.setOnLongClickListener(v -> {
+            new android.app.AlertDialog.Builder(getContext()).setTitle("Cercles de distància (TA)")
+                    .setMessage("Vols esborrar tots els cercles del mapa? (" + mesures.size() + ")")
+                    .setPositiveButton("Esborra'ls", (dl, w) -> { db.esborraMesuresTa(); refresca(); })
+                    .setNegativeButton("Cancel·la", null).show();
+            return true;
+        });
+        botons.addView(bTa);
+    }
+
+    private boolean veureMesures = true;
+    private List<Db.MesuraTa> mesures = new ArrayList<>();
+
+    /** Cercles de distància de les mesures de TA: la torre és dins de l'anell (TA×78 m fins a (TA+1)×78 m). */
+    private class CapaMesures extends org.osmdroid.views.overlay.Overlay {
+        private final android.graphics.Paint pf = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint pl = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        @Override public void draw(android.graphics.Canvas c, MapView mv, boolean shadow) {
+            if (shadow || !veureMesures || mesures.isEmpty()) return;
+            org.osmdroid.views.Projection pr = mv.getProjection();
+            android.graphics.Point pt0 = new android.graphics.Point();
+            pt.setTextSize(12 * d); pt.setFakeBoldText(true);
+            for (Db.MesuraTa m : mesures) {
+                pr.toPixels(new GeoPoint(m.lat, m.lon), pt0);
+                float r1 = pr.metersToPixels(m.ta * 78.12f, m.lat, mv.getZoomLevelDouble());
+                float r2 = pr.metersToPixels((m.ta + 1) * 78.12f, m.lat, mv.getZoomLevelDouble());
+                int col = colorNode(m.node);
+                android.graphics.Path anell = new android.graphics.Path();
+                anell.setFillType(android.graphics.Path.FillType.EVEN_ODD);
+                anell.addCircle(pt0.x, pt0.y, r2, android.graphics.Path.Direction.CW);
+                anell.addCircle(pt0.x, pt0.y, r1, android.graphics.Path.Direction.CW);
+                pf.setStyle(android.graphics.Paint.Style.FILL);
+                pf.setColor((col & 0x00FFFFFF) | 0x33000000);
+                c.drawPath(anell, pf);
+                pl.setStyle(android.graphics.Paint.Style.STROKE); pl.setStrokeWidth(2 * d); pl.setColor(col);
+                c.drawCircle(pt0.x, pt0.y, r1, pl);
+                c.drawCircle(pt0.x, pt0.y, r2, pl);
+                pf.setColor(col);
+                c.drawCircle(pt0.x, pt0.y, 4 * d, pf);
+                String et = (m.node == null ? "" : m.node) + " · " + m.dist + " m";
+                pt.setColor(0xFFFFFFFF); pt.setStyle(android.graphics.Paint.Style.STROKE); pt.setStrokeWidth(3 * d);
+                c.drawText(et, pt0.x + 6 * d, pt0.y - r2 - 4 * d, pt);
+                pt.setColor(col); pt.setStyle(android.graphics.Paint.Style.FILL);
+                c.drawText(et, pt0.x + 6 * d, pt0.y - r2 - 4 * d, pt);
+            }
+        }
     }
 
     private Button boto(String t) {
@@ -120,6 +170,7 @@ public class MapaView extends FrameLayout {
         for (String x : Config.rutesVisibles(getContext())) { try { ses.add(Long.parseLong(x)); } catch (Exception ignored) {} }
         if (RecordingService.gravant && RecordingService.sessio > 0) ses.add(RecordingService.sessio);
         punts = db.punts(ses, 20000);
+        mesures = db.mesuresTa();
         map.invalidate();
     }
 
