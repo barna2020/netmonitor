@@ -71,6 +71,7 @@ public class RecordingService extends Service {
         h = new Handler(Looper.getMainLooper());
         lm = getSystemService(LocationManager.class);
         tm = getSystemService(TelephonyManager.class);
+        Xarxa.inicia(this);
         try {
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, ll, Looper.getMainLooper());
         } catch (Exception ignored) {}
@@ -129,15 +130,16 @@ public class RecordingService extends Service {
         if (!desa) return;
 
         Db db = Db.get(this);
+        String xarxa = Xarxa.etiqueta(serv);
         if (serv == null) {
-            db.desaLectura(sessio, ara, darreraPos, null, "");
+            db.desaLectura(sessio, ara, darreraPos, null, "", xarxa, null);
             llocActual = "Sense servei";
         } else {
-            Db.Ident id = db.identifica(serv);
-            llocActual = id.nivell < 3 ? id.lloc : "Desconeguda";
+            Db.Ident id = db.identifica(serv, darreraPos);
+            llocActual = (id.lloc.isEmpty() ? "Desconeguda" : id.lloc) + " · " + xarxa;
             for (CellObs o : celles) {
-                String lloc = o == serv ? id.lloc : "";
-                db.desaLectura(sessio, ara, darreraPos, o, lloc);
+                if (o == serv) db.desaLectura(sessio, ara, darreraPos, o, id.lloc, xarxa, id);
+                else db.desaLectura(sessio, ara, darreraPos, o, "", "", null);
                 if (db.anotaVista(o, darreraPos, ara)) novesCelles++;
             }
         }

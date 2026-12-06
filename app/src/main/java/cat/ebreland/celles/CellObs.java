@@ -30,6 +30,27 @@ public class CellObs {
     public int pci = NA, tac = NA, arfcn = NA;
     public String banda = "";
     public int rsrp = NA, rsrq = NA, sinr = NA, ta = NA, dbm = NA;
+    /** Número de lloc: eNB en 4G, gNB en 5G SA (NCI / 16384). */
+    public long lloc = -1;
+    /** Identificador del lloc per a la base de dades: "E:430006" o "G:430073". */
+    public String node() {
+        if (lloc <= 0) return "";
+        return (tec.equals("NR") ? "G:" : tec.equals("LTE") ? "E:" : tec.substring(0, 1) + ":") + lloc;
+    }
+    public String provincia() {
+        String s = String.valueOf(lloc);
+        if (lloc <= 0 || s.length() < 5) return "";
+        switch (s.substring(0, 2)) {
+            case "43": return "Tarragona";
+            case "12": return "Castelló";
+            case "44": return "Terol";
+            case "25": return "Lleida";
+            case "50": return "Saragossa";
+            case "46": return "València";
+            case "08": return "Barcelona";
+            default: return "";
+        }
+    }
 
     public boolean teId() { return id > 0 && id != NA && id != Long.MAX_VALUE; }
 
@@ -69,7 +90,7 @@ public class CellObs {
             o.tec = "LTE";
             o.mcc = nn(id.getMccString()); o.mnc = nn(id.getMncString());
             int eci = id.getCi();
-            if (eci != NA && eci > 0) { o.id = eci; o.enb = eci >> 8; o.sector = eci & 0xFF; }
+            if (eci != NA && eci > 0) { o.id = eci; o.enb = eci >> 8; o.sector = eci & 0xFF; o.lloc = o.enb; }
             o.pci = id.getPci(); o.tac = id.getTac(); o.arfcn = id.getEarfcn();
             o.banda = Bands.lte(o.arfcn, Build.VERSION.SDK_INT >= 30 ? id.getBands() : null);
             o.rsrp = s.getRsrp(); o.rsrq = s.getRsrq(); o.sinr = s.getRssnr();
@@ -80,7 +101,7 @@ public class CellObs {
             o.tec = "NR";
             o.mcc = nn(id.getMccString()); o.mnc = nn(id.getMncString());
             long nci = id.getNci();
-            if (nci != Long.MAX_VALUE && nci > 0) o.id = nci;
+            if (nci != Long.MAX_VALUE && nci > 0) { o.id = nci; o.lloc = nci >> 14; o.sector = (int) (nci & 16383); }
             o.pci = id.getPci(); o.tac = id.getTac(); o.arfcn = id.getNrarfcn();
             o.banda = Bands.nr(Build.VERSION.SDK_INT >= 30 ? id.getBands() : null);
             o.rsrp = s.getSsRsrp(); o.rsrq = s.getSsRsrq(); o.sinr = s.getSsSinr();
@@ -92,7 +113,7 @@ public class CellObs {
             o.tec = "WCDMA";
             o.mcc = nn(id.getMccString()); o.mnc = nn(id.getMncString());
             int cid = id.getCid();
-            if (cid != NA && cid > 0) o.id = cid;
+            if (cid != NA && cid > 0) { o.id = cid; o.lloc = cid >> 16; }
             o.pci = id.getPsc(); o.tac = id.getLac(); o.arfcn = id.getUarfcn();
             o.banda = "3G";
             o.dbm = s.getDbm();

@@ -10,8 +10,10 @@ import android.location.Location;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
-/** Base de dades de l'app: cel·les conegudes, sessions i lectures. */
+/** Base de dades: cel·les, torres, enllaços cel·la-torre, sessions i lectures. */
 public class Db extends SQLiteOpenHelper {
     private static Db inst;
 
@@ -23,7 +25,7 @@ public class Db extends SQLiteOpenHelper {
     private final Context ctx;
 
     private Db(Context c) {
-        super(c, "celles.db", null, 1);
+        super(c, "celles.db", null, 2);
         ctx = c;
     }
 
@@ -39,17 +41,28 @@ public class Db extends SQLiteOpenHelper {
                 + "banda TEXT, rsrp INTEGER, rsrq INTEGER, sinr INTEGER, ta INTEGER, dbm INTEGER, lloc TEXT)");
         db.execSQL("CREATE INDEX idx_lect_sessio ON lectures(sessio)");
         importaExcel(db);
+        onUpgrade(db, 1, 2);
     }
 
     @Override
-    public void onUpgrade(SQLiteDatabase db, int o, int n) {}
+    public void onUpgrade(SQLiteDatabase db, int o, int n) {
+        if (o < 2) {
+            db.execSQL("ALTER TABLE lectures ADD COLUMN xarxa TEXT");
+            db.execSQL("ALTER TABLE lectures ADD COLUMN node TEXT");
+            db.execSQL("ALTER TABLE lectures ADD COLUMN torre INTEGER");
+            db.execSQL("ALTER TABLE lectures ADD COLUMN torre_estat TEXT");
+            db.execSQL("CREATE TABLE torres (id INTEGER PRIMARY KEY AUTOINCREMENT, prov TEXT, municipi TEXT, lat REAL, lon REAL, "
+                    + "operadors TEXT, adreca TEXT, nom TEXT, font TEXT)");
+            db.execSQL("CREATE TABLE enllacos (node TEXT PRIMARY KEY, torre INTEGER, estat TEXT, temps INTEGER)");
+            importaTorres(db);
+        }
+    }
 
-    /** Carrega les cel·les dels Excel (fitxer assets/celles.csv). */
     private void importaExcel(SQLiteDatabase db) {
         db.beginTransaction();
         try (BufferedReader r = new BufferedReader(new InputStreamReader(
                 ctx.getAssets().open("celles.csv"), StandardCharsets.UTF_8))) {
-            String line = r.readLine(); // capçalera
+            String line = r.readLine();
             while ((line = r.readLine()) != null) {
                 String[] p = line.split(";", -1);
                 if (p.length < 6) continue;
@@ -70,53 +83,196 @@ public class Db extends SQLiteOpenHelper {
         }
     }
 
-    /** Resultat d'identificar una cel·la. */
-    public static class Ident {
-        public int nivell;      // 1 = coneguda, 2 = mateix eNB, 3 = desconeguda
-        public String lloc = "";
-        public String detall = "";
-        public boolean nova;    // detectada per l'app (no era als Excel)
+    private void importaTorres(SQLiteDatabase db) {
+        db.beginTransaction();
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                ctx.getAssets().open("torres.csv"), StandardCharsets.UTF_8))) {
+            String line = r.readLine();
+            while ((line = r.readLine()) != null) {
+                String[] p = line.split(";", -1);
+                if (p.length < 7) continue;
+                ContentValues v = new ContentValues();
+                v.put("id", Long.parseLong(p[0]));
+                v.put("prov", p[1]);
+                v.put("municipi", p[2]);
+                v.put("lat", Double.parseDouble(p[3]));
+                v.put("lon", Double.parseDouble(p[4]));
+                v.put("operadors", p[5]);
+                v.put("adreca", p[6]);
+                v.put("font", "antenasmoviles.es");
+                db.insertWithOnConflict("torres", null, v, SQLiteDatabase.CONFLICT_IGNORE);
+            }
+            db.setTransactionSuccessful();
+        } catch (Exception ignored) {
+        } finally {
+            db.endTransaction();
+        }
     }
 
-    public Ident identifica(CellObs o) {
+    // ---------------- torres ----------------
+
+    public static class Torre {
+        public long id;
+        public String prov, municipi, operadors, adreca, nom;
+        public double lat, lon;
+        public float dist = -1;   // metres fins a la posició actual
+        public String titol() {
+            if (nom != null && !nom.isEmpty()) return nom;
+            return municipi + " · " + adreca;
+        }
+        public boolean te(String operador) { return operadors != null && operadors.contains(operador); }
+    }
+
+    private static Torre torre(Cursor c) {
+        Torre t = new Torre();
+        t.id = c.getLong(0); t.prov = c.getString(1); t.municipi = c.getString(2);
+        t.lat = c.getDouble(3); t.lon = c.getDouble(4); t.operadors = c.getString(5);
+        t.adreca = c.getString(6); t.nom = c.getString(7);
+        return t;
+    }
+
+    private static final String COLS_T = "id, prov, municipi, lat, lon, operadors, adreca, nom";
+
+    public Torre torre(long id) {
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT " + COLS_T + " FROM torres WHERE id=?",
+                new String[]{String.valueOf(id)})) {
+            return c.moveToFirst() ? torre(c) : null;
+        }
+    }
+
+    /** Torres properes a una posició (opcionalment només d'un operador), ordenades per distància. */
+    public List<Torre> properes(double lat, double lon, String operador, int max, double radiKm) {
+        double dLat = radiKm / 111.0, dLon = radiKm / (111.0 * Math.cos(Math.toRadians(lat)));
+        List<Torre> out = new ArrayList<>();
+        String sql = "SELECT " + COLS_T + " FROM torres WHERE lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?"
+                + (operador != null ? " AND operadors LIKE ?" : "");
+        String[] a = operador != null
+                ? new String[]{"" + (lat - dLat), "" + (lat + dLat), "" + (lon - dLon), "" + (lon + dLon), "%" + operador + "%"}
+                : new String[]{"" + (lat - dLat), "" + (lat + dLat), "" + (lon - dLon), "" + (lon + dLon)};
+        float[] d = new float[1];
+        try (Cursor c = getReadableDatabase().rawQuery(sql, a)) {
+            while (c.moveToNext()) {
+                Torre t = torre(c);
+                Location.distanceBetween(lat, lon, t.lat, t.lon, d);
+                t.dist = d[0];
+                out.add(t);
+            }
+        }
+        out.sort((x, y) -> Float.compare(x.dist, y.dist));
+        return out.size() > max ? new ArrayList<>(out.subList(0, max)) : out;
+    }
+
+    public List<Torre> totesTorres() {
+        List<Torre> out = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT " + COLS_T + " FROM torres", null)) {
+            while (c.moveToNext()) out.add(torre(c));
+        }
+        return out;
+    }
+
+    public long novaTorre(double lat, double lon, String nom, String operador) {
+        ContentValues v = new ContentValues();
+        v.put("prov", ""); v.put("municipi", ""); v.put("lat", lat); v.put("lon", lon);
+        v.put("operadors", operador); v.put("adreca", ""); v.put("nom", nom); v.put("font", "usuari");
+        return getWritableDatabase().insert("torres", null, v);
+    }
+
+    public void posaNomTorre(long id, String nom) {
+        ContentValues v = new ContentValues();
+        v.put("nom", nom);
+        getWritableDatabase().update("torres", v, "id=?", new String[]{String.valueOf(id)});
+    }
+
+    // ---------------- enllaços node -> torre ----------------
+
+    public void enllaca(String node, long torre, String estat) {
+        if (node == null || node.isEmpty()) return;
+        ContentValues v = new ContentValues();
+        v.put("node", node); v.put("torre", torre); v.put("estat", estat); v.put("temps", System.currentTimeMillis());
+        getWritableDatabase().insertWithOnConflict("enllacos", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    /** Torre enllaçada a un node: {torre, estat} o null. */
+    public Object[] enllac(String node) {
+        if (node == null || node.isEmpty()) return null;
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT torre, estat FROM enllacos WHERE node=?", new String[]{node})) {
+            return c.moveToFirst() ? new Object[]{c.getLong(0), c.getString(1)} : null;
+        }
+    }
+
+    public List<String> nodesDeTorre(long torre) {
+        List<String> out = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT node, estat FROM enllacos WHERE torre=? ORDER BY node",
+                new String[]{String.valueOf(torre)})) {
+            while (c.moveToNext()) out.add(c.getString(0) + ("confirmada".equals(c.getString(1)) ? " ✔" : " (suposada)"));
+        }
+        return out;
+    }
+
+    // ---------------- identificació ----------------
+
+    public static class Ident {
+        public int nivell = 3;          // 1 = coneguda, 2 = mateix lloc (eNB) conegut, 3 = desconeguda
+        public String lloc = "";        // nom a mostrar
+        public String detall = "";
+        public Torre torre;             // torre física, si se sap
+        public String estatTorre = "";  // confirmada / suposada / proposta
+        public Torre proposta;          // torre més probable segons el GPS (si no n'hi ha cap d'enllaçada)
+    }
+
+    public static String operadorDe(String mnc) {
+        if (mnc == null) return null;
+        switch (mnc) {
+            case "05": case "07": return "Movistar";
+            case "01": case "06": return "Vodafone";
+            case "03": case "09": return "Orange";
+            case "22": return "Digi";
+            default: return null;
+        }
+    }
+
+    public Ident identifica(CellObs o, Location pos) {
         Ident r = new Ident();
-        r.nivell = 3;
         if (!o.teId()) { r.detall = "Sense identificador"; return r; }
-        SQLiteDatabase db = getReadableDatabase();
-        try (Cursor c = db.rawQuery("SELECT lloc, origen, notes, tecnologia FROM celles WHERE id=?",
-                new String[]{String.valueOf(o.id)})) {
-            if (c.moveToFirst()) {
-                String lloc = c.getString(0);
-                if (lloc != null && !lloc.isEmpty()) {
+        String node = o.node();
+        // 1. Nom dels Excel (per ECI exacte o per eNB)
+        String llocExcel = null, notes = null;
+        if (o.tec.equals("LTE") || o.tec.equals("WCDMA") || o.tec.equals("GSM")) {
+            try (Cursor c = getReadableDatabase().rawQuery("SELECT lloc, notes, origen FROM celles WHERE id=?",
+                    new String[]{String.valueOf(o.id)})) {
+                if (c.moveToFirst() && c.getString(0) != null && !c.getString(0).isEmpty()) {
+                    llocExcel = c.getString(0); notes = c.getString(1);
                     r.nivell = 1;
-                    r.lloc = lloc;
-                    r.nova = "detectada".equals(c.getString(1));
-                    r.detall = c.getString(1).equals("excel") ? "Coneguda (Excel)" : "Coneguda (detectada abans)";
-                    String notes = c.getString(2);
-                    if (notes != null && !notes.isEmpty()) r.detall += " · " + notes;
-                    return r;
+                    r.detall = "excel".equals(c.getString(2)) ? "Cel·la coneguda (Excel)" : "Cel·la coneguda (detectada abans)";
                 }
-                r.nova = true;
+            }
+            if (llocExcel == null && o.tec.equals("LTE") && o.enb != CellObs.NA) {
+                llocExcel = llocEnb(o.enb);
+                if (llocExcel != null) { r.nivell = 2; r.detall = "Cel·la nova d'un repetidor conegut (eNB " + o.enb + ")"; }
             }
         }
-        if (o.tec.equals("LTE") && o.enb != CellObs.NA) {
-            String lloc = llocEnb(o.enb);
-            if (lloc != null) {
-                r.nivell = 2;
-                r.lloc = lloc;
-                r.detall = "Cel·la nova d'un repetidor conegut (eNB " + o.enb + ")";
-                return r;
-            }
+        // 2. Torre física enllaçada
+        Object[] e = enllac(node);
+        if (e != null) {
+            r.torre = torre((Long) e[0]);
+            r.estatTorre = (String) e[1];
+            if (r.nivell == 3) { r.nivell = 1; r.detall = "Torre " + r.estatTorre; }
         }
-        r.detall = "Repetidor desconegut";
+        if (llocExcel != null) r.lloc = llocExcel;
+        else if (r.torre != null) r.lloc = r.torre.titol();
+        if (notes != null && !notes.isEmpty()) r.detall += " · " + notes;
+        // 3. Proposta per GPS si no hi ha torre
+        if (r.torre == null && pos != null) {
+            List<Torre> p = properes(pos.getLatitude(), pos.getLongitude(), operadorDe(o.mnc), 1, 15);
+            if (!p.isEmpty()) { r.proposta = p.get(0); }
+        }
+        if (r.nivell == 3) r.detall = "Lloc desconegut (" + node + ")";
         return r;
     }
 
-    /** Nom del lloc d'un eNB a partir de les cel·les conegudes del mateix eNB. */
     public String llocEnb(int enb) {
-        SQLiteDatabase db = getReadableDatabase();
         long lo = ((long) enb) << 8, hi = lo + 255;
-        try (Cursor c = db.rawQuery("SELECT lloc FROM celles WHERE id BETWEEN ? AND ? AND lloc<>'' "
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT lloc FROM celles WHERE id BETWEEN ? AND ? AND lloc<>'' "
                         + "ORDER BY (notes LIKE 'No localitzat%'), (origen<>'excel') LIMIT 1",
                 new String[]{String.valueOf(lo), String.valueOf(hi)})) {
             if (c.moveToFirst()) return c.getString(0);
@@ -124,28 +280,24 @@ public class Db extends SQLiteOpenHelper {
         return null;
     }
 
-    /** Anota que s'ha vist una cel·la; si no existia, l'afegeix com a detectada. Torna true si és nova. */
+    /** Anota una cel·la vista; torna true si és nova. */
     public boolean anotaVista(CellObs o, Location loc, long ara) {
         if (!o.teId()) return false;
         SQLiteDatabase db = getWritableDatabase();
         boolean nova = false;
         Integer millor = null;
         try (Cursor c = db.rawQuery("SELECT millor_senyal FROM celles WHERE id=?", new String[]{String.valueOf(o.id)})) {
-            if (c.moveToFirst()) {
-                if (!c.isNull(0)) millor = c.getInt(0);
-            } else {
-                nova = true;
-            }
+            if (c.moveToFirst()) { if (!c.isNull(0)) millor = c.getInt(0); } else nova = true;
         }
         if (nova) {
             ContentValues v = new ContentValues();
             v.put("id", o.id);
-            v.put("tecnologia", o.tec + (o.banda.isEmpty() ? "" : " " + o.banda));
+            v.put("tecnologia", (o.tec.equals("NR") ? "5G SA" : o.tec) + (o.banda.isEmpty() ? "" : " " + o.banda));
             String lloc = (o.tec.equals("LTE") && o.enb != CellObs.NA) ? llocEnb(o.enb) : null;
             v.put("lloc", lloc == null ? "" : lloc);
-            v.put("provincia", "");
+            v.put("provincia", o.provincia());
             v.put("amplada", "");
-            v.put("notes", lloc == null ? "Detectada per l'app" : "Detectada per l'app (mateix eNB)");
+            v.put("notes", "Detectada per l'app" + (o.tec.equals("NR") ? " · gNB " + o.lloc : ""));
             v.put("origen", "detectada");
             v.put("primer_vist", ara);
             db.insert("celles", null, v);
@@ -158,13 +310,10 @@ public class Db extends SQLiteOpenHelper {
         if (!o.banda.isEmpty()) u.put("banda", o.banda);
         int s = o.senyal();
         if (s != CellObs.NA && loc != null && (millor == null || s > millor)) {
-            u.put("millor_senyal", s);
-            u.put("lat", loc.getLatitude());
-            u.put("lon", loc.getLongitude());
+            u.put("millor_senyal", s); u.put("lat", loc.getLatitude()); u.put("lon", loc.getLongitude());
         }
         db.update("celles", u, "id=?", new String[]{String.valueOf(o.id)});
-        db.execSQL("UPDATE celles SET cops=cops+1, primer_vist=COALESCE(primer_vist, ?) WHERE id=?",
-                new Object[]{ara, o.id});
+        db.execSQL("UPDATE celles SET cops=cops+1, primer_vist=COALESCE(primer_vist, ?) WHERE id=?", new Object[]{ara, o.id});
         return nova;
     }
 
@@ -179,14 +328,13 @@ public class Db extends SQLiteOpenHelper {
                 new Object[]{ara, id, id});
     }
 
-    public void desaLectura(long sessio, long temps, Location loc, CellObs o, String lloc) {
+    public void desaLectura(long sessio, long temps, Location loc, CellObs o, String lloc, String xarxa, Ident id) {
         ContentValues v = new ContentValues();
         v.put("sessio", sessio);
         v.put("temps", temps);
+        v.put("xarxa", xarxa);
         if (loc != null) {
-            v.put("lat", loc.getLatitude());
-            v.put("lon", loc.getLongitude());
-            v.put("precisio", loc.getAccuracy());
+            v.put("lat", loc.getLatitude()); v.put("lon", loc.getLongitude()); v.put("precisio", loc.getAccuracy());
             if (loc.hasAltitude()) v.put("altitud", loc.getAltitude());
             if (loc.hasSpeed()) v.put("velocitat", loc.getSpeed());
         }
@@ -195,27 +343,54 @@ public class Db extends SQLiteOpenHelper {
             v.put("tec", "SENSE SERVEI");
         } else {
             v.put("registrada", o.registrada ? 1 : 0);
-            v.put("tec", o.tec);
-            v.put("mcc", o.mcc);
-            v.put("mnc", o.mnc);
+            v.put("tec", o.tec); v.put("mcc", o.mcc); v.put("mnc", o.mnc);
             if (o.teId()) v.put("cell_id", o.id);
-            put(v, "enb", o.enb); put(v, "sector", o.sector); put(v, "pci", o.pci);
+            if (o.lloc > 0) v.put("enb", o.lloc);
+            v.put("node", o.node());
+            put(v, "sector", o.sector); put(v, "pci", o.pci);
             put(v, "tac", o.tac); put(v, "arfcn", o.arfcn);
             v.put("banda", o.banda);
             put(v, "rsrp", o.rsrp); put(v, "rsrq", o.rsrq); put(v, "sinr", o.sinr);
             put(v, "ta", o.ta); put(v, "dbm", o.dbm);
             v.put("lloc", lloc);
+            if (id != null && id.torre != null) { v.put("torre", id.torre.id); v.put("torre_estat", id.estatTorre); }
+            else if (id != null && id.proposta != null) { v.put("torre", id.proposta.id); v.put("torre_estat", "proposta GPS"); }
         }
         getWritableDatabase().insert("lectures", null, v);
     }
 
-    private static void put(ContentValues v, String k, int x) {
-        if (x != CellObs.NA) v.put(k, x);
-    }
+    private static void put(ContentValues v, String k, int x) { if (x != CellObs.NA) v.put(k, x); }
 
     public int compta(String sql, String... args) {
         try (Cursor c = getReadableDatabase().rawQuery(sql, args)) {
             return c.moveToFirst() ? c.getInt(0) : 0;
         }
+    }
+
+    /** Punt d'un recorregut per al mapa. */
+    public static class Punt {
+        public long id, temps;
+        public double lat, lon;
+        public String node, tec, xarxa, banda, lloc;
+        public int rsrp, ta, pci;
+        public long cellId, torre;
+    }
+
+    public List<Punt> punts(long sessio, int max) {
+        List<Punt> out = new ArrayList<>();
+        String w = sessio > 0 ? " AND sessio=" + sessio : "";
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT id, temps, lat, lon, node, tec, xarxa, banda, lloc, "
+                + "COALESCE(rsrp, dbm, 0), COALESCE(ta, -1), COALESCE(pci, -1), COALESCE(cell_id, 0), COALESCE(torre, 0) "
+                + "FROM lectures WHERE registrada=1 AND lat IS NOT NULL" + w + " ORDER BY id DESC LIMIT " + max, null)) {
+            while (c.moveToNext()) {
+                Punt p = new Punt();
+                p.id = c.getLong(0); p.temps = c.getLong(1); p.lat = c.getDouble(2); p.lon = c.getDouble(3);
+                p.node = c.getString(4); p.tec = c.getString(5); p.xarxa = c.getString(6); p.banda = c.getString(7);
+                p.lloc = c.getString(8); p.rsrp = c.getInt(9); p.ta = c.getInt(10); p.pci = c.getInt(11);
+                p.cellId = c.getLong(12); p.torre = c.getLong(13);
+                out.add(p);
+            }
+        }
+        return out;
     }
 }

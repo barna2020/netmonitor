@@ -3,6 +3,8 @@ package cat.ebreland.celles;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -14,38 +16,53 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.telephony.CellInfo;
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
 import android.telephony.TelephonyManager;
+import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
-    private static final int NAVY = 0xFF13243D, MINT = 0xFF73E2B9, GREEN = 0xFF0A6B5A,
-            BG = 0xFFF3F6FA, GREY = 0xFF55657C, LINE = 0xFFDFE6F0;
+    static final int NAVY = 0xFF13243D, MINT = 0xFF73E2B9, GREEN = 0xFF0A6B5A,
+            BG = 0xFFF3F6FA, GREY = 0xFF55657C, LINE = 0xFFDFE6F0, AMBER = 0xFFB06A00, RED = 0xFFB03A2E;
     private static final Executor EXEC = Executors.newSingleThreadExecutor();
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private TelephonyManager tm;
     private LocationManager lm;
     private Location pos;
-    private int override = TelephonyDisplayInfo.OVERRIDE_NETWORK_TYPE_NONE;
     private boolean permisos;
+    private CellObs servActual;
+    private Db.Ident identActual;
+    private String darrerNode = "";
+    private final LinkedList<String> canvis = new LinkedList<>();
+    private final java.util.Set<String> ignorats = new java.util.HashSet<>();
 
-    private TextView tSub, tLloc, tDetall, tTec, tRsrp, tSenyalInfo, tGps, tEstat, tBd;
+    private FrameLayout cos;
+    private View pDirecte, pTorres;
+    private MapaView pMapa;
+    private Button tabD, tabM, tabT;
+
+    private TextView tXarxa, tSub, tLloc, tDetall, tTec, tRsrp, tSenyalInfo, tGps, tEstat, tBd, tCanvis, tProposta;
     private View barra;
-    private LinearLayout graella, veines;
+    private LinearLayout graella, veines, cProposta, cNr, llistaTorres;
+    private TextView tNr;
     private Button bGrava;
 
     private final LocationListener ll = l -> { pos = l; pintaGps(); };
@@ -90,15 +107,9 @@ public class MainActivity extends Activity {
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, ll, Looper.getMainLooper());
             pos = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);
         } catch (Exception ignored) {}
-        if (checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) {
-            try { tm.registerTelephonyCallback(getMainExecutor(), new Display()); } catch (Exception ignored) {}
-        }
+        Xarxa.inicia(this);
         h.removeCallbacks(tic);
         h.post(tic);
-    }
-
-    private class Display extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-        @Override public void onDisplayInfoChanged(TelephonyDisplayInfo d) { override = d.getOverrideNetworkType(); }
     }
 
     @SuppressLint("MissingPermission")
@@ -114,30 +125,38 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ---------- pintar les dades ----------
+    // ---------------- Directe ----------------
 
     private void pinta(List<CellObs> celles) {
         CellObs s = null;
         for (CellObs o : celles) if (o.registrada) { s = o; break; }
-        String xarxa = override == TelephonyDisplayInfo.OVERRIDE_NETWORK_TYPE_NR_NSA ? " · 5G NSA"
-                : override == TelephonyDisplayInfo.OVERRIDE_NETWORK_TYPE_NR_ADVANCED ? " · 5G+"
-                : override == TelephonyDisplayInfo.OVERRIDE_NETWORK_TYPE_LTE_CA ? " · 4G+" : "";
+        servActual = s;
+        String et = Xarxa.etiqueta(s);
+        tXarxa.setText(et);
+        ((GradientDrawable) tXarxa.getBackground()).setColor(Xarxa.color(et));
+        Db db = Db.get(this);
         if (s == null) {
-            tSub.setText("Sense servei" + xarxa);
+            tSub.setText("Sense servei");
             tLloc.setText("Sense cobertura");
             tDetall.setText("No hi ha cap cel·la connectada");
             tTec.setText("");
             tRsrp.setText("–");
             tSenyalInfo.setText("");
             graella.removeAllViews();
+            cProposta.setVisibility(View.GONE);
+            identActual = null;
         } else {
-            tSub.setText(Bands.operador(s.mcc, s.mnc) + " · " + nomTec(s.tec) + xarxa);
-            Db.Ident id = Db.get(this).identifica(s);
-            tLloc.setText(id.nivell < 3 ? id.lloc : "Repetidor desconegut");
-            tDetall.setText(id.detall);
-            tDetall.setTextColor(id.nivell == 1 ? GREEN : id.nivell == 2 ? 0xFFB06A00 : 0xFFB03A2E);
-            String linia = nomTec(s.tec) + " " + s.banda;
-            if (s.enb != CellObs.NA) linia += " · eNB " + s.enb + " · Sector " + (s.sector / 10);
+            tSub.setText(Bands.operador(s.mcc, s.mnc) + (s.provincia().isEmpty() ? "" : " · " + s.provincia()));
+            Db.Ident id = db.identifica(s, pos);
+            identActual = id;
+            tLloc.setText(id.lloc.isEmpty() ? "Lloc desconegut" : id.lloc);
+            String det = id.detall;
+            if (id.torre != null) det += "\nTorre " + id.estatTorre + ": " + id.torre.titol() + distTxt(id.torre);
+            tDetall.setText(det);
+            tDetall.setTextColor(id.nivell == 1 ? GREEN : id.nivell == 2 ? AMBER : RED);
+            String linia = (s.tec.equals("NR") ? "5G SA" : nomTec(s.tec)) + " " + s.banda;
+            if (s.tec.equals("LTE") && s.enb != CellObs.NA) linia += " · eNB " + s.enb + " · Sector " + (s.sector / 10);
+            if (s.tec.equals("NR") && s.lloc > 0) linia += " · gNB " + s.lloc + " · Cel·la " + s.sector;
             tTec.setText(linia.trim());
             int sen = s.senyal();
             tRsrp.setText(sen == CellObs.NA ? "–" : sen + " dBm");
@@ -145,32 +164,51 @@ public class MainActivity extends Activity {
             pintaBarra(sen);
             graella.removeAllViews();
             int d = s.distanciaTa();
+            boolean nr = s.tec.equals("NR");
             String[][] kv = {
-                    {s.tec.equals("LTE") ? "ECI" : "Cell ID", s.teId() ? String.valueOf(s.id) : "–"},
-                    {"eNB", CellObs.v(s.enb)},
+                    {s.tec.equals("LTE") ? "ECI" : nr ? "NCI" : "Cell ID", s.teId() ? String.valueOf(s.id) : "–"},
+                    {nr ? "gNB" : s.tec.equals("LTE") ? "eNB" : "RNC", s.lloc > 0 ? String.valueOf(s.lloc) : "–"},
                     {"Cel·la", CellObs.v(s.sector)},
                     {s.tec.equals("GSM") ? "BSIC" : s.tec.equals("WCDMA") ? "PSC" : "PCI", CellObs.v(s.pci)},
-                    {s.tec.equals("LTE") || s.tec.equals("NR") ? "TAC" : "LAC", CellObs.v(s.tac)},
-                    {s.tec.equals("LTE") ? "EARFCN" : "ARFCN", CellObs.v(s.arfcn)},
+                    {s.tec.equals("LTE") || nr ? "TAC" : "LAC", CellObs.v(s.tac)},
+                    {s.tec.equals("LTE") ? "EARFCN" : nr ? "NR-ARFCN" : "ARFCN", CellObs.v(s.arfcn)},
                     {"RSRQ", s.rsrq == CellObs.NA ? "–" : s.rsrq + " dB"},
                     {"SINR", s.sinr == CellObs.NA ? "–" : s.sinr + " dB"},
                     {"TA", CellObs.v(s.ta)},
-                    {"Distància TA", d < 0 ? "–" : (d >= 1000 ? String.format(Locale.ROOT, "%.1f km", d / 1000f).replace('.', ',') : d + " m")},
+                    {"Distància TA", d < 0 ? "–" : km(d)},
                     {"MCC-MNC", s.mcc + "-" + s.mnc},
                     {"Banda", s.banda.isEmpty() ? "–" : s.banda},
             };
             omplaGraella(kv);
+            // Proposta de torre
+            String node = s.node();
+            if (id.torre == null && id.proposta != null && !ignorats.contains(node)) {
+                tProposta.setText("No sé a quina torre és " + node + ".\nLa més propera de " + Bands.operador(s.mcc, s.mnc)
+                        + " és " + id.proposta.titol() + distTxt(id.proposta) + ". És aquesta?");
+                cProposta.setVisibility(View.VISIBLE);
+            } else cProposta.setVisibility(View.GONE);
+            // Canvis de cel·la
+            if (!node.equals(darrerNode)) {
+                String hora = new SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(new Date());
+                canvis.addFirst(hora + "  " + et + "  " + (node.isEmpty() ? "?" : node) + "  " + (id.lloc.isEmpty() ? "" : id.lloc));
+                while (canvis.size() > 12) canvis.removeLast();
+                tCanvis.setText(String.join("\n", canvis));
+                darrerNode = node;
+            }
         }
+        // Portadora 5G (NSA) i veïnes
         veines.removeAllViews();
+        CellObs nrSec = null;
         int n = 0;
         for (CellObs o : celles) {
             if (o.registrada) continue;
+            if (o.tec.equals("NR") && s != null && s.tec.equals("LTE") && nrSec == null) { nrSec = o; continue; }
             n++;
-            String txt = nomTec(o.tec) + " " + o.banda + "  ·  PCI " + CellObs.v(o.pci) + "  ·  ARFCN " + CellObs.v(o.arfcn);
+            String txt = (o.tec.equals("NR") ? "5G" : nomTec(o.tec)) + " " + o.banda + "  ·  PCI " + CellObs.v(o.pci) + "  ·  ARFCN " + CellObs.v(o.arfcn);
             String lloc = "";
             if (o.teId()) {
-                Db.Ident id = Db.get(this).identifica(o);
-                lloc = id.nivell < 3 ? id.lloc : "ID " + o.id;
+                Db.Ident iv = db.identifica(o, null);
+                lloc = iv.lloc.isEmpty() ? o.node() : iv.lloc + " (" + o.node() + ")";
             }
             LinearLayout fila = new LinearLayout(this);
             fila.setOrientation(LinearLayout.HORIZONTAL);
@@ -181,11 +219,83 @@ public class MainActivity extends Activity {
             if (!lloc.isEmpty()) esq.addView(tv(lloc, 12, GREY, false));
             fila.addView(esq, new LinearLayout.LayoutParams(0, -2, 1));
             int sen = o.senyal();
-            TextView ts = tv(sen == CellObs.NA ? "–" : sen + " dBm", 15, colorSenyal(sen), true);
-            fila.addView(ts);
+            fila.addView(tv(sen == CellObs.NA ? "–" : sen + " dBm", 15, colorSenyal(sen), true));
             veines.addView(fila);
         }
         if (n == 0) veines.addView(tv("El mòbil no informa de cel·les veïnes ara mateix.", 13, GREY, false));
+        if (nrSec != null) {
+            cNr.setVisibility(View.VISIBLE);
+            tNr.setText("5G " + nrSec.banda + "\nPCI " + CellObs.v(nrSec.pci) + " · NR-ARFCN " + CellObs.v(nrSec.arfcn)
+                    + "\nRSRP " + CellObs.v(nrSec.rsrp) + " dBm · SINR " + CellObs.v(nrSec.sinr) + " dB");
+        } else cNr.setVisibility(View.GONE);
+    }
+
+    private String distTxt(Db.Torre t) {
+        if (pos == null) return "";
+        float[] d = new float[1];
+        Location.distanceBetween(pos.getLatitude(), pos.getLongitude(), t.lat, t.lon, d);
+        return " (a " + km(Math.round(d[0])) + ")";
+    }
+
+    private static String km(int m) {
+        return m >= 1000 ? String.format(Locale.ROOT, "%.1f km", m / 1000f).replace('.', ',') : m + " m";
+    }
+
+    private void confirmaProposta() {
+        if (servActual == null || identActual == null || identActual.proposta == null) return;
+        Db.get(this).enllaca(servActual.node(), identActual.proposta.id, "confirmada");
+        Toast.makeText(this, servActual.node() + " enllaçat a " + identActual.proposta.titol(), Toast.LENGTH_SHORT).show();
+        cProposta.setVisibility(View.GONE);
+    }
+
+    /** Diàleg per triar a quina torre pertany la cel·la connectada. */
+    private void triaTorre() {
+        if (servActual == null || servActual.node().isEmpty()) {
+            Toast.makeText(this, "No hi ha cap cel·la amb identificador ara mateix", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (pos == null) {
+            Toast.makeText(this, "Esperant el GPS per saber quines torres tens a prop…", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String node = servActual.node();
+        String op = Db.operadorDe(servActual.mnc);
+        List<Db.Torre> t = Db.get(this).properes(pos.getLatitude(), pos.getLongitude(), op, 25, 40);
+        List<String> noms = new ArrayList<>();
+        noms.add("➕ Torre nova a la meva posició actual");
+        for (Db.Torre x : t) noms.add(x.titol() + "  ·  " + km(Math.round(x.dist)));
+        new AlertDialog.Builder(this)
+                .setTitle("A quina torre és " + node + "?")
+                .setItems(noms.toArray(new String[0]), (d, i) -> {
+                    if (i == 0) {
+                        demanaText(this, "Nom de la torre nova", "", nom -> {
+                            long idT = Db.get(this).novaTorre(pos.getLatitude(), pos.getLongitude(), nom, op == null ? "" : op);
+                            Db.get(this).enllaca(node, idT, "confirmada");
+                            Toast.makeText(this, node + " → " + nom, Toast.LENGTH_SHORT).show();
+                        });
+                    } else {
+                        Db.Torre x = t.get(i - 1);
+                        Db.get(this).enllaca(node, x.id, "confirmada");
+                        Toast.makeText(this, node + " → " + x.titol(), Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Cancel·la", null)
+                .show();
+    }
+
+    interface Text { void ok(String s); }
+
+    static void demanaText(Context c, String titol, String inicial, Text cb) {
+        EditText e = new EditText(c);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        e.setText(inicial);
+        new AlertDialog.Builder(c).setTitle(titol).setView(e)
+                .setPositiveButton("Desa", (d, w) -> { String s = e.getText().toString().trim(); if (!s.isEmpty()) cb.ok(s); })
+                .setNegativeButton("Cancel·la", null).show();
+    }
+
+    static void demanaNom(Context c, Db.Torre t, Runnable despres) {
+        demanaText(c, "Nom de la torre", t.nom == null ? "" : t.nom, s -> { Db.get(c).posaNomTorre(t.id, s); despres.run(); });
     }
 
     private void omplaGraella(String[][] kv) {
@@ -201,7 +311,9 @@ public class MainActivity extends Activity {
                 g.setCornerRadius(dp(12));
                 c.setBackground(g);
                 c.addView(tv(kv[j][0], 12, GREY, false));
-                c.addView(tv(kv[j][1], 16, NAVY, true));
+                TextView v = tv(kv[j][1], 16, NAVY, true);
+                v.setTextIsSelectable(true);
+                c.addView(v);
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
                 lp.setMargins(dp(3), dp(3), dp(3), dp(3));
                 fila.addView(c, lp);
@@ -230,55 +342,171 @@ public class MainActivity extends Activity {
     private void pintaEstat() {
         Db db = Db.get(this);
         if (RecordingService.gravant) {
-            tEstat.setText("● Gravant · " + RecordingService.lectures + " lectures · "
-                    + RecordingService.novesCelles + " cel·les noves");
-            tEstat.setTextColor(0xFFB03A2E);
+            tEstat.setText("● Gravant · " + RecordingService.lectures + " lectures · " + RecordingService.novesCelles + " cel·les noves");
+            tEstat.setTextColor(RED);
             bGrava.setText("Atura la gravació");
         } else {
             tEstat.setText("Aturat");
             tEstat.setTextColor(GREY);
             bGrava.setText("Comença a gravar");
         }
-        tBd.setText(db.compta("SELECT COUNT(*) FROM celles") + " cel·les a la base de dades · "
+        tBd.setText(db.compta("SELECT COUNT(*) FROM celles") + " cel·les · "
                 + db.compta("SELECT COUNT(*) FROM celles WHERE origen='detectada'") + " detectades per l'app\n"
-                + db.compta("SELECT COUNT(*) FROM lectures WHERE registrada=1") + " lectures desades en "
+                + db.compta("SELECT COUNT(*) FROM torres") + " torres · "
+                + db.compta("SELECT COUNT(*) FROM enllacos") + " llocs enllaçats a una torre\n"
+                + db.compta("SELECT COUNT(*) FROM lectures WHERE registrada=1") + " lectures en "
                 + db.compta("SELECT COUNT(*) FROM sessions") + " sessions");
     }
 
-    // ---------- construir la pantalla ----------
+    // ---------------- Torres (llista) ----------------
+
+    private void pintaTorres() {
+        llistaTorres.removeAllViews();
+        if (pos == null) { llistaTorres.addView(tv("Esperant el GPS…", 14, GREY, false)); return; }
+        String op = servActual != null ? Db.operadorDe(servActual.mnc) : "Movistar";
+        llistaTorres.addView(tv("Torres de " + (op == null ? "tots els operadors" : op) + " més properes", 13, GREEN, true));
+        Db db = Db.get(this);
+        for (Db.Torre t : db.properes(pos.getLatitude(), pos.getLongitude(), op, 40, 60)) {
+            LinearLayout f = new LinearLayout(this);
+            f.setOrientation(LinearLayout.VERTICAL);
+            f.setPadding(dp(4), dp(8), dp(4), dp(8));
+            f.addView(tv(t.titol() + "  ·  " + km(Math.round(t.dist)), 15, NAVY, true));
+            List<String> nodes = db.nodesDeTorre(t.id);
+            f.addView(tv(t.operadors + (nodes.isEmpty() ? "" : "\n" + String.join(", ", nodes)), 12, GREY, false));
+            f.setOnClickListener(v -> demanaNom(this, t, this::pintaTorres));
+            llistaTorres.addView(f);
+            View sep = new View(this);
+            sep.setBackgroundColor(LINE);
+            llistaTorres.addView(sep, new LinearLayout.LayoutParams(-1, 1));
+        }
+    }
+
+    // ---------------- construir la pantalla ----------------
 
     private void construeix() {
         LinearLayout arrel = new LinearLayout(this);
         arrel.setOrientation(LinearLayout.VERTICAL);
         arrel.setBackgroundColor(BG);
 
-        LinearLayout barraSup = new LinearLayout(this);
-        barraSup.setOrientation(LinearLayout.VERTICAL);
-        barraSup.setBackgroundColor(NAVY);
-        barraSup.setPadding(dp(18), dp(14), dp(18), dp(14));
-        barraSup.addView(tv("EbreLand Cel·les", 22, Color.WHITE, true));
-        tSub = tv("Llegint…", 14, MINT, false);
-        barraSup.addView(tSub);
-        arrel.addView(barraSup);
+        LinearLayout sup = new LinearLayout(this);
+        sup.setOrientation(LinearLayout.HORIZONTAL);
+        sup.setGravity(Gravity.CENTER_VERTICAL);
+        sup.setBackgroundColor(NAVY);
+        sup.setPadding(dp(16), dp(12), dp(16), dp(12));
+        LinearLayout tit = new LinearLayout(this);
+        tit.setOrientation(LinearLayout.VERTICAL);
+        tit.addView(tv("EbreLand Cel·les", 20, Color.WHITE, true));
+        tSub = tv("Llegint…", 13, MINT, false);
+        tit.addView(tSub);
+        sup.addView(tit, new LinearLayout.LayoutParams(0, -2, 1));
+        tXarxa = tv("—", 18, Color.WHITE, true);
+        tXarxa.setPadding(dp(14), dp(6), dp(14), dp(6));
+        GradientDrawable gx = new GradientDrawable();
+        gx.setColor(GREY);
+        gx.setCornerRadius(dp(16));
+        tXarxa.setBackground(gx);
+        sup.addView(tXarxa);
+        arrel.addView(sup);
 
+        cos = new FrameLayout(this);
+        arrel.addView(cos, new LinearLayout.LayoutParams(-1, 0, 1));
+        pDirecte = construeixDirecte();
+        cos.addView(pDirecte);
+        pMapa = new MapaView(this);
+        pMapa.setVisibility(View.GONE);
+        cos.addView(pMapa);
+        ScrollView sT = new ScrollView(this);
+        llistaTorres = new LinearLayout(this);
+        llistaTorres.setOrientation(LinearLayout.VERTICAL);
+        llistaTorres.setPadding(dp(16), dp(12), dp(16), dp(24));
+        sT.addView(llistaTorres);
+        pTorres = sT;
+        pTorres.setVisibility(View.GONE);
+        cos.addView(pTorres);
+
+        LinearLayout tabs = new LinearLayout(this);
+        tabs.setOrientation(LinearLayout.HORIZONTAL);
+        tabs.setBackgroundColor(Color.WHITE);
+        tabD = tab("Directe"); tabM = tab("Mapa"); tabT = tab("Torres");
+        tabs.addView(tabD, new LinearLayout.LayoutParams(0, dp(56), 1));
+        tabs.addView(tabM, new LinearLayout.LayoutParams(0, dp(56), 1));
+        tabs.addView(tabT, new LinearLayout.LayoutParams(0, dp(56), 1));
+        View sep = new View(this);
+        sep.setBackgroundColor(LINE);
+        arrel.addView(sep, new LinearLayout.LayoutParams(-1, 1));
+        arrel.addView(tabs);
+        tabD.setOnClickListener(v -> mostra(0));
+        tabM.setOnClickListener(v -> mostra(1));
+        tabT.setOnClickListener(v -> mostra(2));
+        mostra(0);
+        setContentView(arrel);
+    }
+
+    private void mostra(int i) {
+        pDirecte.setVisibility(i == 0 ? View.VISIBLE : View.GONE);
+        pMapa.setVisibility(i == 1 ? View.VISIBLE : View.GONE);
+        pTorres.setVisibility(i == 2 ? View.VISIBLE : View.GONE);
+        tabD.setTextColor(i == 0 ? GREEN : GREY);
+        tabM.setTextColor(i == 1 ? GREEN : GREY);
+        tabT.setTextColor(i == 2 ? GREEN : GREY);
+        if (i == 1) pMapa.onResume(); else pMapa.onPause();
+        if (i == 2) pintaTorres();
+    }
+
+    private Button tab(String t) {
+        Button b = new Button(this);
+        b.setText(t);
+        b.setAllCaps(false);
+        b.setTextSize(15);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setBackgroundColor(Color.WHITE);
+        return b;
+    }
+
+    private View construeixDirecte() {
         ScrollView sv = new ScrollView(this);
         LinearLayout cont = new LinearLayout(this);
         cont.setOrientation(LinearLayout.VERTICAL);
         cont.setPadding(dp(12), dp(8), dp(12), dp(24));
         sv.addView(cont);
-        arrel.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        // Connectat a
         LinearLayout c1 = targeta(cont, "CONNECTAT A");
         tLloc = tv("—", 24, NAVY, true);
         c1.addView(tLloc);
         tDetall = tv("", 14, GREEN, false);
         c1.addView(tDetall);
         tTec = tv("", 14, GREY, false);
-        tTec.setPadding(0, dp(4), 0, 0);
+        tTec.setPadding(0, dp(4), 0, dp(8));
         c1.addView(tTec);
+        Button bAssig = boto("Aquesta cel·la és de la torre…", Color.WHITE, GREEN);
+        bAssig.setOnClickListener(v -> triaTorre());
+        c1.addView(bAssig, new LinearLayout.LayoutParams(-1, dp(48)));
 
-        // Senyal
+        cProposta = targeta(cont, "QUINA TORRE ÉS?");
+        GradientDrawable gp0 = new GradientDrawable();
+        gp0.setColor(0xFFFFF6DD);
+        gp0.setCornerRadius(dp(18));
+        gp0.setStroke(dp(1), 0xFFF0D58A);
+        cProposta.setBackground(gp0);
+        tProposta = tv("", 14, NAVY, false);
+        cProposta.addView(tProposta);
+        LinearLayout bp = new LinearLayout(this);
+        bp.setOrientation(LinearLayout.HORIZONTAL);
+        bp.setPadding(0, dp(8), 0, 0);
+        Button bSi = boto("Sí", GREEN, Color.WHITE);
+        bSi.setOnClickListener(v -> confirmaProposta());
+        Button bAltra = boto("Una altra", Color.WHITE, GREEN);
+        bAltra.setOnClickListener(v -> triaTorre());
+        Button bAra = boto("Ara no", Color.WHITE, GREY);
+        bAra.setOnClickListener(v -> { if (servActual != null) ignorats.add(servActual.node()); cProposta.setVisibility(View.GONE); });
+        LinearLayout.LayoutParams lb = new LinearLayout.LayoutParams(0, dp(46), 1);
+        lb.setMargins(dp(3), 0, dp(3), 0);
+        bp.addView(bSi, lb);
+        bp.addView(bAltra, new LinearLayout.LayoutParams(lb));
+        bp.addView(bAra, new LinearLayout.LayoutParams(lb));
+        cProposta.addView(bp);
+        cProposta.setVisibility(View.GONE);
+
         LinearLayout c2 = targeta(cont, "SENYAL");
         LinearLayout fs = new LinearLayout(this);
         fs.setOrientation(LinearLayout.HORIZONTAL);
@@ -301,31 +529,36 @@ public class MainActivity extends Activity {
         gb.setCornerRadius(dp(5));
         barra.setBackground(gb);
         pista.addView(barra, new LinearLayout.LayoutParams(0, dp(10), 0.01f));
-        View resta = new View(this);
-        pista.addView(resta, new LinearLayout.LayoutParams(0, dp(10), 1f));
+        pista.addView(new View(this), new LinearLayout.LayoutParams(0, dp(10), 1f));
         LinearLayout.LayoutParams lpp = new LinearLayout.LayoutParams(-1, dp(10));
         lpp.setMargins(0, dp(8), 0, 0);
         c2.addView(pista, lpp);
 
-        // Dades
         LinearLayout c3 = targeta(cont, "DADES DE LA CEL·LA");
         graella = new LinearLayout(this);
         graella.setOrientation(LinearLayout.VERTICAL);
         c3.addView(graella);
 
-        // Veïnes
+        cNr = targeta(cont, "PORTADORA 5G (NSA)");
+        tNr = tv("", 15, NAVY, false);
+        cNr.addView(tNr);
+        cNr.setVisibility(View.GONE);
+
         LinearLayout c4 = targeta(cont, "CEL·LES VEÏNES");
         veines = new LinearLayout(this);
         veines.setOrientation(LinearLayout.VERTICAL);
         c4.addView(veines);
 
-        // GPS
+        LinearLayout c7 = targeta(cont, "CANVIS DE CEL·LA RECENTS");
+        tCanvis = tv("", 13, NAVY, false);
+        tCanvis.setTypeface(Typeface.MONOSPACE);
+        c7.addView(tCanvis);
+
         LinearLayout c5 = targeta(cont, "POSICIÓ GPS");
         tGps = tv("Esperant el GPS…", 14, NAVY, false);
         c5.addView(tGps);
 
-        // Gravació
-        LinearLayout c6 = targeta(cont, "GRAVACIÓ");
+        LinearLayout c6 = targeta(cont, "GRAVACIÓ I DADES");
         tEstat = tv("Aturat", 15, GREY, true);
         c6.addView(tEstat);
         tBd = tv("", 13, GREY, false);
@@ -337,25 +570,21 @@ public class MainActivity extends Activity {
             if (RecordingService.gravant) RecordingService.atura(this); else RecordingService.inicia(this);
             h.postDelayed(this::pintaEstat, 300);
         });
-        c6.addView(bGrava);
+        c6.addView(bGrava, new LinearLayout.LayoutParams(-1, dp(52)));
         Button bExp = boto("Exporta a Excel (CSV)", Color.WHITE, GREEN);
         bExp.setOnClickListener(v -> {
-            try {
-                Toast.makeText(this, Exporter.exporta(this), Toast.LENGTH_LONG).show();
-            } catch (Exception e) {
-                Toast.makeText(this, "Error en exportar: " + e.getMessage(), Toast.LENGTH_LONG).show();
-            }
+            try { Toast.makeText(this, Exporter.exporta(this), Toast.LENGTH_LONG).show(); }
+            catch (Exception e) { Toast.makeText(this, "Error en exportar: " + e.getMessage(), Toast.LENGTH_LONG).show(); }
         });
         LinearLayout.LayoutParams lpe = new LinearLayout.LayoutParams(-1, dp(52));
         lpe.setMargins(0, dp(8), 0, 0);
         c6.addView(bExp, lpe);
 
-        TextView peu = tv("Versió 0.1", 12, GREY, false);
+        TextView peu = tv("Versió 0.2", 12, GREY, false);
         peu.setGravity(Gravity.CENTER);
         peu.setPadding(0, dp(12), 0, 0);
         cont.addView(peu);
-
-        setContentView(arrel);
+        return sv;
     }
 
     private LinearLayout targeta(LinearLayout pare, String titol) {
@@ -381,7 +610,7 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(text);
         b.setAllCaps(false);
-        b.setTextSize(16);
+        b.setTextSize(15);
         b.setTextColor(color);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         GradientDrawable g = new GradientDrawable();
@@ -389,7 +618,6 @@ public class MainActivity extends Activity {
         g.setCornerRadius(dp(14));
         if (fons == Color.WHITE) g.setStroke(dp(1), 0xFFC9D3E1);
         b.setBackground(g);
-        b.setMinHeight(dp(52));
         return b;
     }
 
@@ -429,6 +657,9 @@ public class MainActivity extends Activity {
         if (s >= -105) return 0xFFE0A100;
         return 0xFFD64545;
     }
+
+    @Override protected void onResume() { super.onResume(); if (pMapa.getVisibility() == View.VISIBLE) pMapa.onResume(); }
+    @Override protected void onPause() { pMapa.onPause(); super.onPause(); }
 
     @Override
     protected void onDestroy() {
