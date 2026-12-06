@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
     static final int BG = 0xFF0F1419, CARD = 0xFF1A2028, CARD2 = 0xFF121820, TXT = 0xFFE8EDF2, MUT = 0xFF9AA7B4,
             LINE = 0xFF2C3640, TEAL = 0xFF2DD4BF, TEAL_BG = 0xFF0E3B37, RED = 0xFFE5484D, GREEN = 0xFF30A46C,
             AMBER = 0xFFF5A524, AMBER_BG = 0xFF3A2A0A, BANNER = 0xFF24303C, GRIS_BTN = 0xFF3A4652;
-    static final String VERSIO = "0.7";
+    static final String VERSIO = "0.7.1";
     private static final Executor EXEC = Executors.newSingleThreadExecutor();
 
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -82,8 +82,8 @@ public class MainActivity extends Activity {
     private Db.Torre torreBanner;
     private long fiBanner;
     // Mesura del TA (genera trànsit per dades mòbils fins que el mòbil dona el TA)
-    private volatile boolean mesurant;
-    private long fiMesura;
+    private volatile boolean mesurant, traficOk;
+    private long fiMesura, iniciTrafic;
     private android.net.ConnectivityManager.NetworkCallback cbMesura;
     private Button bTa;
     private TextView tTa;
@@ -223,7 +223,9 @@ public class MainActivity extends Activity {
             tRsrp.setText(sen == CellObs.NA ? "–" : sen + " dBm");
             tSenyalInfo.setText((s.rsrp != CellObs.NA ? "RSRP" : "Senyal") + " · " + qualitat(sen));
             pintaBarra(sen);
-            if (mesurant && s.tec.equals("LTE") && s.ta != CellObs.NA && s.ta >= 0) {
+            // Només un TA llegit després d'uns segons de trànsit (no el que el mòbil tenia guardat)
+            if (mesurant && traficOk && System.currentTimeMillis() - iniciTrafic > 3000
+                    && s.tec.equals("LTE") && s.ta != CellObs.NA && s.ta >= 0) {
                 acabaMesura("Torre a uns " + km(s.distanciaTa()) + " (TA " + s.ta + ")\nCel·la " + s.id + " · eNB " + s.enb);
             }
             filaTorre.setVisibility(id.torre != null ? View.VISIBLE : View.GONE);
@@ -270,6 +272,8 @@ public class MainActivity extends Activity {
         for (CellObs o : celles) {
             if (o.registrada) continue;
             if (o.tec.equals("NR") && s != null && s.tec.equals("LTE") && nrSec == null) { nrSec = o; continue; }
+            // Veïnes sense cap dada útil (p. ex. 2G sense identificador ni codi): no s'ensenyen
+            if (!o.teId() && o.pci == CellObs.NA && (o.arfcn == CellObs.NA || o.tec.equals("GSM"))) continue;
             n++;
             String txt = (o.tec.equals("NR") ? "5G" : nomTec(o.tec)) + " " + o.banda + " · PCI " + CellObs.v(o.pci);
             String lloc = "";
@@ -349,7 +353,7 @@ public class MainActivity extends Activity {
                         : "No s'ha rebut el TA en 30 s. Torna-ho a provar.");
                 return;
             }
-            bTa.setText("Mesurant… " + (queda / 1000 + 1) + " s (toca per aturar)");
+            bTa.setText((traficOk ? "Mesurant… " : "Connectant a dades mòbils… ") + (queda / 1000 + 1) + " s (toca per aturar)");
             llegeix();
             h.postDelayed(this, 1000);
         }
@@ -359,7 +363,12 @@ public class MainActivity extends Activity {
         if (mesurant) { acabaMesura("Mesura aturada."); return; }
         android.net.ConnectivityManager cm = getSystemService(android.net.ConnectivityManager.class);
         mesurant = true;
+        traficOk = false;
         fiMesura = System.currentTimeMillis() + 30000;
+        bTa.setText("Connectant a dades mòbils…");
+        bTa.setTextColor(Color.WHITE);
+        ((GradientDrawable) bTa.getBackground()).setColor(RED);
+        tGrav.setText("TA · mesurant");
         tTa.setText("Generant una mica de trànsit per dades mòbils…");
         cbMesura = new android.net.ConnectivityManager.NetworkCallback() {
             @Override public void onAvailable(android.net.Network xarxa) {
@@ -373,6 +382,7 @@ public class MainActivity extends Activity {
                             c.setUseCaches(false);
                             c.getResponseCode();
                             c.disconnect();
+                            if (!traficOk) { iniciTrafic = System.currentTimeMillis(); traficOk = true; }
                             Thread.sleep(600);
                         } catch (Exception e) {
                             try { Thread.sleep(1000); } catch (InterruptedException ie) { return; }
@@ -400,8 +410,12 @@ public class MainActivity extends Activity {
             try { getSystemService(android.net.ConnectivityManager.class).unregisterNetworkCallback(cbMesura); } catch (Exception ignored) {}
             cbMesura = null;
         }
+        traficOk = false;
         bTa.setText("Mesura la distància (TA)");
+        bTa.setTextColor(TEAL);
+        ((GradientDrawable) bTa.getBackground()).setColor(CARD2);
         tTa.setText(text);
+        pintaEstat();
         if (cMes.getVisibility() != View.VISIBLE) Toast.makeText(this, text, Toast.LENGTH_LONG).show();
     }
 
@@ -536,7 +550,10 @@ public class MainActivity extends Activity {
     }
 
     private void pintaEstat() {
-        if (RecordingService.gravant) {
+        if (mesurant) {
+            tGrav.setText("● Mesurant TA");
+            tGrav.setTextColor(0xFFFF8A8D);
+        } else if (RecordingService.gravant) {
             tGrav.setText("● Gravant · " + RecordingService.lectures);
             tGrav.setTextColor(0xFFFF8A8D);
             bGrava.setText("Atura la gravació");
@@ -544,6 +561,11 @@ public class MainActivity extends Activity {
         } else {
             tGrav.setText("Aturat");
             tGrav.setTextColor(MUT);
+        }
+        if (RecordingService.gravant) {
+            bGrava.setText("Atura la gravació");
+            ((GradientDrawable) bGrava.getBackground()).setColor(RED);
+        } else {
             bGrava.setText("Comença a gravar");
             ((GradientDrawable) bGrava.getBackground()).setColor(GREEN);
         }
