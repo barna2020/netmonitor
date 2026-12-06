@@ -1,0 +1,118 @@
+package cat.ebreland.celles;
+
+import android.os.Build;
+import android.telephony.CellIdentityGsm;
+import android.telephony.CellIdentityLte;
+import android.telephony.CellIdentityNr;
+import android.telephony.CellIdentityWcdma;
+import android.telephony.CellInfo;
+import android.telephony.CellInfoGsm;
+import android.telephony.CellInfoLte;
+import android.telephony.CellInfoNr;
+import android.telephony.CellInfoWcdma;
+import android.telephony.CellSignalStrengthGsm;
+import android.telephony.CellSignalStrengthLte;
+import android.telephony.CellSignalStrengthNr;
+import android.telephony.CellSignalStrengthWcdma;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Una cel·la observada (la connectada o una veïna), amb els valors ja llegits. */
+public class CellObs {
+    public static final int NA = Integer.MAX_VALUE;
+
+    public boolean registrada;
+    public String tec = "";      // LTE, NR, WCDMA, GSM
+    public String mcc = "", mnc = "";
+    public long id = -1;         // ECI, NCI o CID
+    public int enb = NA, sector = NA;
+    public int pci = NA, tac = NA, arfcn = NA;
+    public String banda = "";
+    public int rsrp = NA, rsrq = NA, sinr = NA, ta = NA, dbm = NA;
+
+    public boolean teId() { return id > 0 && id != NA && id != Long.MAX_VALUE; }
+
+    /** Distància aproximada a partir del Timing Advance, en metres (o -1). */
+    public int distanciaTa() {
+        if (ta == NA || ta < 0) return -1;
+        if (tec.equals("LTE")) return Math.round(ta * 78.12f);
+        if (tec.equals("GSM")) return Math.round(ta * 553.5f);
+        if (tec.equals("NR")) return Math.round(ta * 149.9f); // ta en microsegons: c·t/2
+        return -1;
+    }
+
+    /** Senyal principal per comparar (RSRP en 4G/5G, dBm en 2G/3G). */
+    public int senyal() {
+        if (rsrp != NA) return rsrp;
+        return dbm;
+    }
+
+    public static List<CellObs> llegeix(List<CellInfo> infos) {
+        List<CellObs> out = new ArrayList<>();
+        if (infos == null) return out;
+        for (CellInfo ci : infos) {
+            CellObs o = converteix(ci);
+            if (o != null) out.add(o);
+        }
+        // la registrada primer
+        out.sort((a, b) -> Boolean.compare(b.registrada, a.registrada));
+        return out;
+    }
+
+    private static CellObs converteix(CellInfo ci) {
+        CellObs o = new CellObs();
+        o.registrada = ci.isRegistered();
+        if (ci instanceof CellInfoLte) {
+            CellIdentityLte id = ((CellInfoLte) ci).getCellIdentity();
+            CellSignalStrengthLte s = ((CellInfoLte) ci).getCellSignalStrength();
+            o.tec = "LTE";
+            o.mcc = nn(id.getMccString()); o.mnc = nn(id.getMncString());
+            int eci = id.getCi();
+            if (eci != NA && eci > 0) { o.id = eci; o.enb = eci >> 8; o.sector = eci & 0xFF; }
+            o.pci = id.getPci(); o.tac = id.getTac(); o.arfcn = id.getEarfcn();
+            o.banda = Bands.lte(o.arfcn, Build.VERSION.SDK_INT >= 30 ? id.getBands() : null);
+            o.rsrp = s.getRsrp(); o.rsrq = s.getRsrq(); o.sinr = s.getRssnr();
+            o.ta = s.getTimingAdvance(); o.dbm = s.getDbm();
+        } else if (ci instanceof CellInfoNr) {
+            CellIdentityNr id = (CellIdentityNr) ((CellInfoNr) ci).getCellIdentity();
+            CellSignalStrengthNr s = (CellSignalStrengthNr) ((CellInfoNr) ci).getCellSignalStrength();
+            o.tec = "NR";
+            o.mcc = nn(id.getMccString()); o.mnc = nn(id.getMncString());
+            long nci = id.getNci();
+            if (nci != Long.MAX_VALUE && nci > 0) o.id = nci;
+            o.pci = id.getPci(); o.tac = id.getTac(); o.arfcn = id.getNrarfcn();
+            o.banda = Bands.nr(Build.VERSION.SDK_INT >= 30 ? id.getBands() : null);
+            o.rsrp = s.getSsRsrp(); o.rsrq = s.getSsRsrq(); o.sinr = s.getSsSinr();
+            if (Build.VERSION.SDK_INT >= 34) o.ta = s.getTimingAdvanceMicros();
+            o.dbm = s.getDbm();
+        } else if (ci instanceof CellInfoWcdma) {
+            CellIdentityWcdma id = ((CellInfoWcdma) ci).getCellIdentity();
+            CellSignalStrengthWcdma s = ((CellInfoWcdma) ci).getCellSignalStrength();
+            o.tec = "WCDMA";
+            o.mcc = nn(id.getMccString()); o.mnc = nn(id.getMncString());
+            int cid = id.getCid();
+            if (cid != NA && cid > 0) o.id = cid;
+            o.pci = id.getPsc(); o.tac = id.getLac(); o.arfcn = id.getUarfcn();
+            o.banda = "3G";
+            o.dbm = s.getDbm();
+        } else if (ci instanceof CellInfoGsm) {
+            CellIdentityGsm id = ((CellInfoGsm) ci).getCellIdentity();
+            CellSignalStrengthGsm s = ((CellInfoGsm) ci).getCellSignalStrength();
+            o.tec = "GSM";
+            o.mcc = nn(id.getMccString()); o.mnc = nn(id.getMncString());
+            int cid = id.getCid();
+            if (cid != NA && cid > 0) o.id = cid;
+            o.pci = id.getBsic(); o.tac = id.getLac(); o.arfcn = id.getArfcn();
+            o.banda = "2G";
+            o.dbm = s.getDbm(); o.ta = s.getTimingAdvance();
+        } else {
+            return null;
+        }
+        return o;
+    }
+
+    private static String nn(String s) { return s == null ? "" : s; }
+
+    public static String v(int x) { return x == NA ? "–" : String.valueOf(x); }
+}

@@ -1,0 +1,56 @@
+name: Compila APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Clau de signatura i compilació
+        id: compila
+        run: |
+          set -o pipefail
+          mkdir -p ~/.android
+          cp signatura/debug.keystore ~/.android/debug.keystore
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug \
+            -Pandroid.injected.signing.store.file="$PWD/signatura/debug.keystore" \
+            -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=androiddebugkey \
+            -Pandroid.injected.signing.key.password=android 2>&1 | tee build.log
+          V=$(grep -oP "versionName\s+'\K[^']+" app/build.gradle)
+          echo "versio=$V" >> "$GITHUB_OUTPUT"
+          cp app/build/outputs/apk/debug/app-debug.apk "EbreLandCelles-$V.apk"
+
+      - name: Publica l'APK a Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.compila.outputs.versio }}-b${{ github.run_number }}
+          name: EbreLandCelles ${{ steps.compila.outputs.versio }} (compilació ${{ github.run_number }})
+          target_commitish: ${{ github.sha }}
+          prerelease: ${{ github.ref_name != 'main' }}
+          files: EbreLandCelles-${{ steps.compila.outputs.versio }}.apk
+
+      - name: Si falla, publica el registre d'errors
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: error-b${{ github.run_number }}
+          name: Error de compilació ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          files: build.log
