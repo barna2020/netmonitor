@@ -69,6 +69,16 @@ BANDA_4G = {0: "1800 (B3)", 1: "800 (B20)", 2: "2600 (B7)", 3: "900 (B8)", 4: "2
 MHZ_4G = {0: 1800, 1: 800, 2: 2600, 3: 900, 4: 2100, 5: 700}
 # Movistar 5G SA: milers de la part baixa del NCI -> banda
 BANDA_5G = {0: ("3500 (n78)", 3500), 1: ("700 (n28)", 700), 2: ("2100 (n1)", 2100)}
+# Banda 5G pel canal detectat (NR-ARFCN)
+NR_ARFCN = [(620000, 653333, "3500 (n78)", 3500), (151600, 160600, "700 (n28)", 700), (422000, 434000, "2100 (n1)", 2100),
+            (361000, 376000, "1800 (n3)", 1800), (524000, 538000, "2600 (n7)", 2600)]
+
+
+def banda_nr(arfcn):
+    for lo, hi, nom, mhz in NR_ARFCN:
+        if arfcn is not None and lo <= arfcn <= hi:
+            return nom, mhz
+    return None
 
 COLS_LECT = ["temps", "lat", "lon", "precisio", "altitud", "velocitat", "registrada", "tec", "mcc", "mnc", "cell_id",
              "enb", "sector", "pci", "tac", "arfcn", "banda", "rsrp", "rsrq", "sinr", "ta", "dbm", "lloc", "xarxa",
@@ -728,7 +738,10 @@ class App:
                     if n["node"].startswith("E:"):
                         tec, banda = "4G", BANDA_4G.get((cid & 255) % 10, r["banda"] or "")
                     elif n["node"].startswith("G:"):
-                        tec, banda = "5G SA", (BANDA_5G.get((cid & 16383) // 1000) or (r["banda"] or "",))[0]
+                        ra = c.execute("SELECT arfcn, COUNT(*) FROM lectures WHERE cell_id=? AND registrada=1 AND arfcn IS NOT NULL "
+                                       "GROUP BY arfcn ORDER BY 2 DESC LIMIT 1", (cid,)).fetchone()
+                        bn = banda_nr(ra[0] if ra else None)
+                        tec, banda = "5G SA", bn[0] if bn else (r["banda"] or "")
                     else:
                         tec, banda = n["node"][:1] == "W" and "3G" or "2G", r["banda"] or ""
                     ids.append({"id": cid, "tec": tec, "banda": banda, "n": r["n"]})
@@ -766,8 +779,14 @@ class App:
                 tec = "4G" + (" · àncora 5G" if tex.upper().startswith("5G") else "")
                 rep = "eNB " + node[2:]
             else:
-                b = BANDA_5G.get((cid & 16383) // 1000)
-                banda, mhz = (b if b else (x["banda"] or "?", 9999))
+                # 5G SA: només el que s'ha detectat (banda pel canal més repetit d'aquesta cel·la)
+                if not x["n"]:
+                    continue
+                with self.b.con() as c:
+                    r = c.execute("SELECT arfcn, COUNT(*) FROM lectures WHERE cell_id=? AND registrada=1 AND arfcn IS NOT NULL "
+                                  "GROUP BY arfcn ORDER BY 2 DESC LIMIT 1", (cid,)).fetchone()
+                b = banda_nr(r[0] if r else None)
+                banda, mhz = b if b else ("canal " + str(r[0]) if r else "?", 9999)
                 tec, rep = "5G SA", "gNB " + node[2:]
             g = grups.setdefault((mhz, banda, rep), {"banda": banda, "mhz": mhz, "repetidor": rep, "ids": []})
             g["ids"].append({"id": cid, "tec": tec, "vista": bool(x["n"]), "n": x["n"]})
