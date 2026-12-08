@@ -318,19 +318,26 @@ public class EstudiActivity extends Activity {
             Toast.makeText(this, "Canviant a " + nom + "…", Toast.LENGTH_SHORT).show();
             EXEC.execute(() -> {
                 if (original < 0) original = CanviXarxa.llegeix();
-                String err = CanviXarxa.posa(mask);
+                String diag = CanviXarxa.diagnostic(mask);   // versió de prova: mostra la resposta del mòbil
                 h.post(() -> {
                     for (Button b : bXarxa) b.setEnabled(true);
-                    if (err == null) {
-                        canviada = !nom.equals("normal");
-                        Toast.makeText(this, nom.equals("normal") ? "Xarxa normal" : "Només " + nom
-                                + ". Espera uns segons que es connecti.", Toast.LENGTH_LONG).show();
-                    } else {
-                        new AlertDialog.Builder(this).setTitle("No s'ha pogut canviar")
-                                .setMessage("Shizuku ha respost:\n" + err + "\n\nPots fer-ho des del menú de proves.")
-                                .setPositiveButton("Obre el menú", (d, w) -> obreMenu(opcioMenu))
-                                .setNegativeButton("Tanca", null).show();
-                    }
+                    canviada = !nom.equals("normal");
+                    TextView t = new TextView(this);
+                    t.setText(diag);
+                    t.setTextIsSelectable(true);
+                    t.setTypeface(Typeface.MONOSPACE);
+                    t.setTextSize(12);
+                    t.setPadding(dp(16), dp(8), dp(16), dp(8));
+                    ScrollView sv = new ScrollView(this);
+                    sv.addView(t);
+                    new AlertDialog.Builder(this).setTitle("Prova: canvi a " + nom).setView(sv)
+                            .setPositiveButton("Copia", (d, w) -> {
+                                android.content.ClipboardManager cm = getSystemService(android.content.ClipboardManager.class);
+                                cm.setPrimaryClip(android.content.ClipData.newPlainText("diagnostic", diag));
+                                Toast.makeText(this, "Copiat", Toast.LENGTH_SHORT).show();
+                            })
+                            .setNeutralButton("Obre el menú", (d, w) -> obreMenu(opcioMenu))
+                            .setNegativeButton("Tanca", null).show();
                 });
             });
         } else obreMenu(opcioMenu);

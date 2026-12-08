@@ -76,7 +76,7 @@ public final class CanviXarxa {
     /** Tipus de xarxa permesos ara mateix (o -1 si no es pot llegir). */
     public static long llegeix() {
         try {
-            String r = executa("cmd phone get-allowed-network-types-for-users");
+            String r = executa("cmd phone get-allowed-network-types-for-users -s 0");
             Matcher m = Pattern.compile("[01]{10,}").matcher(r);
             String darrer = null;
             while (m.find()) darrer = m.group();
@@ -88,7 +88,7 @@ public final class CanviXarxa {
     /** Posa els tipus de xarxa permesos. Retorna null si ha anat bé, o el missatge d'error. */
     public static String posa(long mask) {
         try {
-            String r = executa("cmd phone set-allowed-network-types-for-users " + binari(mask));
+            String r = executa("cmd phone set-allowed-network-types-for-users -s 0 " + binari(mask));
             String low = r.toLowerCase();
             if (low.contains("exception") || low.contains("error") || low.contains("unknown") || low.contains("denial"))
                 return r.length() > 200 ? r.substring(0, 200) : r;
@@ -96,6 +96,31 @@ public final class CanviXarxa {
         } catch (Throwable t) {
             return t.getClass().getSimpleName() + (t.getMessage() != null ? ": " + t.getMessage() : "");
         }
+    }
+
+    /** Prova de diagnòstic: fa el canvi i retorna tot el que respon el mòbil. */
+    public static String diagnostic(long mask) {
+        StringBuilder sb = new StringBuilder();
+        String[][] ordres = {
+                {"Qui sóc", "id"},
+                {"Abans", "cmd phone get-allowed-network-types-for-users -s 0"},
+                {"Canvi", "cmd phone set-allowed-network-types-for-users -s 0 " + binari(mask)},
+                {"Després", "cmd phone get-allowed-network-types-for-users -s 0"},
+                {"Mode preferit (sistema)", "settings get global preferred_network_mode; settings get global preferred_network_mode1"},
+        };
+        for (String[] o : ordres) {
+            sb.append("■ ").append(o[0]).append(":\n$ ").append(o[1]).append('\n');
+            try {
+                String r = executa(o[1]);
+                sb.append(r.isEmpty() ? "(sense resposta)" : r.length() > 600 ? r.substring(0, 600) + "…" : r);
+            } catch (Throwable t) {
+                sb.append("ERROR ").append(t.getClass().getSimpleName()).append(t.getMessage() != null ? ": " + t.getMessage() : "");
+                if (t.getCause() != null) sb.append(" / ").append(t.getCause());
+            }
+            sb.append("\n\n");
+        }
+        sb.append("Màscara enviada: ").append(binari(mask));
+        return sb.toString();
     }
 
     /** Sense Shizuku: obre el menú de proves *#*#4636#*#*, o si no es pot, la pantalla de xarxa mòbil. Retorna què ha obert. */
