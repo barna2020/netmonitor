@@ -30,6 +30,8 @@ public class CellObs {
     public int pci = NA, tac = NA, arfcn = NA;
     public String banda = "";
     public int rsrp = NA, rsrq = NA, sinr = NA, ta = NA, dbm = NA;
+    /** Amplada del canal en MHz (NA si el mòbil no la dona). */
+    public int amplada = NA;
     /** Número de lloc: eNB en 4G, gNB en 5G SA (NCI / 16384). */
     public long lloc = -1;
     /** Identificador del lloc per a la base de dades: "E:430006" o "G:430073". */
@@ -93,7 +95,13 @@ public class CellObs {
         }
         // la registrada primer
         out.sort((a, b) -> Boolean.compare(b.registrada, a.registrada));
-        if (!out.isEmpty() && out.get(0).registrada) netejaEnganxats(out.get(0));
+        if (!out.isEmpty() && out.get(0).registrada) {
+            CellObs s = out.get(0);
+            netejaEnganxats(s);
+            // Si la cel·la no diu l'amplada, la de la portadora principal de l'estat del servei
+            int[] a = Xarxa.amplades;
+            if (s.amplada == NA && a.length > 0 && a[0] > 0) s.amplada = Math.round(a[0] / 1000f);
+        }
         return out;
     }
 
@@ -122,6 +130,8 @@ public class CellObs {
             int eci = id.getCi();
             if (eci != NA && eci > 0) { o.id = eci; o.enb = eci >> 8; o.sector = eci & 0xFF; o.lloc = o.enb; }
             o.pci = id.getPci(); o.tac = id.getTac(); o.arfcn = id.getEarfcn();
+            int bw = id.getBandwidth();
+            if (bw != NA && bw > 0) o.amplada = Math.round(bw / 1000f);
             o.banda = Bands.lte(o.arfcn, Build.VERSION.SDK_INT >= 30 ? id.getBands() : null);
             o.rsrp = s.getRsrp(); o.rsrq = s.getRsrq(); o.sinr = s.getRssnr();
             o.ta = s.getTimingAdvance(); o.dbm = s.getDbm();

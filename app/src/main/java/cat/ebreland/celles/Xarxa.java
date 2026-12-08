@@ -13,12 +13,18 @@ public final class Xarxa {
 
     public static volatile int tipus = TelephonyManager.NETWORK_TYPE_UNKNOWN;
     public static volatile int override = TelephonyDisplayInfo.OVERRIDE_NETWORK_TYPE_NONE;
+    /** Amplada de cada portadora connectada, en kHz (la primera és la principal). */
+    public static volatile int[] amplades = new int[0];
     private static boolean registrat;
 
-    private static class Cb extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
+    private static class Cb extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener,
+            TelephonyCallback.ServiceStateListener {
         @Override public void onDisplayInfoChanged(TelephonyDisplayInfo d) {
             tipus = d.getNetworkType();
             override = d.getOverrideNetworkType();
+        }
+        @Override public void onServiceStateChanged(android.telephony.ServiceState ss) {
+            try { int[] a = ss.getCellBandwidths(); amplades = a == null ? new int[0] : a; } catch (Exception ignored) {}
         }
     }
 
@@ -59,6 +65,26 @@ public final class Xarxa {
             case TelephonyManager.NETWORK_TYPE_GPRS: return "2G";
         }
         return "—";
+    }
+
+    /** Amplada del canal connectat, p. ex. "20 MHz" o "20 + 100 MHz" (agregació o 5G NSA). Buit si no se sap. */
+    public static String ampladaTxt(CellObs s) {
+        if (s == null) return "";
+        int[] a = amplades;
+        if (s.registrada && a.length > 0) {
+            StringBuilder b = new StringBuilder();
+            for (int k : a) {
+                if (k <= 0) continue;
+                if (b.length() > 0) b.append(" + ");
+                b.append(mhz(k));
+            }
+            if (b.length() > 0) return b + " MHz";
+        }
+        return s.amplada == CellObs.NA ? "" : s.amplada + " MHz";
+    }
+
+    private static String mhz(int khz) {
+        return khz % 1000 == 0 ? String.valueOf(khz / 1000) : String.valueOf(khz / 1000.0);
     }
 
     public static int color(String et) {

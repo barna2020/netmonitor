@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
     static final int BG = 0xFF0F1419, CARD = 0xFF1A2028, CARD2 = 0xFF121820, TXT = 0xFFE8EDF2, MUT = 0xFF9AA7B4,
             LINE = 0xFF2C3640, TEAL = 0xFF2DD4BF, TEAL_BG = 0xFF0E3B37, RED = 0xFFE5484D, GREEN = 0xFF30A46C,
             AMBER = 0xFFF5A524, AMBER_BG = 0xFF3A2A0A, BANNER = 0xFF24303C, GRIS_BTN = 0xFF3A4652;
-    static final String VERSIO = "0.9";
+    static final String VERSIO = "0.10";
     private static final Executor EXEC = Executors.newSingleThreadExecutor();
 
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
     private final TextView[] tabs = new TextView[4];
 
     // Directe
-    private TextView tXarxa, tGrav, tLloc, tSubLloc, tDetall, tIdNom, tId, tNodeNom, tNode, tBanda, tRsrp, tSenyalInfo;
+    private TextView tXarxa, tGrav, tLloc, tSubLloc, tDetall, tIdNom, tId, tNodeNom, tNode, tBanda, tAmplada, tRsrp, tSenyalInfo;
     private TextView tGps, tBd, tCanvis, tNr, tMes;
     private Icones.Torre icoTorre;
     private View barra;
@@ -188,7 +188,7 @@ public class MainActivity extends Activity {
             tLloc.setText("Sense cobertura");
             tSubLloc.setText("No hi ha cap cel·la connectada");
             tDetall.setVisibility(View.GONE);
-            tId.setText("–"); tNode.setText("–"); tBanda.setText("–");
+            tId.setText("–"); tNode.setText("–"); tBanda.setText("–"); tAmplada.setText("");
             tRsrp.setText("–"); tSenyalInfo.setText("");
             icoTorre.posa(new int[0], 0);
             graella.removeAllViews();
@@ -219,6 +219,8 @@ public class MainActivity extends Activity {
             tNode.setText(s.lloc > 0 ? String.valueOf(s.lloc) : "–");
             tBanda.setText(s.banda.isEmpty() ? (nr ? "5G" : "–") : s.banda.replace("(", "· ").replace(")", ""));
             tBanda.setTextColor(nr ? TEAL : s.tec.equals("LTE") ? AMBER : TXT);
+            String amp = Xarxa.ampladaTxt(s);
+            tAmplada.setText(amp.isEmpty() ? "" : "Amplada " + amp);
             int sen = s.senyal();
             tRsrp.setText(sen == CellObs.NA ? "–" : sen + " dBm");
             tSenyalInfo.setText((s.rsrp != CellObs.NA ? "RSRP" : "Senyal") + " · " + qualitat(sen));
@@ -978,6 +980,8 @@ public class MainActivity extends Activity {
         bBanda.addView(tv("Banda", 12, MUT, false));
         tBanda = tv("–", 22, TXT, true);
         bBanda.addView(tBanda);
+        tAmplada = tv("", 13, MUT, false);
+        bBanda.addView(tAmplada);
         LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(0, -2, 1);
         l1.setMargins(0, dp(8), dp(4), 0);
         LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, -2, 1);
@@ -1108,6 +1112,14 @@ public class MainActivity extends Activity {
         fb.addView(bSync, lb1);
         fb.addView(bExp, lb2);
         cont.addView(fb);
+        Button bEstudi = boto("Estudi de repetidor", CARD, TEAL);
+        bEstudi.setOnClickListener(v -> {
+            if (!permisos) { demanaPermisos(); return; }
+            startActivity(new android.content.Intent(this, EstudiActivity.class));
+        });
+        LinearLayout.LayoutParams le = new LinearLayout.LayoutParams(-1, dp(48));
+        le.setMargins(0, dp(8), 0, 0);
+        cont.addView(bEstudi, le);
         Button bSurt = boto("Surt de l'aplicació", BG, MUT);
         bSurt.setOnClickListener(v -> surt());
         LinearLayout.LayoutParams ls = new LinearLayout.LayoutParams(-1, dp(44));

@@ -25,7 +25,7 @@ public class Db extends SQLiteOpenHelper {
     private final Context ctx;
 
     private Db(Context c) {
-        super(c, "celles.db", null, 7);
+        super(c, "celles.db", null, 8);
         ctx = c;
     }
 
@@ -41,7 +41,7 @@ public class Db extends SQLiteOpenHelper {
                 + "banda TEXT, rsrp INTEGER, rsrq INTEGER, sinr INTEGER, ta INTEGER, dbm INTEGER, lloc TEXT)");
         db.execSQL("CREATE INDEX idx_lect_sessio ON lectures(sessio)");
         importaExcel(db);
-        onUpgrade(db, 1, 7);
+        onUpgrade(db, 1, 8);
     }
 
     @Override
@@ -76,6 +76,10 @@ public class Db extends SQLiteOpenHelper {
             db.execSQL("UPDATE lectures SET node='U:' || ((cell_id & 65535) / 10) WHERE tec='WCDMA' AND cell_id > 0");
             db.execSQL("UPDATE lectures SET node='M:' || (cell_id / 10) WHERE tec='GSM' AND cell_id > 0");
             db.execSQL("DELETE FROM enllacos WHERE node LIKE 'W:%'");
+        }
+        if (o < 8) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS estudis (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, torre INTEGER, "
+                    + "lat REAL, lon REAL, nodes TEXT, resum TEXT)");
         }
         if (o < 6) {
             db.execSQL("CREATE TABLE IF NOT EXISTS mesures_ta (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, lat REAL, lon REAL, "
@@ -455,6 +459,9 @@ public class Db extends SQLiteOpenHelper {
         if (o.tac != CellObs.NA) u.put("tac", o.tac);
         if (o.arfcn != CellObs.NA) u.put("arfcn", o.arfcn);
         if (!o.banda.isEmpty()) u.put("banda", o.banda);
+        if (o.amplada != CellObs.NA)
+            db.execSQL("UPDATE celles SET amplada=? WHERE id=? AND (amplada IS NULL OR amplada='')",
+                    new Object[]{o.amplada + " MHz", o.id});
         int s = o.senyal();
         if (s != CellObs.NA && loc != null && (millor == null || s > millor)) {
             u.put("millor_senyal", s); u.put("lat", loc.getLatitude()); u.put("lon", loc.getLongitude());
@@ -634,6 +641,17 @@ public class Db extends SQLiteOpenHelper {
             }
         }
         return out;
+    }
+
+    /** Desa un estudi de repetidor (les estacions ja s'han enllaçat a part). */
+    public void desaEstudi(long torre, Location p, String nodes, String resum) {
+        ContentValues v = new ContentValues();
+        v.put("temps", System.currentTimeMillis());
+        v.put("torre", torre);
+        if (p != null) { v.put("lat", p.getLatitude()); v.put("lon", p.getLongitude()); }
+        v.put("nodes", nodes);
+        v.put("resum", resum);
+        getWritableDatabase().insert("estudis", null, v);
     }
 
     public void esborraMesuresTa() { getWritableDatabase().delete("mesures_ta", null, null); }

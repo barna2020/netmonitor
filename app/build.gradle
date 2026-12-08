@@ -6,8 +6,8 @@ android {
         applicationId 'cat.ebreland.celles'
         minSdk 29
         targetSdk 34
-        versionCode 10
-        versionName '0.9'
+        versionCode 11
+        versionName '0.10'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -17,4 +17,7 @@ android {
 
 dependencies {
     implementation 'org.osmdroid:osmdroid-android:6.1.20'
+    // Shizuku: canvi de xarxa (5G/4G/3G/2G) sense root
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
 }

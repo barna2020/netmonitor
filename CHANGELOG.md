@@ -2,6 +2,11 @@
 
 ## App del mòbil
 
+### 0.10 (8/12/2026)
+- **Estudi de repetidor** (botó a Directe): tries la torre (proposa la més propera), passes per 5G, 4G, 3G i 2G i l'app apunta totes les estacions, bandes i sectors. Llista de control (5G SA, 5G NSA, 4G, 3G, 2G). Les que tenen senyal fluix (< −105 dBm), TA de més d'1,5 km o ja enllaçades a una altra torre surten desmarcades. En acabar, les marcades s'enllacen com a confirmades i l'estudi queda desat (taula `estudis`).
+- Botons **5G · 4G · 3G · 2G**: amb **Shizuku** actiu canvien la xarxa directament; sense, obren el menú *#*#4636#*#* i diuen quina opció triar. En acabar es torna a la xarxa d'abans.
+- **Amplada del canal** (10, 15, 20, 100 MHz…) a Directe i a l'estudi; es desa a les cel·les si no en tenien.
+
 ### 0.9 (8/12/2026)
 - 3G i 2G agrupats pel **lloc**: 3G = (ID mod 65536) ÷ 10 (abans s'agrupava per l'RNC 543, que és el mateix per a tota la zona); 2G = ID ÷ 10. L'última xifra és el sector. Es poden enllaçar a les torres com les eNB/gNB (U:4056, M:1416).
 - Banda del 3G i el 2G pel canal (3034 = 900 MHz, 10788 = 2100 MHz).

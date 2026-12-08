@@ -253,7 +253,8 @@ class Base:
                 else:
                     c.execute("UPDATE celles SET primer_vist=MIN(COALESCE(primer_vist,:primer_vist),COALESCE(:primer_vist,primer_vist)), "
                               "darrer_vist=MAX(COALESCE(darrer_vist,0),COALESCE(:darrer_vist,0)), cops=MAX(COALESCE(cops,0),COALESCE(:cops,0)), "
-                              "pci=COALESCE(:pci,pci), tac=COALESCE(:tac,tac), arfcn=COALESCE(:arfcn,arfcn), banda=COALESCE(:banda,banda) "
+                              "pci=COALESCE(:pci,pci), tac=COALESCE(:tac,tac), arfcn=COALESCE(:arfcn,arfcn), banda=COALESCE(:banda,banda), "
+                              "amplada=CASE WHEN COALESCE(amplada,'')='' THEN :amplada ELSE amplada END "
                               "WHERE id=:id", ce)
                     if ce.get("millor_senyal") is not None and (pc[0] is None or ce["millor_senyal"] > pc[0]):
                         c.execute("UPDATE celles SET millor_senyal=?, lat=?, lon=? WHERE id=?",
