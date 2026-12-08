@@ -148,7 +148,7 @@ const opsDe = t => OPS.filter(o => (t.operadors || '').toLowerCase().includes(o[
 const ESTATS = {'': 'Activa', 'apagada': 'Apagada (existeix però no emet)', 'desmantellada': 'Desmantellada (ja no hi és)'};
 const ANTENES = ['', 'Panells', 'Verticals (omnidireccionals)', 'Parabòliques (radioenllaç)', 'Mixtes'];
 const SUPORTS = ['', 'Torre de gelosia', 'Pal / monopal', 'Terrat', 'Xemeneia / dipòsit', 'Altres'];
-const nomNode = n => { n = String(n || ''); const p = {E: 'eNB ', G: 'gNB ', W: 'UMTS ', C: 'GSM '}[n[0]]; return p ? p + n.slice(2) : n; };
+const nomNode = n => { n = String(n || ''); const p = {E: 'eNB ', G: 'gNB ', U: 'Lloc 3G ', M: 'Lloc 2G ', W: 'UMTS ', C: 'GSM '}[n[0]]; return p ? p + n.slice(2) : n; };
 const titolTorre = t => t.nom || ((t.municipi || '') + ' · ' + (t.adreca || ''));
 const ICO = {
   pend: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -311,7 +311,7 @@ function obreTorre(id, editant) {
     ${t.notes ? `<div class="card" style="margin-top:8px">${esc(t.notes)}</div>` : ''}
     <div class="mut" style="margin-top:6px">${t.lat.toFixed(6)}, ${t.lon.toFixed(6)} · origen: ${esc(t.font)} · id ${t.id}</div>`;
   const estacions = t.nodes.length ? t.nodes.map(n => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <div><a href="#" onclick="obreNode('${n.node}');return false"><b>${n.node.startsWith('E') ? 'eNB' : 'gNB'} ${n.node.slice(2)}</b></a>
+      <div><a href="#" onclick="obreNode('${n.node}');return false"><b>${esc(nomNode(n.node))}</b></a>
       <span class="xip ${n.estat === 'confirmada' ? 'x-conf' : 'x-sup'}">${n.estat}</span></div>
       <div>${n.estat !== 'confirmada' ? `<button class="btn" onclick="enllaca('${n.node}',${t.id},'confirmada')">Confirma</button>` : ''}
       <button class="btn r" onclick="treuEnllac('${n.node}',true,${t.id})">No és</button></div></div>`).join('')
@@ -333,7 +333,7 @@ async function carregaFreq(id) {
   el.className = '';
   el.innerHTML = gs.map(g => `<div class="banda"><div class="bc">${esc(g.banda.replace(/\s*\(.*\)/, ''))} MHz <span>${esc((g.banda.match(/\((.*)\)/) || [])[1] || '')} · ${esc(g.repetidor)}</span></div>
     ${g.ids.map(i => `<div class="id ${i.vista ? '' : 'no'}" onclick="${i.vista ? `mostraCella(${i.id})` : ''}" title="${i.vista ? 'Clic per veure on s\'ha rebut' : 'A l\'Excel però encara no captada'}">
-      <span>${i.id}</span><span class="tec" style="color:${colorTec(i.tec.startsWith('5G') ? '5G+ SA' : '4G')};border-color:currentColor">${esc(i.tec)}</span></div>`).join('')}</div>`).join('')
+      <span>${i.id}</span><span class="tec" style="color:${colorTec(i.tec.startsWith('5G') ? '5G+ SA' : i.tec.startsWith('4G') ? '4G' : i.tec)};border-color:currentColor">${esc(i.tec)}</span></div>`).join('')}</div>`).join('')
     + '<div class="ajuda">En gris: a l\'Excel però encara no captades.</div>';
 }
 window.mostraCella = async cell => {

@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
     static final int BG = 0xFF0F1419, CARD = 0xFF1A2028, CARD2 = 0xFF121820, TXT = 0xFFE8EDF2, MUT = 0xFF9AA7B4,
             LINE = 0xFF2C3640, TEAL = 0xFF2DD4BF, TEAL_BG = 0xFF0E3B37, RED = 0xFFE5484D, GREEN = 0xFF30A46C,
             AMBER = 0xFFF5A524, AMBER_BG = 0xFF3A2A0A, BANNER = 0xFF24303C, GRIS_BTN = 0xFF3A4652;
-    static final String VERSIO = "0.8";
+    static final String VERSIO = "0.9";
     private static final Executor EXEC = Executors.newSingleThreadExecutor();
 
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -215,7 +215,7 @@ public class MainActivity extends Activity {
             } else tDetall.setVisibility(View.GONE);
             tIdNom.setText(s.tec.equals("LTE") ? "ECI" : nr ? "NCI" : "Cell ID");
             tId.setText(s.teId() ? String.valueOf(s.id) : "–");
-            tNodeNom.setText(nr ? "gNB" : s.tec.equals("LTE") ? "eNB" : "RNC");
+            tNodeNom.setText(nr ? "gNB" : s.tec.equals("LTE") ? "eNB" : s.tec.equals("WCDMA") ? "Lloc 3G" : "Lloc 2G");
             tNode.setText(s.lloc > 0 ? String.valueOf(s.lloc) : "–");
             tBanda.setText(s.banda.isEmpty() ? (nr ? "5G" : "–") : s.banda.replace("(", "· ").replace(")", ""));
             tBanda.setTextColor(nr ? TEAL : s.tec.equals("LTE") ? AMBER : TXT);
@@ -238,7 +238,7 @@ public class MainActivity extends Activity {
                     {s.tec.equals("GSM") ? "BSIC" : s.tec.equals("WCDMA") ? "PSC" : "PCI", CellObs.v(s.pci)},
                     {s.tec.equals("LTE") || nr ? "TAC" : "LAC", CellObs.v(s.tac)},
                     {s.tec.equals("LTE") ? "EARFCN" : nr ? "NR-ARFCN" : "ARFCN", CellObs.v(s.arfcn)},
-                    {"Sector", nr ? (s.sector == CellObs.NA ? "–" : String.valueOf(s.sector % 1000)) : s.tec.equals("LTE") && s.sector != CellObs.NA ? String.valueOf(s.sector / 10) : "–"},
+                    {"Sector", s.sector == CellObs.NA ? "–" : nr ? String.valueOf(s.sector % 1000) : s.tec.equals("LTE") ? String.valueOf(s.sector / 10) : String.valueOf(s.sector)},
                     {"Cel·la", CellObs.v(s.sector)},
                     {"TA", CellObs.v(s.ta)},
                     {"Distància TA", d < 0 ? "–" : km(d)},
@@ -665,10 +665,10 @@ public class MainActivity extends Activity {
             LinearLayout xips = new LinearLayout(this);
             xips.setOrientation(LinearLayout.HORIZONTAL);
             for (String[] b : bandes) {
-                boolean g5 = b[1].equals("5G");
-                TextView x = tv(b[0], 12, g5 ? TEAL : AMBER, true);
+                boolean g5 = b[1].equals("5G"), g4 = b[1].equals("4G");
+                TextView x = tv(b[0], 12, g5 ? TEAL : g4 ? AMBER : MUT, true);
                 x.setPadding(dp(8), dp(2), dp(8), dp(2));
-                x.setBackground(fons(g5 ? TEAL_BG : AMBER_BG, dp(10), 0));
+                x.setBackground(fons(g5 ? TEAL_BG : g4 ? AMBER_BG : CARD2, dp(10), 0));
                 LinearLayout.LayoutParams lx = new LinearLayout.LayoutParams(-2, -2);
                 lx.setMargins(0, dp(6), dp(6), 0);
                 xips.addView(x, lx);
@@ -680,7 +680,7 @@ public class MainActivity extends Activity {
             StringBuilder sb = new StringBuilder();
             for (String nd : nodes) {
                 if (sb.length() > 0) sb.append(" · ");
-                sb.append(nd.startsWith("G:") ? "gNB " : nd.startsWith("E:") ? "eNB " : "").append(nd.substring(2));
+                sb.append(nd.startsWith("G:") ? "gNB " : nd.startsWith("E:") ? "eNB " : nd.startsWith("U:") ? "3G " : nd.startsWith("M:") ? "2G " : "").append(nd.substring(2));
             }
             TextView ids = tv(sb.toString(), 12, MUT, false);
             ids.setTypeface(Typeface.MONOSPACE);

@@ -77,4 +77,18 @@ public final class Bands {
             default: return "214-" + mnc;
         }
     }
+
+    /** Banda 3G pel canal (UARFCN). */
+    public static String umts(int uarfcn) {
+        if (uarfcn >= 2937 && uarfcn <= 3088) return "900 (B8)";
+        if (uarfcn >= 10562 && uarfcn <= 10838) return "2100 (B1)";
+        return "3G";
+    }
+
+    /** Banda 2G pel canal (ARFCN). */
+    public static String gsm(int arfcn) {
+        if ((arfcn >= 1 && arfcn <= 124) || (arfcn >= 975 && arfcn <= 1023)) return "900";
+        if (arfcn >= 512 && arfcn <= 885) return "1800";
+        return "2G";
+    }
 }

@@ -25,7 +25,7 @@ public class Db extends SQLiteOpenHelper {
     private final Context ctx;
 
     private Db(Context c) {
-        super(c, "celles.db", null, 6);
+        super(c, "celles.db", null, 7);
         ctx = c;
     }
 
@@ -41,7 +41,7 @@ public class Db extends SQLiteOpenHelper {
                 + "banda TEXT, rsrp INTEGER, rsrq INTEGER, sinr INTEGER, ta INTEGER, dbm INTEGER, lloc TEXT)");
         db.execSQL("CREATE INDEX idx_lect_sessio ON lectures(sessio)");
         importaExcel(db);
-        onUpgrade(db, 1, 6);
+        onUpgrade(db, 1, 7);
     }
 
     @Override
@@ -70,6 +70,12 @@ public class Db extends SQLiteOpenHelper {
         }
         if (o < 5) {
             db.execSQL("CREATE TABLE IF NOT EXISTS esborrades (id INTEGER PRIMARY KEY)");
+        }
+        if (o < 7) {
+            // 3G i 2G agrupats pel lloc (CID sense l'última xifra), no per l'RNC
+            db.execSQL("UPDATE lectures SET node='U:' || ((cell_id & 65535) / 10) WHERE tec='WCDMA' AND cell_id > 0");
+            db.execSQL("UPDATE lectures SET node='M:' || (cell_id / 10) WHERE tec='GSM' AND cell_id > 0");
+            db.execSQL("DELETE FROM enllacos WHERE node LIKE 'W:%'");
         }
         if (o < 6) {
             db.execSQL("CREATE TABLE IF NOT EXISTS mesures_ta (id INTEGER PRIMARY KEY AUTOINCREMENT, temps INTEGER, lat REAL, lon REAL, "
@@ -578,6 +584,8 @@ public class Db extends SQLiteOpenHelper {
             long num;
             try { num = Long.parseLong(node.substring(2)); } catch (Exception e) { continue; }
             boolean nr = node.startsWith("G:");
+            if (node.startsWith("U:")) { out.put("3G 3G", "3G"); continue; }
+            if (node.startsWith("M:")) { out.put("2G 2G", "2G"); continue; }
             if (!nr && !node.startsWith("E:")) continue;
             long lo = nr ? num << 14 : num << 8, hi = nr ? lo + 16383 : lo + 255;
             try (Cursor c = getReadableDatabase().rawQuery("SELECT id FROM celles WHERE id BETWEEN ? AND ?",
@@ -599,7 +607,8 @@ public class Db extends SQLiteOpenHelper {
         }
         List<String[]> l = new ArrayList<>();
         for (java.util.Map.Entry<String, String> e : out.entrySet()) l.add(new String[]{e.getKey().substring(3), e.getValue()});
-        l.sort((a, b) -> a[1].equals(b[1]) ? 0 : a[1].equals("5G") ? -1 : 1);
+        String ordre = "5G4G3G2G";
+        l.sort((a, b) -> Integer.compare(ordre.indexOf(a[1]), ordre.indexOf(b[1])));
         return l;
     }
 

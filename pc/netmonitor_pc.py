@@ -136,6 +136,19 @@ class Base:
         if "xarxa_lte" not in fet:
             c.execute("UPDATE lectures SET xarxa='4G' WHERE tec='LTE' AND xarxa LIKE '5G+%'")
             c.execute("INSERT INTO migracions VALUES ('xarxa_lte')")
+        if "nodes_3g2g" not in fet:
+            # 3G i 2G: el lloc és la cel·la sense l'última xifra (abans el 3G s'agrupava per l'RNC)
+            for q in NODES_3G_2G:
+                c.execute(q)
+            c.execute("DELETE FROM enllacos WHERE node LIKE 'W:%'")
+            # Enllaços fets amb llocs 3G de l'Excel tractats per error com a eNB (ID >> 8): passen al lloc 3G correcte
+            for r in c.execute("SELECT id, tecnologia FROM celles WHERE origen='excel' AND (tecnologia LIKE '%UMTS%' OR tecnologia LIKE '3G%')").fetchall():
+                fals, bo = "E:%d" % (r[0] >> 8), node_excel(r[0], r[1])
+                e = c.execute("SELECT torre, estat, temps FROM enllacos WHERE node=?", (fals,)).fetchone()
+                if e:
+                    c.execute("INSERT OR REPLACE INTO enllacos (node, torre, estat, temps) VALUES (?,?,?,?)", (bo, e[0], e[1], e[2]))
+                    c.execute("DELETE FROM enllacos WHERE node=?", (fals,))
+            c.execute("INSERT INTO migracions VALUES ('nodes_3g2g')")
 
     def con(self):
         c = sqlite3.connect(self.ruta, timeout=30)
@@ -283,6 +296,8 @@ class Base:
             c.execute("INSERT OR REPLACE INTO dispositius VALUES (?, ?)", (disp, max(darrer, nou_darrer)))
             m.close()
             res["sessions_tocades"] = sorted(set(v for v in ses.values() if v))
+            for q in NODES_3G_2G:
+                c.execute(q)
             c.execute("INSERT INTO sincronitzacions (temps, dispositiu, lectures_noves, celles_noves, torres_noves) VALUES (?,?,?,?,?)",
                       (int(time.time() * 1000), disp, res["lectures_noves"], res["celles_noves"], res["torres_noves"]))
             return res
@@ -452,6 +467,11 @@ class App:
                     x = c.execute("SELECT lloc FROM celles WHERE id BETWEEN ? AND ? AND lloc<>'' AND origen='excel' LIMIT 1",
                                   (enb << 8, (enb << 8) + 255)).fetchone()
                     nom_excel = x[0] if x else None
+                elif d["node"][:2] in ("U:", "M:"):
+                    for e in c.execute("SELECT id, tecnologia, lloc FROM celles WHERE origen='excel' AND lloc<>'' AND "
+                                       "(tecnologia LIKE '%UMTS%' OR tecnologia LIKE '3G%' OR tecnologia LIKE '2G%')"):
+                        if node_excel(e["id"], e["tecnologia"]) == d["node"]:
+                            nom_excel = e["lloc"]; break
                 d["nom_excel"] = nom_excel
                 e = enll.get(d["node"])
                 if e:
@@ -495,6 +515,7 @@ class App:
                 sug.sort(key=lambda s: s["dist"])
             # TA mínim observat: distància màxima possible a la torre
             tas = [p["ta"] for p in pts if p["ta"] is not None and p["ta"] >= 0 and p["tec"] == "LTE"]
+            tas2g = [p["ta"] for p in pts if p["ta"] is not None and p["ta"] >= 0 and p["tec"] == "GSM"]
             # Llocs d'una altra tecnologia vistos als mateixos llocs on aquest node arriba més fort
             propers = []
             forts = sorted([p for p in pts if p["rsrp"] is not None and -140 <= p["rsrp"] <= -30], key=lambda p: -p["rsrp"])[:40]
@@ -515,7 +536,7 @@ class App:
         with self.b.con() as c:
             mesures = [dict(r) for r in c.execute("SELECT temps, lat, lon, cell_id, ta, dist FROM mesures_ta WHERE node=? ORDER BY temps DESC", (node,))]
         return {"node": node, "estimada": est, "suggeriments": sug[:8], "punts": len(pts), "propers": propers, "mesures": mesures,
-                "ta_min_m": round(min(tas) * 78.12) if tas else None, "operador": op}
+                "ta_min_m": round(min(tas) * 78.12) if tas else (round(min(tas2g) * 553.5) if tas2g else None), "operador": op}
 
     def sessions(self):
         with self.b.con() as c:
@@ -645,6 +666,17 @@ class App:
                     lo, hi = num_ << 8, (num_ << 8) + 255
                 elif tipus == "G":
                     lo, hi = num_ << 14, (num_ << 14) + 16383
+                elif tipus in ("U", "M"):
+                    tecx = "WCDMA" if tipus == "U" else "GSM"
+                    for r in c.execute("SELECT cell_id, COUNT(*) n, MAX(temps) darrer, "
+                                       "MAX(CASE WHEN COALESCE(rsrp,dbm) BETWEEN -140 AND -30 THEN COALESCE(rsrp,dbm) END) millor "
+                                       "FROM lectures WHERE node=? AND registrada=1 AND cell_id IS NOT NULL GROUP BY cell_id", (node,)):
+                        ra = c.execute("SELECT arfcn, COUNT(*) FROM lectures WHERE cell_id=? AND tec=? AND arfcn IS NOT NULL "
+                                       "GROUP BY arfcn ORDER BY 2 DESC LIMIT 1", (r["cell_id"], tecx)).fetchone()
+                        out.append({"node": node, "cell_id": r["cell_id"], "tec": "3G" if tipus == "U" else "2G",
+                                    "banda": banda_3g2g(tecx, ra[0] if ra else None), "sector": r["cell_id"] % 10,
+                                    "n": r["n"], "millor": r["millor"], "darrer": r["darrer"], "nom_excel": None, "tec_excel": None})
+                    continue
                 else:
                     continue
                 vistes = {}
@@ -722,9 +754,9 @@ class App:
             torres = [dict(r) for r in c.execute("SELECT id, nom, municipi, adreca, lat, lon, operadors, estat FROM torres "
                                                  "WHERE estat IS NULL OR estat<>'desmantellada'")]
             llocs = {}
-            for r in c.execute("SELECT id, tecnologia, lloc, provincia FROM celles WHERE origen='excel' AND id>1000000 AND lloc<>''"):
+            for r in c.execute("SELECT id, tecnologia, lloc, provincia FROM celles WHERE origen='excel' AND (id>1000000 OR tecnologia LIKE '2G%') AND lloc<>''"):
                 d = llocs.setdefault(r["lloc"], {"lloc": r["lloc"], "enb": set(), "celles": 0, "tec": set(), "prov": r["provincia"]})
-                d["enb"].add(r["id"] >> 8); d["celles"] += 1; d["tec"].add(r["tecnologia"])
+                d["enb"].add(node_excel(r["id"], r["tecnologia"])); d["celles"] += 1; d["tec"].add(r["tecnologia"])
             vistos = {r[0] for r in c.execute("SELECT DISTINCT node FROM lectures WHERE registrada=1 AND node LIKE 'E:%'")}
         sense = []
         with self.b.con() as c:
@@ -743,14 +775,17 @@ class App:
                         bn = banda_nr(ra[0] if ra else None)
                         tec, banda = "5G SA", bn[0] if bn else (r["banda"] or "")
                     else:
-                        tec, banda = n["node"][:1] == "W" and "3G" or "2G", r["banda"] or ""
+                        tecx = "WCDMA" if n["node"][:1] == "U" else "GSM"
+                        ra = c.execute("SELECT arfcn, COUNT(*) FROM lectures WHERE cell_id=? AND tec=? AND arfcn IS NOT NULL "
+                                       "GROUP BY arfcn ORDER BY 2 DESC LIMIT 1", (cid, tecx)).fetchone()
+                        tec, banda = ("3G" if tecx == "WCDMA" else "2G"), banda_3g2g(tecx, ra[0] if ra else None)
                     ids.append({"id": cid, "tec": tec, "banda": banda, "n": r["n"]})
                 sense.append({"node": n["node"], "nom_excel": n.get("nom_excel"), "n": n["n"], "millor": n["millor"],
                               "xarxes": n["xarxes"], "darrer": n["darrer"], "ids": ids,
                               "candidates": candidates_nom(n["nom_excel"], torres) if n.get("nom_excel") else []})
         excel = []
         for l, d in sorted(llocs.items()):
-            nodes = ["E:%d" % e for e in sorted(d["enb"])]
+            nodes = sorted(d["enb"])
             fet = [enll[n] for n in nodes if n in enll]
             if fet:
                 continue
@@ -761,9 +796,9 @@ class App:
     def enllaca_lloc(self, d):
         """Enllaça totes les estacions d'un lloc de l'Excel a una torre (confirmades: l'Excel és fiable)."""
         with self.b.con() as c:
-            enbs = sorted({r[0] >> 8 for r in c.execute("SELECT id FROM celles WHERE origen='excel' AND lloc=? AND id>1000000", (d["lloc"],))})
+            enbs = sorted({node_excel(r[0], r[1]) for r in c.execute("SELECT id, tecnologia FROM celles WHERE origen='excel' AND lloc=? AND (id>1000000 OR tecnologia LIKE '2G%')", (d["lloc"],))})
         for e in enbs:
-            self.enllac({"node": "E:%d" % e, "torre": int(d["torre"]), "estat": "confirmada"})
+            self.enllac({"node": e, "torre": int(d["torre"]), "estat": "confirmada"})
         return {"nodes": len(enbs)}
 
     # ---------- quadre de freqüències de la torre ----------
@@ -772,6 +807,13 @@ class App:
         grups = {}
         for x in self.canals_torre(tid):
             cid, node = x["cell_id"], x["node"]
+            if node[:2] in ("U:", "M:"):
+                b = x["banda"] or "?"
+                mhz = 900 if b.startswith("900") else 1800 if b.startswith("1800") else 2100 if b.startswith("2100") else 9999
+                tec, rep = x["tec"], ("Lloc 3G " if node[0] == "U" else "Lloc 2G ") + node[2:]
+                g = grups.setdefault((mhz, x["tec"] + " " + b, rep), {"banda": b, "mhz": mhz, "repetidor": rep, "ids": []})
+                g["ids"].append({"id": cid, "tec": tec, "vista": True, "n": x["n"]})
+                continue
             if node.startswith("E:"):
                 u = (cid & 255) % 10
                 banda, mhz = BANDA_4G.get(u, x["banda"] or "?"), MHZ_4G.get(u, 9999)
@@ -942,6 +984,33 @@ def candidates_nom(lloc, torres, maxim=6):
     sel = exactes or munis
     return [{"id": t["id"], "nom": t.get("nom") or ((t.get("municipi") or "") + " · " + (t.get("adreca") or "")),
              "municipi": t.get("municipi"), "lat": t["lat"], "lon": t["lon"], "pel_nom": bool(exactes)} for t in sel[:maxim]]
+
+
+NODES_3G_2G = ("UPDATE lectures SET node='U:' || ((cell_id & 65535) / 10) WHERE tec='WCDMA' AND cell_id > 0 AND (node IS NULL OR node NOT LIKE 'U:%')",
+               "UPDATE lectures SET node='M:' || (cell_id / 10) WHERE tec='GSM' AND cell_id > 0 AND (node IS NULL OR node NOT LIKE 'M:%')")
+
+
+def node_excel(cid, tecnologia):
+    """Estació d'una cel·la de l'Excel: U:lloc per al 3G (UMTS), M:lloc per al 2G, E:eNB per al 4G."""
+    t = (tecnologia or "").upper()
+    if "UMTS" in t or t.startswith("3G"):
+        return "U:%d" % ((cid & 65535) // 10)
+    if t.startswith("2G"):
+        return "M:%d" % (cid // 10)
+    return "E:%d" % (cid >> 8)
+
+
+def banda_3g2g(tec, arfcn):
+    """Banda del 3G (UARFCN) o 2G (ARFCN) pel canal detectat."""
+    if arfcn is None:
+        return ""
+    if tec == "WCDMA":
+        if 2937 <= arfcn <= 3088: return "900 (B8)"
+        if 10562 <= arfcn <= 10838: return "2100 (B1)"
+    elif tec == "GSM":
+        if 1 <= arfcn <= 124 or 975 <= arfcn <= 1023: return "900"
+        if 512 <= arfcn <= 885: return "1800"
+    return "canal %s" % arfcn
 
 
 def esc_xml(t):

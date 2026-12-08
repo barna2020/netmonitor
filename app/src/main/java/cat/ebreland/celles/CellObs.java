@@ -35,7 +35,7 @@ public class CellObs {
     /** Identificador del lloc per a la base de dades: "E:430006" o "G:430073". */
     public String node() {
         if (lloc <= 0) return "";
-        return (tec.equals("NR") ? "G:" : tec.equals("LTE") ? "E:" : tec.substring(0, 1) + ":") + lloc;
+        return (tec.equals("NR") ? "G:" : tec.equals("LTE") ? "E:" : tec.equals("WCDMA") ? "U:" : tec.equals("GSM") ? "M:" : tec.substring(0, 1) + ":") + lloc;
     }
     public String provincia() {
         String s = String.valueOf(lloc);
@@ -143,9 +143,10 @@ public class CellObs {
             o.tec = "WCDMA";
             o.mcc = nn(id.getMccString()); o.mnc = nn(id.getMncString());
             int cid = id.getCid();
-            if (cid != NA && cid > 0) { o.id = cid; o.lloc = cid >> 16; }
+            // 3G: la cel·la és RNC×65536 + CID; el lloc és el CID sense l'última xifra (que és el sector)
+            if (cid != NA && cid > 0) { o.id = cid; o.lloc = (cid & 65535) / 10; o.sector = (cid & 65535) % 10; }
             o.pci = id.getPsc(); o.tac = id.getLac(); o.arfcn = id.getUarfcn();
-            o.banda = "3G";
+            o.banda = Bands.umts(o.arfcn);
             o.dbm = s.getDbm();
         } else if (ci instanceof CellInfoGsm) {
             CellIdentityGsm id = ((CellInfoGsm) ci).getCellIdentity();
@@ -153,9 +154,10 @@ public class CellObs {
             o.tec = "GSM";
             o.mcc = nn(id.getMccString()); o.mnc = nn(id.getMncString());
             int cid = id.getCid();
-            if (cid != NA && cid > 0) o.id = cid;
+            // 2G: el lloc és el CID sense l'última xifra (que és el sector)
+            if (cid != NA && cid > 0) { o.id = cid; o.lloc = cid / 10; o.sector = cid % 10; }
             o.pci = id.getBsic(); o.tac = id.getLac(); o.arfcn = id.getArfcn();
-            o.banda = "2G";
+            o.banda = Bands.gsm(o.arfcn);
             o.dbm = s.getDbm(); o.ta = s.getTimingAdvance();
         } else {
             return null;
