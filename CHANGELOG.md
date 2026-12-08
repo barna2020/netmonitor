@@ -48,6 +48,10 @@
 
 ## Programa del PC
 
+### 0.5 (8/12/2026)
+- **Cerca a rutes** (nova secció a l'esquerra, i des del buscador de dalt amb «Cerca … a les rutes»): un ID de cel·la, una estació (eNB/gNB/lloc 3G/2G) o una torre. Al mapa surten tots els punts de totes les rutes on apareix, un color per ruta; en passar el ratolí, la ruta, l'hora, la cel·la, el senyal i el TA, i «Aquí també» amb les altres rutes que hi passen. Llista de rutes amb les franges horàries, millor senyal i TA mínim; «Veure al mapa» i «Amaga» per ruta.
+- Desa l'amplada del canal que envia el mòbil.
+
 ### 0.4.1 (8/12/2026)
 - 3G i 2G per lloc (U:/M:) a tot arreu: fitxa de la torre, pendents, llocs 3G/2G de l'Excel. Els enllaços fets amb llocs 3G de l'Excel tractats per error com a eNB passen al lloc 3G correcte.
 - En 5G SA la banda surt del canal detectat. TA del 2G (cada punt 553 m).

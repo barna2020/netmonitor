@@ -15,6 +15,7 @@ import io
 import json
 import math
 import os
+import re
 import socket
 import sqlite3
 import sys
@@ -25,7 +26,7 @@ import webbrowser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
-VERSIO = "0.4"
+VERSIO = "0.5"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(AQUI, "web")
 INICIALS = os.path.join(AQUI, "dades_inicials")
@@ -322,6 +323,12 @@ def normalitza_ops(text):
     return ",".join(out)
 
 
+def nom_node(n):
+    n = str(n or "")
+    p = {"E": "eNB ", "G": "gNB ", "U": "lloc 3G ", "M": "lloc 2G "}.get(n[:1])
+    return p + n[2:] if p else n
+
+
 def distancia(lat1, lon1, lat2, lon2):
     r = 6371000.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
@@ -496,6 +503,92 @@ class App:
                 "SELECT id, temps, lat, lon, precisio, xarxa, tec, banda, node, cell_id, pci, arfcn, rsrp, rsrq, sinr, ta, dbm, "
                 "lloc, torre, torre_estat, sessio FROM lectures WHERE " + " AND ".join(w) + " ORDER BY id DESC LIMIT ?",
                 a + [int(limit)])]
+
+    def cerca_rutes(self, q):  # noqa: C901
+        """Cerca un ID de cel·la, una estació (eNB/gNB/lloc 3G/2G) o una torre a totes les rutes."""
+        q = (q or "").strip()
+        if not q:
+            return {"error": "Escriu què vols cercar"}
+        conds, args, que, torres_ids = [], [], [], set()
+        m = re.match(r"^(?:(e|g|u|m)\s*:|enb|gnb|lloc\s*3g|lloc\s*2g|3g|2g|4g|5g)?\s*(\d+)$", q, re.I)
+        if m:
+            pre, num = q.lower(), int(m.group(2))
+            nodes = []
+            if pre.startswith(("e:", "enb", "4g")): nodes = ["E:%d" % num]
+            elif pre.startswith(("g:", "gnb", "5g")): nodes = ["G:%d" % num]
+            elif pre.startswith(("u:", "lloc 3g", "lloc3g", "3g")): nodes = ["U:%d" % num]
+            elif pre.startswith(("m:", "lloc 2g", "lloc2g", "2g")): nodes = ["M:%d" % num]
+            elif num >= 1000000:
+                conds.append("cell_id=?"); args.append(num); que.append("cel·la %d" % num)
+            elif num >= 10000:
+                nodes = ["E:%d" % num, "G:%d" % num]
+            else:
+                nodes = ["U:%d" % num, "M:%d" % num]
+            if nodes:
+                conds.append("node IN (%s)" % ",".join("?" * len(nodes))); args += nodes
+                que += [nom_node(n) for n in nodes]
+        else:
+            with self.b.con() as c:
+                ts = c.execute("SELECT id, nom, municipi FROM torres WHERE (nom LIKE ? OR municipi LIKE ?) "
+                               "AND (estat IS NULL OR estat<>'desmantellada') ORDER BY nom LIMIT 8", ("%" + q + "%", "%" + q + "%")).fetchall()
+                for t in ts:
+                    torres_ids.add(t["id"])
+                    que.append(t["nom"] or t["municipi"] or "torre %d" % t["id"])
+                if torres_ids:
+                    ids = list(torres_ids)
+                    nodes = [r[0] for r in c.execute("SELECT node FROM enllacos WHERE torre IN (%s)" % ",".join("?" * len(ids)), ids)]
+                    # les estacions enllaçades a la torre; si no en té cap, el que el mòbil va apuntar
+                    if nodes:
+                        w, a = "node IN (%s)" % ",".join("?" * len(nodes)), nodes
+                    else:
+                        w, a = "torre IN (%s)" % ",".join("?" * len(ids)), list(ids)
+                    conds.append(w); args += a
+        if not conds:
+            return {"que": q, "punts": [], "rutes": [], "torres": [], "error": "No s'ha trobat cap torre amb aquest nom"}
+        where = "l.registrada=1 AND l.lat IS NOT NULL AND (" + " OR ".join(conds) + ")"
+        with self.b.con() as c:
+            pts = c.execute("SELECT l.id, l.sessio, l.temps, l.lat, l.lon, l.cell_id, l.banda, l.node, "
+                            "COALESCE(NULLIF(l.xarxa,''), l.tec) x, COALESCE(l.rsrp, l.dbm) s, l.ta "
+                            "FROM lectures l WHERE " + where.replace("cell_id", "l.cell_id").replace("node IN", "l.node IN").replace("torre IN", "l.torre IN")
+                            + " ORDER BY l.temps LIMIT 30000", args).fetchall()
+            ses = {r["id"]: dict(r) for r in c.execute("SELECT id, nom, inici, final, fitxer FROM sessions")}
+            rutes = {}
+            for p in pts:
+                r = rutes.get(p["sessio"])
+                if r is None:
+                    s0 = ses.get(p["sessio"], {})
+                    r = rutes[p["sessio"]] = {"id": p["sessio"], "nom": s0.get("nom"), "inici": s0.get("inici"), "fitxer": s0.get("fitxer"),
+                                              "n": 0, "des_de": p["temps"], "fins": p["temps"], "millor": None, "ta": None, "nodes": set(), "trams": []}
+                r["n"] += 1
+                r["fins"] = p["temps"]
+                r["nodes"].add(p["node"])
+                if p["s"] is not None and (r["millor"] is None or p["s"] > r["millor"]): r["millor"] = p["s"]
+                if p["ta"] is not None and (r["ta"] is None or p["ta"] < r["ta"]): r["ta"] = p["ta"]
+                # trams: talls de més de 2 minuts
+                if not r["trams"] or p["temps"] - r["trams"][-1][1] > 120000:
+                    r["trams"].append([p["temps"], p["temps"]])
+                else:
+                    r["trams"][-1][1] = p["temps"]
+            for r in rutes.values():
+                r["nodes"] = sorted(n for n in r["nodes"] if n)
+            # torres relacionades: les cercades, o les enllaçades a les estacions trobades
+            nodes = sorted({p["node"] for p in pts if p["node"]})
+            if m and nodes:
+                que = [nom_node(n) for n in nodes] if not any(x.startswith("cel·la") for x in que) else que
+                for e in c.execute("SELECT torre FROM enllacos WHERE node IN (%s)" % ",".join("?" * len(nodes)), nodes):
+                    torres_ids.add(e[0])
+            torres = []
+            for tid in torres_ids:
+                t = c.execute("SELECT id, nom, municipi, lat, lon FROM torres WHERE id=?", (tid,)).fetchone()
+                if t:
+                    t = dict(t)
+                    t["nodes"] = [r[0] + "|" + r[1] for r in c.execute("SELECT node, estat FROM enllacos WHERE torre=? AND node IN (%s)"
+                                                                        % ",".join("?" * max(1, len(nodes))), [tid] + (nodes or [""]))]
+                    torres.append(t)
+        return {"que": ", ".join(que) or q,
+                "punts": [[round(p["lat"], 6), round(p["lon"], 6), p["sessio"], p["temps"], p["cell_id"], p["banda"], p["node"], p["x"], p["s"], p["ta"]] for p in pts],
+                "rutes": sorted(rutes.values(), key=lambda r: r["des_de"], reverse=True),
+                "torres": torres, "limit": len(pts) >= 30000}
 
     def analitza_node(self, node):
         pts = self.punts(node=node, limit=50000)
@@ -1084,6 +1177,7 @@ def fes_handler(app):
                 if u.path == "/api/cobertura": return self.envia(200, app.cobertura(q["s"], q["w"], q["n"], q["e"]))
                 if u.path == "/api/torre_punt": return self.envia(200, app.torre_de_punt(q["id"]))
                 if u.path == "/api/mobil": return self.envia(200, app.mobil_consulta())
+                if u.path == "/api/cerca_rutes": return self.envia(200, app.cerca_rutes(q.get("q", "")))
                 if u.path.startswith("/exporta/") and u.path.endswith(".csv"):
                     t = u.path[len("/exporta/"):-4]
                     return self.envia(200, app.csv(t), "text/csv; charset=utf-8",

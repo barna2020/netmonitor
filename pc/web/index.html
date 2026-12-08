@@ -157,6 +157,7 @@ const ICO = {
   mob: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   conf: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
   exp: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+  cer: '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/>',
 };
 const svg = (k, m = 22) => `<svg width="${m}" height="${m}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICO[k]}</svg>`;
 
@@ -185,7 +186,7 @@ $('#capa').onchange = e => posaCapa(e.target.value);
 L.control.layers(CAPES, null, {position: 'topleft'}).addTo(mapa);
 mapa.on('baselayerchange', e => { capaActual = e.layer; $('#capa').value = e.name; });
 const capaTorres = L.layerGroup().addTo(mapa), capaPunts = L.layerGroup().addTo(mapa), capaExtra = L.layerGroup().addTo(mapa),
-      capaRutes = L.layerGroup().addTo(mapa), capaCob = L.layerGroup().addTo(mapa), capaMes = L.layerGroup().addTo(mapa), capaMobil = L.layerGroup().addTo(mapa);
+      capaRutes = L.layerGroup().addTo(mapa), capaCob = L.layerGroup().addTo(mapa), capaMes = L.layerGroup().addTo(mapa), capaMobil = L.layerGroup().addTo(mapa), capaCerca = L.layerGroup().addTo(mapa);
 const refaMida = () => setTimeout(() => mapa.invalidateSize(), 30);
 const avis = t => { const a = $('#avis'); a.textContent = t || ''; a.style.display = t ? 'block' : 'none'; };
 
@@ -262,16 +263,19 @@ $('#cerca').oninput = () => {
     for (const n of NODES) if ((n.node + ' ' + (n.nom_excel || '') + ' ' + (n.torre_nom || '')).toLowerCase().includes(q)) RES.push({t: 'node', node: n.node, sub: n.torre_nom || n.nom_excel || ''});
     for (const t of TORRES) if ((titolTorre(t) + ' ' + (t.municipi || '') + ' ' + (t.adreca || '')).toLowerCase().includes(q)) RES.push({t: 'torre', id: t.id, nom: titolTorre(t), sub: (t.municipi || '') + ' · ' + opsDe(t).map(o => o[0]).join(', ')});
   }
-  RES = RES.slice(0, 9); resSel = 0; pintaRes();
+  RES = RES.slice(0, 8);
+  if (q.length >= 2) RES.push({t: 'rutes', q: $('#cerca').value.trim(), sub: 'Mostra on surt a totes les rutes'});
+  resSel = 0; pintaRes();
 };
 function pintaRes() {
   const r = $('#resultats');
   r.style.display = RES.length ? 'block' : 'none';
-  r.innerHTML = RES.map((x, i) => `<div class="${i === resSel ? 'act' : ''}" onmousedown="triaRes(${i})"><b>${esc(x.t === 'torre' ? x.nom : nomNode(x.node))}</b><small>${x.t === 'torre' ? 'Torre' : 'Estació'} · ${esc(x.sub)}</small></div>`).join('');
+  r.innerHTML = RES.map((x, i) => `<div class="${i === resSel ? 'act' : ''}" onmousedown="triaRes(${i})"><b>${esc(x.t === 'torre' ? x.nom : x.t === 'rutes' ? 'Cerca «' + x.q + '» a les rutes' : nomNode(x.node))}</b><small>${x.t === 'torre' ? 'Torre' : x.t === 'rutes' ? 'Rutes' : 'Estació'} · ${esc(x.sub)}</small></div>`).join('');
 }
 window.triaRes = i => {
   const x = RES[i]; if (!x) return;
   $('#cerca').value = ''; RES = []; pintaRes();
+  if (x.t === 'rutes') { cercaQ = x.q; seccio = null; obreSeccio('cer'); return cercaRutes(x.q); }
   if (x.t === 'torre') { const t = TORRES.find(y => y.id === x.id); mapa.setView([t.lat, t.lon], Math.max(mapa.getZoom(), 15)); obreTorre(t.id); }
   else obreNode(x.node);
 };
@@ -497,7 +501,7 @@ function pintaLlegenda() {
 }
 
 // ---------------- columna d'icones i seccions ----------------
-const SECCIONS = [['pend', 'Pendents'], ['sort', 'Sortides'], ['res', 'Resum'], ['mob', 'Mòbil'], ['conf', 'Opcions'], ['exp', 'Exporta']];
+const SECCIONS = [['pend', 'Pendents'], ['sort', 'Sortides'], ['cer', 'Cerca a rutes'], ['res', 'Resum'], ['mob', 'Mòbil'], ['conf', 'Opcions'], ['exp', 'Exporta']];
 function pintaRail() {
   const nPend = PEND.sense_torre.length;
   $('#rail').innerHTML = SECCIONS.map(([k, n]) => `<button class="${seccio === k ? 'on' : ''}" onclick="obreSeccio('${k}', true)">${svg(k)}${n}${k === 'pend' && nPend ? `<span class="badge">${nPend}</span>` : ''}</button>`).join('');
@@ -514,6 +518,7 @@ window.obreSeccio = async (k, alterna) => {
   const c = $('#esqCos');
   if (k === 'pend') pintaPendents();
   else if (k === 'sort') pintaSortides();
+  else if (k === 'cer') pintaCerca();
   else if (k === 'res') { c.innerHTML = 'Carregant…'; pintaResum(await api('/api/resum')); }
   else if (k === 'mob') { pintaMobil(); pollMobil = setInterval(pintaMobil, 3000); }
   else if (k === 'conf') pintaConfig();
@@ -620,6 +625,88 @@ window.importaRuta = () => {
     VISIBLES.add(r.sessio); desaVisibles(); await recarrega(); await pintaRutes(true); pintaSortides(); alert(r.lectures + ' lectures importades.'); };
   inp.click();
 };
+
+// ---------------- cerca a les rutes ----------------
+const COLORS_RUTA = ['#E6194B', '#3CB44B', '#4363D8', '#F58231', '#911EB4', '#42D4F4', '#F032E6', '#9A6324', '#808000', '#000075', '#469990', '#BFEF45'];
+let cercaQ = '', CERCA = null, AMAGADES = new Set();
+const titolRuta = r => r.nom || hora(r.inici);
+const horaCurta = t => new Date(t).toLocaleTimeString('ca-ES', {hour: '2-digit', minute: '2-digit'});
+function pintaCerca() {
+  const c = $('#esqCos');
+  let h = `<div style="display:flex;gap:6px;margin-bottom:6px"><input type="text" id="cerQ" value="${esc(cercaQ)}" placeholder="ID, estació o torre" style="flex:1"
+      onkeydown="if(event.key==='Enter')cercaRutes(this.value)"><button class="btn p" onclick="cercaRutes($('#cerQ').value)">Cerca</button></div>
+    <div class="ajuda" style="margin-bottom:10px">Exemples: <b>35635491</b> (cel·la) · <b>eNB 430068</b> · <b>gNB 430013</b> · <b>3G 4944</b> · <b>2G 1451</b> · <b>Collredo</b> (torre)</div>`;
+  if (CERCA) {
+    if (CERCA.error) h += `<div class="ajuda">${esc(CERCA.error)}</div>`;
+    else if (!CERCA.rutes.length) h += `<div class="ajuda">No surt a cap ruta.</div>`;
+    else {
+      h += `<div class="card"><b>${esc(CERCA.que)}</b><div class="mut">${CERCA.punts.length} punts a ${CERCA.rutes.length} rutes${CERCA.limit ? ' (només els 30.000 primers)' : ''}</div>`
+        + CERCA.torres.map(t => `<div style="margin-top:4px"><a href="#" onclick="obreTorre(${t.id});return false">${esc(t.nom || t.municipi)}</a>
+            <span class="mut">${t.nodes.map(n => { const [nd, e] = n.split('|'); return esc(nomNode(nd)) + (e === 'suposada' ? ' (suposada)' : ''); }).join(', ')}</span></div>`).join('')
+        + `<div class="fila-btn"><button class="btn" onclick="AMAGADES.clear();pintaCerca();pintaPuntsCerca(true)">Mostra-les totes</button><button class="btn" onclick="netejaCerca()">Treu del mapa</button></div></div>`;
+      CERCA.rutes.forEach((r, i) => {
+        const col = COLORS_RUTA[i % COLORS_RUTA.length], off = AMAGADES.has(r.id);
+        h += `<div class="card" style="border-left:6px solid ${col};${off ? 'opacity:.45' : ''}">
+          <div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(titolRuta(r))}</b><span class="mut">${r.n} punts</span></div>
+          <div class="mut">${r.nom ? hora(r.inici) + ' · ' : ''}${r.trams.map(t => horaCurta(t[0]) + (t[1] - t[0] > 60000 ? '–' + horaCurta(t[1]) : '')).join(', ')}</div>
+          <div class="mut">${r.millor != null ? 'Millor senyal ' + r.millor + ' dBm' : ''}${r.ta != null ? ' · TA mín. ' + r.ta : ''}${r.nodes.length > 1 ? ' · ' + r.nodes.map(nomNode).join(', ') : ''}</div>
+          <div class="fila-btn"><button class="btn p" onclick="zoomRutaCerca(${r.id})">Veure al mapa</button>
+            <button class="btn" onclick="alternaCerca(${r.id})">${off ? 'Mostra' : 'Amaga'}</button></div></div>`;
+      });
+    }
+  }
+  c.innerHTML = h;
+}
+window.cercaRutes = async q => {
+  cercaQ = (q || '').trim(); if (!cercaQ) return;
+  if (seccio !== 'cer') obreSeccio('cer');
+  $('#esqCos').innerHTML = 'Cercant…';
+  CERCA = await api('/api/cerca_rutes?q=' + encodeURIComponent(cercaQ));
+  AMAGADES.clear();
+  pintaCerca(); pintaPuntsCerca(true);
+};
+window.netejaCerca = () => { capaCerca.clearLayers(); CERCA = null; pintaCerca(); };
+window.alternaCerca = id => { if (AMAGADES.has(id)) AMAGADES.delete(id); else AMAGADES.add(id); pintaCerca(); pintaPuntsCerca(false); };
+window.zoomRutaCerca = id => {
+  const b = CERCA.punts.filter(p => p[2] === id).map(p => [p[0], p[1]]);
+  if (AMAGADES.has(id)) { AMAGADES.delete(id); pintaCerca(); pintaPuntsCerca(false); }
+  if (b.length) mapa.fitBounds(b, {padding: [40, 40], maxZoom: 17});
+};
+function pintaPuntsCerca(zoom) {
+  capaCerca.clearLayers();
+  if (!CERCA || !CERCA.punts.length) return;
+  const color = {}, nom = {};
+  CERCA.rutes.forEach((r, i) => { color[r.id] = COLORS_RUTA[i % COLORS_RUTA.length]; nom[r.id] = titolRuta(r); });
+  // quines rutes passen per cada quadret d'uns 30 m (per dir-ho quan se solapen)
+  const cel = p => Math.round(p[0] / 0.00027) + ',' + Math.round(p[1] / 0.00036);
+  const quadres = {};
+  for (const p of CERCA.punts) (quadres[cel(p)] ||= new Set()).add(p[2]);
+  const veines = p => {
+    const a = Math.round(p[0] / 0.00027), o = Math.round(p[1] / 0.00036), s = new Set();
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const r of (quadres[(a + i) + ',' + (o + j)] || [])) s.add(r);
+    return s;
+  };
+  const b = [];
+  for (const t of CERCA.torres) {
+    L.circleMarker([t.lat, t.lon], {radius: 13, weight: 3, color: '#111', fillOpacity: 0, dashArray: '4 3'})
+      .bindTooltip(esc(t.nom || t.municipi)).addTo(capaCerca);
+  }
+  for (const p of CERCA.punts) {
+    if (AMAGADES.has(p[2])) continue;
+    const [lat, lon, ses, t, cell, banda, node, x, sig, ta] = p;
+    const m = L.circleMarker([lat, lon], {radius: 5.5, weight: 1, color: '#fff', fillColor: color[ses], fillOpacity: .95});
+    m.bindTooltip(() => {
+      const altres = [...veines(p)].filter(r => r !== ses && !AMAGADES.has(r));
+      return `<b style="color:${color[ses]}">■</b> <b>${esc(nom[ses])}</b><br>${hora(t)}<br>`
+        + `${esc(nomNode(node))} · cel·la ${cell ?? '–'}${banda ? ' · ' + esc(banda) : ''}<br>${esc(x || '')}`
+        + `${sig != null ? ' · ' + sig + ' dBm' : ''}${ta != null ? ' · TA ' + ta + ' (' + km(ta * (String(x).startsWith('2G') ? 553.5 : 78.12)) + ')' : ''}`
+        + (altres.length ? `<br><br><b>Aquí també:</b><br>` + altres.map(r => `<b style="color:${color[r]}">■</b> ${esc(nom[r])}`).join('<br>') : '');
+    }, {sticky: true});
+    m.addTo(capaCerca);
+    b.push([lat, lon]);
+  }
+  if (zoom && b.length) mapa.fitBounds(b, {padding: [40, 40], maxZoom: 16});
+}
 
 // resum
 function pintaResum(r) {
