@@ -2,6 +2,10 @@
 
 ## App del mòbil
 
+### 0.9 (8/12/2026)
+- 3G i 2G agrupats pel **lloc**: 3G = (ID mod 65536) ÷ 10 (abans s'agrupava per l'RNC 543, que és el mateix per a tota la zona); 2G = ID ÷ 10. L'última xifra és el sector. Es poden enllaçar a les torres com les eNB/gNB (U:4056, M:1416).
+- Banda del 3G i el 2G pel canal (3034 = 900 MHz, 10788 = 2100 MHz).
+
 ### 0.8 (6/12/2026)
 - Cada mesura de TA es desa amb la posició i es dibuixa al **Mapa** com un anell (la torre és dins l'anell). Botó "Cercles TA: sí/no" (mantenir premut per esborrar-los). Les mesures passen al PC en sincronitzar.
 
@@ -38,6 +42,10 @@
 - Lectura de cel·les, identificació per l'Excel, gravació en segon pla, exportació a CSV.
 
 ## Programa del PC
+
+### 0.4.1 (8/12/2026)
+- 3G i 2G per lloc (U:/M:) a tot arreu: fitxa de la torre, pendents, llocs 3G/2G de l'Excel. Els enllaços fets amb llocs 3G de l'Excel tractats per error com a eNB passen al lloc 3G correcte.
+- En 5G SA la banda surt del canal detectat. TA del 2G (cada punt 553 m).
 
 ### 0.4 (6/12/2026)
 - Nom **Netmonitor**. **Mapa a pantalla completa**; en clicar una torre, la fitxa surt a la dreta (no damunt del mapa) amb les **freqüències agrupades per banda** i estació (eNB/gNB).
