@@ -281,17 +281,70 @@ public class MapaView extends FrameLayout {
         if (t.estat != null) sb.append("\nEstat: ").append(t.estat);
         List<String> nodes = db.nodesDeTorre(t.id);
         sb.append("\n\nLlocs (eNB/gNB) enllaçats: ").append(nodes.isEmpty() ? "cap encara" : String.join(", ", nodes));
-        List<String> canals = db.canalsTorre(t.id);
-        if (!canals.isEmpty()) sb.append("\n\nCanals:\n").append(String.join("\n", canals));
         int lect = db.compta("SELECT COUNT(*) FROM lectures WHERE registrada=1 AND torre=?", String.valueOf(t.id));
         sb.append("\nLectures amb aquesta torre: ").append(lect);
         new AlertDialog.Builder(getContext())
                 .setTitle(t.nom != null && !t.nom.isEmpty() ? t.nom : "Torre")
-                .setMessage(sb.toString())
+                .setView(vistaTorre(sb.toString(), db.canalsAgrupats(t.id)))
                 .setPositiveButton("D'acord", null)
                 .setNeutralButton("Posa-li nom", (dl, w) -> MainActivity.demanaNom(getContext(), t, this::refresca))
                 .setNegativeButton("Més…", (dl, w) -> mesOpcions(t))
                 .show();
+    }
+
+    /** Fitxa de la torre: dades i canals agrupats per tecnologia i banda. */
+    private android.view.View vistaTorre(String dades, List<Db.GrupCanals> grups) {
+        Context cx = getContext();
+        float dens = getResources().getDisplayMetrics().density;
+        int pad = Math.round(22 * dens);
+        android.widget.ScrollView sv = new android.widget.ScrollView(cx);
+        LinearLayout ll = new LinearLayout(cx);
+        ll.setOrientation(LinearLayout.VERTICAL);
+        ll.setPadding(pad, Math.round(8 * dens), pad, Math.round(8 * dens));
+        sv.addView(ll);
+        android.widget.TextView td = new android.widget.TextView(cx);
+        td.setText(dades);
+        td.setTextSize(15);
+        td.setTextColor(MainActivity.TXT);
+        ll.addView(td);
+        if (!grups.isEmpty()) {
+            android.widget.TextView tc = new android.widget.TextView(cx);
+            tc.setText("Canals");
+            tc.setTextSize(16);
+            tc.setTypeface(Typeface.DEFAULT_BOLD);
+            tc.setTextColor(MainActivity.TXT);
+            tc.setPadding(0, Math.round(14 * dens), 0, 0);
+            ll.addView(tc);
+        }
+        for (Db.GrupCanals g : grups) {
+            int col = g.tec.equals("5G") ? MainActivity.TEAL : g.tec.equals("4G") ? MainActivity.AMBER : MainActivity.MUT;
+            android.widget.TextView th = new android.widget.TextView(cx);
+            th.setText(g.tec + "  ·  " + g.estacio);
+            th.setTextSize(15);
+            th.setTypeface(Typeface.DEFAULT_BOLD);
+            th.setTextColor(col);
+            th.setPadding(0, Math.round(12 * dens), 0, Math.round(2 * dens));
+            ll.addView(th);
+            for (Db.BandaCanals b : g.bandes) {
+                android.widget.TextView tb = new android.widget.TextView(cx);
+                tb.setText(b.nom);
+                tb.setTextSize(14);
+                tb.setTypeface(Typeface.DEFAULT_BOLD);
+                tb.setTextColor(MainActivity.TXT);
+                tb.setPadding(Math.round(12 * dens), Math.round(4 * dens), 0, 0);
+                ll.addView(tb);
+                for (Db.Canal k : b.canals) {
+                    android.widget.TextView tk = new android.widget.TextView(cx);
+                    tk.setText(String.format(Locale.ROOT, "%-11d  S%-2d  %s", k.id, k.sector, k.vegades > 0 ? k.vegades + "×" : "no vista"));
+                    tk.setTextSize(13);
+                    tk.setTypeface(Typeface.MONOSPACE);
+                    tk.setTextColor(k.vegades > 0 ? MainActivity.TXT : MainActivity.MUT);
+                    tk.setPadding(Math.round(24 * dens), 0, 0, 0);
+                    ll.addView(tk);
+                }
+            }
+        }
+        return sv;
     }
 
     private void dialegRutes() {

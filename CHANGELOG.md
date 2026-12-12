@@ -2,6 +2,9 @@
 
 ## App del mòbil
 
+### 0.11 (12/12/2026)
+- Fitxa de torre al mapa: canals agrupats per tecnologia (5G, 4G, 3G, 2G, amb colors) i per banda, de menys a més freqüència; els no vistos en gris.
+
 ### 0.10.3 (12/12/2026)
 - Correcció de la 0.10.2: la consulta dels canals 3G/2G no trobava res (Android passava el número com a text).
 

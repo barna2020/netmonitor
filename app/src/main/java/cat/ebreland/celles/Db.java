@@ -261,6 +261,93 @@ public class Db extends SQLiteOpenHelper {
         }
     }
 
+    // ---------------- canals agrupats per tecnologia i banda (fitxa de torre) ----------------
+    public static class Canal { public long id; public int sector, vegades; }
+    public static class BandaCanals { public String nom; public int mhz; public final List<Canal> canals = new ArrayList<>(); }
+    public static class GrupCanals { public String tec, estacio; public final List<BandaCanals> bandes = new ArrayList<>(); }
+
+    private static int mhzDe(String banda) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d{3,4})").matcher(banda == null ? "" : banda);
+        return m.find() ? Integer.parseInt(m.group(1)) : 99999;
+    }
+
+    private static String bandaNet(String b) {
+        if (b == null) return "";
+        b = b.replaceAll("^(5G SA|5G NSA|5G|LTE|4g|WCDMA|GSM|3G UMTS|3G|2G)\\s*", "").trim();
+        return b;
+    }
+
+    public List<GrupCanals> canalsAgrupats(long torre) {
+        List<GrupCanals> out = new ArrayList<>();
+        String[] lte = {"1800 (B3)", "800 (B20)", "2600 (B7)", "900 (B8)", "2100 (B1)", "700 (B28)"};
+        String[] nrb = {"3500 (n78)", "700 (n28)", "2100 (n1)"};
+        for (String node : nodesNomes(torre)) {
+            String[] p = node.split(":");
+            if (p.length < 2) continue;
+            long n;
+            try { n = Long.parseLong(p[1]); } catch (Exception e) { continue; }
+            String t = p[0];
+            String sql;
+            GrupCanals g = new GrupCanals();
+            if (t.equals("E") || t.equals("G")) {
+                boolean nr = t.equals("G");
+                long lo = nr ? n << 14 : n << 8, hi = nr ? lo + 16383 : lo + 255;
+                g.tec = nr ? "5G" : "4G";
+                g.estacio = (nr ? "gNB " : "eNB ") + n;
+                sql = "SELECT x.id, (SELECT COUNT(*) FROM lectures l WHERE l.cell_id=x.id), "
+                        + "(SELECT banda FROM lectures l WHERE l.cell_id=x.id AND banda IS NOT NULL GROUP BY banda ORDER BY COUNT(*) DESC LIMIT 1) "
+                        + "FROM (SELECT id FROM celles WHERE id BETWEEN " + lo + " AND " + hi
+                        + " UNION SELECT DISTINCT cell_id FROM lectures WHERE cell_id BETWEEN " + lo + " AND " + hi + ") x ORDER BY x.id";
+            } else if (t.equals("U") || t.equals("M")) {
+                boolean umts = t.equals("U");
+                g.tec = umts ? "3G" : "2G";
+                g.estacio = (umts ? "Lloc 3G " : "Lloc 2G ") + n;
+                String cond = umts ? "((%s & 65535) / 10) = " + n : "(%s / 10) = " + n;
+                String tecL = umts ? "l.tec='WCDMA'" : "l.tec='GSM'";
+                String tecC = umts ? "(tecnologia LIKE '%3G%' OR tecnologia LIKE 'WCDMA%' OR tecnologia LIKE '%UMTS%')"
+                        : "(tecnologia LIKE '%2G%' OR tecnologia LIKE 'GSM%')";
+                sql = "SELECT x.id, (SELECT COUNT(*) FROM lectures l WHERE l.cell_id=x.id AND " + tecL + "), "
+                        + "(SELECT banda FROM lectures l WHERE l.cell_id=x.id AND " + tecL + " AND banda IS NOT NULL GROUP BY banda ORDER BY COUNT(*) DESC LIMIT 1) "
+                        + "FROM (SELECT id FROM celles WHERE " + tecC + " AND " + String.format(cond, "id") + " "
+                        + "UNION SELECT DISTINCT cell_id FROM lectures l WHERE " + tecL + " AND " + String.format(cond, "l.cell_id") + ") x ORDER BY x.id";
+            } else continue;
+            java.util.LinkedHashMap<String, BandaCanals> bs = new java.util.LinkedHashMap<>();
+            try (Cursor c = getReadableDatabase().rawQuery(sql, null)) {
+                while (c.moveToNext()) {
+                    long id = c.getLong(0);
+                    String banda = bandaNet(c.getString(2));
+                    Canal k = new Canal();
+                    k.id = id;
+                    k.vegades = c.getInt(1);
+                    if (t.equals("E")) {
+                        int u = (int) (id & 255) % 10;
+                        if (banda.isEmpty() && u < lte.length) banda = lte[u];
+                        k.sector = (int) (id & 255) / 10;
+                    } else if (t.equals("G")) {
+                        int b = (int) ((id & 16383) / 1000);
+                        if (banda.isEmpty() && b < nrb.length) banda = nrb[b];
+                        k.sector = (int) ((id & 16383) % 1000);
+                    } else if (t.equals("U")) {
+                        k.sector = (int) ((id & 65535) % 10);
+                    } else {
+                        k.sector = (int) (id % 10);
+                    }
+                    if (banda.isEmpty()) banda = "banda desconeguda";
+                    BandaCanals bc = bs.get(banda);
+                    if (bc == null) { bc = new BandaCanals(); bc.nom = banda; bc.mhz = mhzDe(banda); bs.put(banda, bc); }
+                    bc.canals.add(k);
+                }
+            } catch (Exception ignored) {}
+            if (bs.isEmpty()) continue;
+            g.bandes.addAll(bs.values());
+            g.bandes.sort((a, b) -> Integer.compare(a.mhz, b.mhz));
+            out.add(g);
+        }
+        String ordre = "5G4G3G2G";
+        out.sort((a, b) -> Integer.compare(ordre.indexOf(a.tec), ordre.indexOf(b.tec)));
+        return out;
+    }
+
     /** Canals (cel·les) coneguts dels llocs enllaçats a una torre, en text curt. */
     public List<String> canalsTorre(long torre) {
         List<String> out = new ArrayList<>();
