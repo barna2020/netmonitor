@@ -2,6 +2,9 @@
 
 ## App del mòbil
 
+### 0.10.2 (12/12/2026)
+- Correcció: a la fitxa de la torre del mòbil no sortien els canals de 3G i 2G (només 4G i 5G).
+
 ### 0.10 (8/12/2026)
 - **Estudi de repetidor** (botó a Directe): tries la torre (proposa la més propera), passes per 5G, 4G, 3G i 2G i l'app apunta totes les estacions, bandes i sectors. Llista de control (5G SA, 5G NSA, 4G, 3G, 2G). Les que tenen senyal fluix (< −105 dBm), TA de més d'1,5 km o ja enllaçades a una altra torre surten desmarcades. En acabar, les marcades s'enllacen com a confirmades i l'estudi queda desat (taula `estudis`).
 - Botons **5G · 4G · 3G · 2G**: amb **Shizuku** actiu canvien la xarxa directament; sense, obren el menú *#*#4636#*#* i diuen quina opció triar. En acabar es torna a la xarxa d'abans.

@@ -270,6 +270,7 @@ public class Db extends SQLiteOpenHelper {
             long n = Long.parseLong(p[1]);
             long lo, hi;
             boolean nr = p[0].equals("G");
+            if (p[0].equals("U") || p[0].equals("M")) { out.addAll(canals3g2g(p[0].equals("U"), n)); continue; }
             if (p[0].equals("E")) { lo = n << 8; hi = lo + 255; } else if (nr) { lo = n << 14; hi = lo + 16383; } else continue;
             try (Cursor c = getReadableDatabase().rawQuery(
                     "SELECT x.id, (SELECT COUNT(*) FROM lectures l WHERE l.cell_id=x.id), "
@@ -288,6 +289,29 @@ public class Db extends SQLiteOpenHelper {
                 }
             }
         }
+        return out;
+    }
+
+    /** Cel·les d'un lloc 3G (CID & 65535)/10 o 2G CID/10: les de l'Excel i les captades. */
+    private List<String> canals3g2g(boolean umts, long lloc) {
+        List<String> out = new ArrayList<>();
+        String cond = umts ? "((%s & 65535) / 10) = ?" : "(%s / 10) = ?";
+        String tecL = umts ? "l.tec='WCDMA'" : "l.tec='GSM'";
+        String tecC = umts ? "(tecnologia LIKE '%3G%' OR tecnologia LIKE 'WCDMA%' OR tecnologia LIKE '%UMTS%')"
+                : "(tecnologia LIKE '%2G%' OR tecnologia LIKE 'GSM%')";
+        String sql = "SELECT x.id, (SELECT COUNT(*) FROM lectures l WHERE l.cell_id=x.id AND " + tecL + "), "
+                + "(SELECT MAX(banda) FROM lectures l WHERE l.cell_id=x.id AND " + tecL + ") "
+                + "FROM (SELECT id FROM celles WHERE " + tecC + " AND " + String.format(cond, "id") + " "
+                + "UNION SELECT DISTINCT cell_id FROM lectures l WHERE " + tecL + " AND " + String.format(cond, "l.cell_id") + ") x ORDER BY x.id";
+        try (Cursor c = getReadableDatabase().rawQuery(sql, new String[]{"" + lloc, "" + lloc})) {
+            while (c.moveToNext()) {
+                long id = c.getLong(0);
+                int vegades = c.getInt(1);
+                String banda = c.getString(2) != null ? c.getString(2) : "";
+                long sector = umts ? (id & 65535) % 10 : id % 10;
+                out.add(id + "  " + (umts ? "3G " : "2G ") + banda + "  S" + sector + "  " + (vegades > 0 ? vegades + "×" : "no vista"));
+            }
+        } catch (Exception ignored) {}
         return out;
     }
 
