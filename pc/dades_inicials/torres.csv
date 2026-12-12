@@ -1971,3 +1971,70 @@ id;prov;municipi;lat;lon;operadors;adreca
 1970;Castelló;Fanzara;40.002636;-0.319011;Vodafone;PG 6. PARCELA 214., S/N. FANZARA, CASTELLÓN/CASTELLÓ
 1971;Terol;Maicas;40.966981;-0.887983;Orange;VP Poligono 1 Parcela 1397, s/n
 1972;Tarragona;Caseres;41.037356;0.240328;Orange;VP POLÍGONO 11 PARCELA 46, S/N
+1973;Girona;Ripoll;42.191864;2.172731;Vodafone,Movistar,Orange;MT EL CATLLAR
+1974;Girona;Bolvir;42.421886;1.877806;Vodafone,Movistar,Orange;ZN DIPOSIT MUNICIPAL D'AIGUA, S/N
+1975;Girona;Alp;42.376028;1.879525;Vodafone,Movistar,Orange;CM DEL CEMENTIRI, S/N
+1976;Girona;Gombrèn;42.249611;2.092667;Vodafone,Movistar,Orange;ZN SOBRE  L'ESGLÉSIA, S/N
+1977;Girona;Pardines;42.314722;2.218358;Vodafone,Movistar;CM SORTIDA DE FONT D'ALT, PASSANT PER CAN GANDAIET, 350 METRES
+1978;Girona;Ribes de Freser;42.302844;2.159039;Vodafone,Movistar,Orange;ZN ERMITA DE SANT ANTONI, S/N
+1979;Girona;Ripoll;42.202583;2.18725;Vodafone,Orange;AV COMTE GUIFRÉ, 27
+1980;Barcelona;Pobla de Lillet (La);42.247019;1.978486;Vodafone,Orange;VP POLÍGONO 2 PARCELA 25, S/N
+1981;Girona;Llívia;42.457369;1.977025;Vodafone,Movistar,Orange;ZN PARATGE DEVESETA
+1982;Girona;Puigcerdà;42.424603;1.928864;Vodafone,Movistar,Orange;ZN PLA DE SANT MARC
+1983;Girona;Puigcerdà;42.432542;1.929394;Vodafone,Movistar,Digi,Orange;CL SANTEGUET, 10
+1984;Barcelona;Guardiola de Berguedà;42.231;1.856611;Movistar;VP Polígono 9 Parcela 22, S/N
+1985;Barcelona;Bagà;42.251667;1.865222;Movistar;AV Salarich, S/N
+1986;Barcelona;Castellar de n'Hug;42.281303;2.017789;Movistar;CL PORTELL, S/N
+1987;Barcelona;Saldes;42.228961;1.734911;Movistar;CL VI DISEMINADOS MOLERS, S/N
+1988;Barcelona;Guardiola de Berguedà;42.293894;1.862886;Movistar,Vodafone,Orange;CR C-16 (BOCA SUD TUNEL DEL CADÍ), KM. S/N
+1989;Barcelona;Guardiola de Berguedà;42.235044;1.881672;Movistar,Orange;VP Poligono 6 - Parcela 73, Hostal Nou., S/N
+1990;Girona;Puigcerdà;42.432608;1.926194;Vodafone,Movistar,Orange;PZ SANTA MARÍA, S/N
+1991;Girona;Ripoll;42.195622;2.197186;Vodafone,Orange;CL PROGRES, 59
+1992;Girona;Campdevànol;42.222864;2.173703;Vodafone,Orange;ZN DEL CASTELL
+1993;Barcelona;Bagà;42.2526;1.869706;Vodafone,Orange;CR CEMENTIRI, S.N.
+1994;Girona;Ger;42.414269;1.823611;Vodafone,Orange,Movistar;CL MAJOR, S/N
+1995;Girona;Toses;42.319003;2.081153;Vodafone,Orange;CM COLLET DE NÚRIA, 3
+1996;Girona;Planoles;42.318522;2.103514;Vodafone,Movistar,Orange;ZN CAL SOLIVENT (DIPÓSIT), S/N
+1997;Girona;Camprodon;42.322861;2.413375;Vodafone,Orange,Movistar;CL MAJOR DE FONT-RUBÍ, S/N
+1998;Girona;Alp;42.334228;1.939628;Vodafone;CL FONT CANALETA
+1999;Barcelona;Saldes;42.231131;1.773675;Vodafone,Orange;LG POLÍGONO 5, PARCELA 484, S/N
+2000;Girona;Ripoll;42.168036;2.195928;Vodafone,Orange;CR C-17, KM. 99
+2001;Girona;Alp;42.351575;1.903069;Vodafone,Movistar,Orange;CR GI-400, 11
+2002;Girona;Sant Joan de les Abadesses;42.239394;2.283561;Vodafone,Movistar,Orange;CR OGASSA (pista al Serradell,sobre estación)
+2003;Girona;Das;42.335833;1.895833;Vodafone;VP DAS, -
+2004;Girona;Bolvir;42.409303;1.891683;Vodafone,Orange;CM DE TALLTORTA, S/N
+2005;Girona;Ripoll;42.205003;2.192661;Vodafone,Movistar,Orange;CM RIPOLL - ERMITA DE SANT ROC - CEMENTERI, SN
+2006;Girona;Puigcerdà;42.444167;1.93;Vodafone;CM  D' UR, S/N
+2007;Girona;Ripoll;42.195292;2.199169;Vodafone,Orange;CR D'OLOT (N-260), 48
+2008;Girona;Camprodon;42.305789;2.371139;Movistar;MT SANT ANTONI, S/N
+2009;Girona;Toses;42.332058;1.987544;Movistar;CR GI-400, S/N
+2010;Girona;Alp;42.334167;1.943056;Movistar,Orange;ZN TURÓ DE LA PERDIU (SOBRE TÚNEL), S/N
+2011;Girona;Queralbs;42.397069;2.153575;Movistar;ZN SANTUARI DE NÚRIA, S/N
+2012;Girona;Ripoll;42.201447;2.189103;Movistar;CR PIRINEUS, S/N
+2013;Girona;Setcases;42.420903;2.269544;Movistar,Vodafone,Orange;ZN ACCESO ESTACIÓN ESQUÍ
+2014;Girona;Llosses (Les);42.146058;2.204408;Movistar;CR C-17, KM. 88
+2015;Girona;Camprodon;42.313556;2.364872;Movistar;PZ DOCTOR  ROBERT(L'HOTEL CAMPRODON), 3
+2016;Girona;Molló;42.371961;2.406233;Movistar;VP Polígono 2 Parcela 124, S/N
+2017;Girona;Campdevànol;42.225767;2.172039;Movistar;CM DEL CASTELL, S/N
+2018;Girona;Queralbs;42.346117;2.174631;Movistar;ZN PLA D'ESCUIRA, S/N
+2019;Girona;Queralbs;42.392028;2.159619;Vodafone,Movistar,Orange;MT PIC DE L' ALIGA
+2020;Girona;Vallfogona de Ripollès;42.187511;2.304344;Movistar;MT DE LA PORTELLA, S/N
+2021;Girona;Sant Pau de Segúries;42.261731;2.368817;Movistar,Vodafone,Orange;VP Polígono 4 Parcela 42, S/N
+2022;Girona;Meranges;42.447128;1.785392;Movistar;CL CA L'AGNET, 2
+2023;Girona;Alp;42.346586;1.958314;Movistar,Vodafone;CL PABORDE (ZONA ESTACIÓ TRENS), S/N
+2024;Girona;Toses;42.316783;2.076506;Movistar,Orange;CM SANT CRISTOFOL DE NEVA (RUÏNES), S/N
+2025;Girona;Ribes de Freser;42.28445;2.183003;Movistar;ZN COLL DE LA PERA, S/N
+2026;Girona;Campelles;42.294194;2.138964;Movistar;CL MAJOR (EDIF. VELLA ESCOLA), 26
+2027;Girona;Molló;42.346483;2.404681;Movistar;CL SANT SEBASTIA, 2
+2028;Girona;Campdevànol;42.247703;2.164722;Movistar,Vodafone,Orange;CR N-152, KM. 113
+2029;Girona;Alp;42.370189;1.887586;Movistar;VP Polígono 7 Parcela 123 LES COSTES, S/N
+2030;Girona;Das;42.358194;1.873528;Movistar;ZN PLA DE TARTERA, S/N
+2031;Girona;Puigcerdà;42.440153;1.936358;Vodafone,Orange;AV DEL POLIESPORTIU, S/N
+2032;Girona;Toses;42.320006;2.057447;Vodafone;VP Toses radiocom, -
+2033;Barcelona;Castellar de n'Hug;42.280075;2.022572;Vodafone,Orange;VP POLIGONO 2 PARCELA 323, S/N
+2034;Girona;Sant Joan de les Abadesses;42.2545;2.343306;Vodafone,Orange;CR C-38, KM. 1.5
+2035;Girona;Llosses (Les);42.156242;2.105619;Vodafone;CR C-26, KM 180
+2036;Girona;Llosses (Les);42.153058;2.068006;Vodafone,Orange;CR C-26, KM. 6,5
+2037;Girona;Alp;42.334464;1.940189;Orange;CL FONT CANALETA, SN
+2038;Girona;Ger;42.413167;1.822444;Orange;CL MAJOR, S/N
+2039;Girona;Vilallonga de Ter;42.346058;2.28355;Orange;ZN TREGURA DE DALT

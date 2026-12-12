@@ -19,7 +19,7 @@ Mòbil de proves: Redmi Note 12 5G (Android 14, HyperOS 2). Dades al PC: `D:\0 C
 
 ## Fonts de dades
 - **Excel de canals de Movistar** de l'usuari (`app/src/main/assets/celles.csv`, també `pc/dades_inicials/celles.csv`): ID de cel·la → lloc. Són dades contrastades durant mesos: es donen per bones.
-- **Torres** d'antenasmoviles.es (4 províncies: Tarragona, Castelló, Terol, Lleida): `torres.csv`. L'usuari hi canvia noms i hi afegeix les que falten.
+- **Torres** d'antenasmoviles.es (Tarragona, Castelló, Terol, Lleida, i la Cerdanya, el Ripollès i l'Alt Berguedà): `torres.csv`. L'usuari hi canvia noms i hi afegeix les que falten.
 
 ## Instal·lació
 - **Mòbil**: l'APK de cada versió es publica a *Releases* (també es copia a `D:\0 Carpeta IAs\netmonitor`). S'instal·la per sobre de l'anterior sense perdre dades.
