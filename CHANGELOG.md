@@ -2,6 +2,9 @@
 
 ## App del mòbil
 
+### 0.10.3 (12/12/2026)
+- Correcció de la 0.10.2: la consulta dels canals 3G/2G no trobava res (Android passava el número com a text).
+
 ### 0.10.2 (12/12/2026)
 - Correcció: a la fitxa de la torre del mòbil no sortien els canals de 3G i 2G (només 4G i 5G).
 

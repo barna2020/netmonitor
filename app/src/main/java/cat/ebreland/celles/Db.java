@@ -295,7 +295,8 @@ public class Db extends SQLiteOpenHelper {
     /** Cel·les d'un lloc 3G (CID & 65535)/10 o 2G CID/10: les de l'Excel i les captades. */
     private List<String> canals3g2g(boolean umts, long lloc) {
         List<String> out = new ArrayList<>();
-        String cond = umts ? "((%s & 65535) / 10) = ?" : "(%s / 10) = ?";
+        // el número va dins la consulta: si es passa com a paràmetre, Android el lliga com a text i no coincideix mai
+        String cond = umts ? "((%s & 65535) / 10) = " + lloc : "(%s / 10) = " + lloc;
         String tecL = umts ? "l.tec='WCDMA'" : "l.tec='GSM'";
         String tecC = umts ? "(tecnologia LIKE '%3G%' OR tecnologia LIKE 'WCDMA%' OR tecnologia LIKE '%UMTS%')"
                 : "(tecnologia LIKE '%2G%' OR tecnologia LIKE 'GSM%')";
@@ -303,7 +304,7 @@ public class Db extends SQLiteOpenHelper {
                 + "(SELECT MAX(banda) FROM lectures l WHERE l.cell_id=x.id AND " + tecL + ") "
                 + "FROM (SELECT id FROM celles WHERE " + tecC + " AND " + String.format(cond, "id") + " "
                 + "UNION SELECT DISTINCT cell_id FROM lectures l WHERE " + tecL + " AND " + String.format(cond, "l.cell_id") + ") x ORDER BY x.id";
-        try (Cursor c = getReadableDatabase().rawQuery(sql, new String[]{"" + lloc, "" + lloc})) {
+        try (Cursor c = getReadableDatabase().rawQuery(sql, null)) {
             while (c.moveToNext()) {
                 long id = c.getLong(0);
                 int vegades = c.getInt(1);
