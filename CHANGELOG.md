@@ -2,6 +2,9 @@
 
 ## App del mòbil
 
+### 0.11.1 (12/12/2026)
+- 3G/2G: els canals sense banda coneguda agafen la de la resta de canals de la mateixa estació (si només en té una).
+
 ### 0.11 (12/12/2026)
 - Fitxa de torre al mapa: canals agrupats per tecnologia (5G, 4G, 3G, 2G, amb colors) i per banda, de menys a més freqüència; els no vistos en gris.
 

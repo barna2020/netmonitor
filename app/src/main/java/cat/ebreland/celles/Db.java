@@ -339,6 +339,18 @@ public class Db extends SQLiteOpenHelper {
                 }
             } catch (Exception ignored) {}
             if (bs.isEmpty()) continue;
+            // 3G/2G: si l'estació només té una banda coneguda, els canals sense banda (correlatius) són de la mateixa
+            BandaCanals sense = bs.get("banda desconeguda");
+            if (sense != null && (t.equals("U") || t.equals("M"))) {
+                List<String> conegudes = new ArrayList<>(bs.keySet());
+                conegudes.remove("banda desconeguda");
+                if (conegudes.size() == 1) {
+                    BandaCanals bc = bs.get(conegudes.get(0));
+                    bc.canals.addAll(sense.canals);
+                    bc.canals.sort((a, b) -> Long.compare(a.id, b.id));
+                    bs.remove("banda desconeguda");
+                }
+            }
             g.bandes.addAll(bs.values());
             g.bandes.sort((a, b) -> Integer.compare(a.mhz, b.mhz));
             out.add(g);
